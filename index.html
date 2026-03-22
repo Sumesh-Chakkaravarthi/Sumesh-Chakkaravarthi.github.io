@@ -1507,13 +1507,28 @@
             </div>
             
             <div style="display: flex; justify-content: center; margin-top: 50px; width: 100%;">
-                <div class="glass-card" style="padding: 24px 40px; text-align: center; border: 1px solid rgba(6, 182, 212, 0.3); border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.5); display: flex; flex-direction: column; align-items: center; background: #f8f6f0;">
-                    <h3 style="color: #0f172a; margin-bottom: 20px; font-size: 20px; letter-spacing: 1px; font-weight: 800;">Ready to innovate? <span style="color: var(--accent-primary);">Let's Connect</span></h3>
-                    <script src="https://platform.linkedin.com/badges/js/profile.js" async defer type="text/javascript"></script>
-                    <div class="badge-base LI-profile-badge" data-locale="en_US" data-size="medium" data-theme="light" data-type="VERTICAL" data-vanity="sumesh-chakkaravarthi-purushothaman-1236631b7" data-version="v1" style="cursor: pointer;">
-                        <!-- Fallback link is hidden to remove the messy text link above the badge -->
-                        <a class="badge-base__link LI-simple-link" href="https://www.linkedin.com/in/sumesh-chakkaravarthi-purushothaman-1236631b7?trk=profile-badge" style="display: none;"></a>
+                <div class="glass-card custom-linkedin-card" style="position: relative; padding: 36px 48px; text-align: center; border: 1px solid rgba(0, 119, 181, 0.4); border-radius: 24px; box-shadow: 0 15px 50px rgba(0,0,0,0.6), inset 0 0 20px rgba(0, 119, 181, 0.1); display: flex; flex-direction: column; align-items: center; max-width: 450px; width: 100%; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); overflow: hidden;" onmouseover="this.style.transform='translateY(-8px) scale(1.02)'; this.style.borderColor='rgba(0, 119, 181, 0.8)';" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.borderColor='rgba(0, 119, 181, 0.4)';">
+                    
+                    <!-- Decorative LinkedIn Blue Glow -->
+                    <div style="position: absolute; top: -40px; right: -40px; width: 150px; height: 150px; background: #0077b5; filter: blur(60px); opacity: 0.25; border-radius: 50%; pointer-events: none;"></div>
+                    <div style="position: absolute; bottom: -40px; left: -40px; width: 150px; height: 150px; background: var(--accent-primary); filter: blur(60px); opacity: 0.15; border-radius: 50%; pointer-events: none;"></div>
+                    
+                    <h3 style="color: var(--text-primary); margin-bottom: 24px; font-size: 22px; font-weight: 800; letter-spacing: 0.5px; position: relative; z-index: 2;">Let's <span style="color: #0077b5;">Connect</span></h3>
+                    
+                    <div style="position: relative; margin-bottom: 20px; z-index: 2;">
+                        <!-- Using the same highly-styled profile image as the hero section -->
+                        <img src="profile.jpg" alt="Sumesh Chakkaravarthi" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; object-position: center 30%; border: 3px solid #0077b5; padding: 4px; background: var(--bg-card); box-shadow: 0 10px 25px rgba(0, 119, 181, 0.4);">
+                        <div style="position: absolute; bottom: 0; right: 0; background: #0077b5; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid var(--bg-card);">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="#ffffff"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>
+                        </div>
                     </div>
+                    
+                    <h4 style="color: white; font-size: 21px; font-weight: 700; margin-bottom: 6px; position: relative; z-index: 2;">Sumesh Chakkaravarthi</h4>
+                    <p style="color: var(--text-secondary); font-size: 14px; font-weight: 500; margin-bottom: 28px; max-width: 90%; position: relative; z-index: 2;">Data Scientist • ML Engineer</p>
+                    
+                    <a href="https://www.linkedin.com/in/sumesh-chakkaravarthi-purushothaman-1236631b7/" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 36px; background: #0077b5; color: white; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 15px; box-shadow: 0 8px 20px rgba(0, 119, 181, 0.4); transition: all 0.3s; position: relative; z-index: 2;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 25px rgba(0, 119, 181, 0.6)'; this.style.background='#006499';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0, 119, 181, 0.4)'; this.style.background='#0077b5';">
+                        View Profile
+                    </a>
                 </div>
             </div>
         </div>
