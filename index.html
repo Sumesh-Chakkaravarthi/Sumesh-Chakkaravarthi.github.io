@@ -760,6 +760,7 @@
             background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(20, 184, 166, 0.05) 100%);
             opacity: 0;
             transition: opacity 0.4s;
+            pointer-events: none;
         }
 
         .glass-card:hover {
@@ -964,6 +965,36 @@
 
         .project-card {
             padding: 28px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-github-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: auto;
+            padding: 10px 16px;
+            background: rgba(6, 182, 212, 0.12);
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            color: var(--accent-primary);
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: all 0.3s;
+            position: relative;
+            z-index: 2;
+            width: fit-content;
+        }
+
+        .project-github-link:hover {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #050816;
+            border-color: transparent;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.35);
         }
 
         .project-card .tech-stack-top {
@@ -1464,14 +1495,16 @@
                 <img src="profile.jpg" alt="Sumesh Chakkaravarthi"
                     style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center 30%; border: 4px solid var(--accent-primary); box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(6, 182, 212, 0.2); animation: profileGlow 3s ease-in-out infinite;">
             </div>
-            <div class="hero-badge">Data Scientist • ML Engineer</div>
+            <div class="hero-badge">AI/ML Engineer • Full-Stack Python Systems</div>
             <h1>Sumesh Chakkaravarthi</h1>
-            <p class="hero-tagline">Transforming complex data into actionable insights.</p>
+            <p class="hero-tagline">Shipping production LLM, RAG, and Full-Stack Python systems with PyTorch, LangChain, AWS, and Kubernetes.</p>
             <p class="hero-location">📍 Boston, MA</p>
             <div class="cta-buttons">
                 <a href="mailto:sumeshchakkaravarthi@gmail.com" class="btn btn-primary">Get In Touch</a>
                 <a href="https://linkedin.com/in/sumesh-chakkaravarthi-purushothaman-1236631b7"
-                    class="btn btn-secondary" target="_blank">LinkedIn Profile</a>
+                    class="btn btn-secondary" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+                <a href="https://github.com/Sumesh-Chakkaravarthi"
+                    class="btn btn-secondary" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
         </div>
         <div class="scroll-indicator"></div>
@@ -1495,14 +1528,15 @@
                 </div>
                 <div class="glass-card about-card">
                     <h3>💡 About</h3>
-                    <p>Northeastern University's Analytics program has honed my expertise in Python, SQL, and machine
-                        learning to drive actionable insights. I collaborated with <strong>Power of Patients</strong> to
-                        analyze environmental variables impacting chronic illness, leveraging API data and statistical
-                        models to support health-focused research.</p>
-                    <p style="margin-top: 18px;">Previous roles at <strong>Cisco</strong> and <strong>Kodacy</strong>
-                        refined my skills in data automation, predictive modeling, and robotics, fostering a
-                        multidisciplinary approach to problem-solving. Committed to leveraging analytics for impactful
-                        health and technology solutions.</p>
+                    <p>Northeastern University's M.S. in Analytics (Applied Machine Intelligence) program honed my
+                        expertise in Python, SQL, and production machine learning. Most recently, I completed my
+                        internship at <strong>2Witech Solutions LLC</strong> as a Software Engineer (AI Infrastructure
+                        &amp; Automation), engineering full-stack Python systems, real-time telemetry streaming, and
+                        hardware-automated calibration pipelines.</p>
+                    <p style="margin-top: 18px;">Previously, I collaborated with <strong>Power of Patients</strong> on
+                        predictive healthcare ML pipelines and MLOps tracking, and interned at <strong>Cisco</strong>
+                        and <strong>Kodacy</strong>—building a multidisciplinary foundation across LLM/RAG systems,
+                        distributed telemetry, and applied AI.</p>
                 </div>
             </div>
             
@@ -1558,7 +1592,7 @@
                     <p>ARIMA • Exponential Smoothing • Predictive Analytics • Time Series Forecasting</p>
                 </div>
                 <div class="glass-card skill-card">
-                    <h3>� Visualization & BI</h3>
+                    <h3>📈 Visualization & BI</h3>
                     <p>Tableau • Power BI • ggplot2 • Business Intelligence (BI) • Data Storytelling</p>
                 </div>
                 <div class="glass-card skill-card">
@@ -1595,18 +1629,20 @@
             <div class="timeline-item" style="border-left: 3px solid var(--accent-primary); position: relative;">
                 <div style="position: absolute; top: 0; left: -2px; width: 4px; height: 100%; background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary)); border-radius: 2px;"></div>
                 <div style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); padding: 4px 14px; border-radius: 20px; margin-bottom: 10px;">
-                    <span style="font-size: 11px; font-weight: 800; color: #000; text-transform: uppercase; letter-spacing: 1px;">🚀 Current Role</span>
+                    <span style="font-size: 11px; font-weight: 800; color: #000; text-transform: uppercase; letter-spacing: 1px;">✅ Completed Internship • May – Aug 2026</span>
                 </div>
-                <h3>Software Engineer — AI Infrastructure & Automation</h3>
-                <p class="meta">2Witech Solutions LLC • Andover, MA • May 2026 – Present</p>
+                <h3>Software Engineer (AI Infrastructure &amp; Automation)</h3>
+                <p class="meta">2Witech Solutions LLC • Andover, MA • May 2026 – Aug 2026</p>
                 <p style="color: var(--accent-primary); font-size: 13px; margin-bottom: 16px; font-weight: 600;">
-                    Role: Full-Stack AI Engineer | Domain: Environmental Detection & Scientific Automation
+                    Role: Full-Stack Python &amp; Automation Engineer | Domain: Environmental Detection &amp; Scientific Instrumentation
                 </p>
                 <ul>
-                    <li><strong>Production Application Engineering:</strong> Sole engineer on a production Python and web application automating PFAS environmental detection across three integrated hardware devices, replacing manual syringe operations for lab scientists.</li>
-                    <li><strong>Full-Stack Architecture:</strong> Built end-to-end: Python server with REST endpoints and WebSocket streaming, JavaScript frontend with live Chart.js visualization of DPV/CV scan curves, and cross-platform Windows/macOS deployment currently in use by scientists.</li>
-                    <li><strong>Multi-threaded Backend & Offline Simulation:</strong> Architected a multi-threaded backend decoupling APIs from long-running hardware sequences; built a macOS simulation engine enabling offline testing of hardware-dependent workflows without physical devices.</li>
-                    <li><strong>Hardware Protocol Engineering:</strong> Reverse-engineered RS-485 serial protocols with 16-bit checksum validation and cross-platform USB-to-serial auto-discovery; designed a configuration-driven calibration engine that eliminated cross-port fluid leakage failures across all completed validation runs.</li>
+                    <li><strong>Production Application Engineering:</strong> Sole engineer on a production Python and web application automating PFAS environmental detection across three integrated hardware devices; architected a multi-threaded backend decoupling HTTP and WebSocket APIs from long-running hardware sequences to keep the UI responsive during real-time telemetry streaming.</li>
+                    <li><strong>Full-Stack Architecture:</strong> Built the full-stack application end-to-end: Python server with REST endpoints and WebSocket streaming, JavaScript frontend with live Chart.js visualization of DPV/CV scan curves, and cross-platform Windows/macOS deployment currently in use by scientists.</li>
+                    <li><strong>Triple-Tier Hardware &amp; Simulation Layer:</strong> Engineered a triple-tier hardware integration layer wrapping a legacy binary via subprocess, integrating the vendor Python SDK, and building a high-fidelity macOS simulation engine that enables full offline testing of hardware-dependent workflows without physical devices.</li>
+                    <li><strong>RS-485 Calibration &amp; Traceability:</strong> Reverse-engineered RS-485 serial protocols with 16-bit checksum validation and cross-platform USB-to-serial auto-discovery; designed a configuration-driven calibration engine with dead-volume compensation and structured event logging, achieving 100% run reliability across all validation cycles and regulatory-compliant traceability.</li>
+                    <li><strong>Modbus RTU Mass Flow Control:</strong> Developed real-time Modbus RTU serial control frameworks for ASAIR mass flow controllers, implementing thread-safe fallback decoding, automatic baud-rate detection, and CRC-16 checksum verification.</li>
+                    <li><strong>Physics-Driven Gas Mixing &amp; Safety Interlocks:</strong> Engineered automated physics-driven multi-phase gas mixing algorithms (C₁V₁ = C₂V₂) and real-time software safety interlocks to maintain sub-ppm concentration accuracy and prevent flammable gas hazards.</li>
                 </ul>
                 <div class="tech-stack">
                     <span class="tech-tag">Python</span>
@@ -1616,6 +1652,8 @@
                     <span class="tech-tag">Chart.js</span>
                     <span class="tech-tag">Multi-threading</span>
                     <span class="tech-tag">RS-485 Serial</span>
+                    <span class="tech-tag">Modbus RTU</span>
+                    <span class="tech-tag">Hardware Simulation</span>
                 </div>
             </div>
 
@@ -1812,6 +1850,81 @@
                             </ul>
                         </div>
                     </div>
+                </div>
+
+                <div class="glass-card project-card" data-skills="python,postgresql,llm,rlvr,mcp,dowhy,machine-learning">
+                    <div class="tech-stack-top">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">RLVR / GRPO</span>
+                        <span class="tech-tag">FastMCP</span>
+                        <span class="tech-tag">DoWhy</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                    </div>
+                    <div class="viz-thumbnail" style="flex-direction: column; gap: 6px; padding: 12px; background: linear-gradient(135deg, rgba(6, 182, 212, 0.14), rgba(168, 85, 247, 0.12));">
+                        <div style="font-size: 11px; font-weight: 800; color: var(--accent-primary); letter-spacing: 0.8px;">SILENTSQL-BENCH</div>
+                        <div style="font-size: 16px; font-weight: 800; color: #fff;">100% BTR • 0% FSR</div>
+                        <div style="font-size: 10px; color: var(--text-secondary);">8.59 ms P50 MCP Gateway</div>
+                    </div>
+                    <div class="project-header">
+                        <div class="icon">🛡️</div>
+                        <h3>FalsifySQL</h3>
+                    </div>
+                    <p class="project-hook">Neurosymbolic SQL verification, conformal plausibility &amp; RLVR control plane for AI data agents.</p>
+                    <div class="project-details">Intercepts AI-generated SQL at the MCP boundary using sqlglot AST &amp; empirical Grain-FD checks, PELT changepoint + 95% conformal intervals with SHAP attributions, DoWhy causal refutation, and 4-bit QLoRA GRPO + Counterexample Micro-DB repair.</div>
+                    <a href="https://github.com/Sumesh-Chakkaravarthi/falsifysql" target="_blank" rel="noopener noreferrer" class="project-github-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        View on GitHub ↗
+                    </a>
+                </div>
+
+                <div class="glass-card project-card" data-skills="python,pytorch,vllm,conformal,mcp,machine-learning">
+                    <div class="tech-stack-top">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">PyTorch</span>
+                        <span class="tech-tag">vLLM Plugin</span>
+                        <span class="tech-tag">MCP v2</span>
+                        <span class="tech-tag">CUDA</span>
+                    </div>
+                    <div class="viz-thumbnail" style="flex-direction: column; gap: 6px; padding: 12px; background: linear-gradient(135deg, rgba(20, 184, 166, 0.14), rgba(6, 182, 212, 0.12));">
+                        <div style="font-size: 11px; font-weight: 800; color: #14b8a6; letter-spacing: 0.8px;">WHITE-BOX vLLM TELEMETRY</div>
+                        <div style="font-size: 16px; font-weight: 800; color: #fff;">1.000 AUROC • 16,000× Mem ↓</div>
+                        <div style="font-size: 10px; color: var(--text-secondary);">Conformal E-Process • Cal FAR 0.03</div>
+                    </div>
+                    <div class="project-header">
+                        <div class="icon">🧠</div>
+                        <h3>VigilRT</h3>
+                    </div>
+                    <p class="project-hook">White-box vLLM runtime control plane catching prompt hijacking, context rot &amp; tool loops in live activations.</p>
+                    <div class="project-details">Instruments Qwen3-8B decision boundaries via zero-fork vLLM plugins and O(N) paged K-cache attention (64 GB → 4 MB at 16K), Diagonal Fisher LDA probes, anytime-valid conformal e-processes, SLERP steering, and deterministic MCP v2 interlocks.</div>
+                    <a href="https://github.com/Sumesh-Chakkaravarthi/vigilrt" target="_blank" rel="noopener noreferrer" class="project-github-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        View on GitHub ↗
+                    </a>
+                </div>
+
+                <div class="glass-card project-card" data-skills="python,fastapi,pinn,shap,redpanda,time-series,machine-learning">
+                    <div class="tech-stack-top">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">FastAPI</span>
+                        <span class="tech-tag">PINN</span>
+                        <span class="tech-tag">TreeSHAP</span>
+                        <span class="tech-tag">Redpanda</span>
+                    </div>
+                    <div class="viz-thumbnail" style="flex-direction: column; gap: 6px; padding: 12px; background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(6, 182, 212, 0.12));">
+                        <div style="font-size: 11px; font-weight: 800; color: #38bdf8; letter-spacing: 0.8px;">INDUSTRIAL IOT &amp; DIGITAL TWIN</div>
+                        <div style="font-size: 16px; font-weight: 800; color: #fff;">5,240 pkts/s • 14.2 ms p99</div>
+                        <div style="font-size: 10px; color: var(--text-secondary);">0.00% Packet Drop • 45-Day RUL</div>
+                    </div>
+                    <div class="project-header">
+                        <div class="icon">⚡</div>
+                        <h3>StreamPulse AI</h3>
+                    </div>
+                    <p class="project-hook">Distributed IoT telemetry, Physics-Informed (PINN) anomaly engine &amp; autonomous CoT diagnostic agent.</p>
+                    <div class="project-details">Hardcodes Nernstian &amp; Cottrell electrochemical guardrails with Isolation Forest, Sequential Drift Autoencoder, TreeSHAP attributions, SQLite store-and-forward edge buffering, Prometheus observability, and 45-day RUL Digital Twins.</div>
+                    <a href="https://github.com/Sumesh-Chakkaravarthi/StreamPulse-AI" target="_blank" rel="noopener noreferrer" class="project-github-link">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        View on GitHub ↗
+                    </a>
                 </div>
 
                 <div class="glass-card project-card" data-skills="python,xgboost,machine-learning,regression">
@@ -2025,10 +2138,12 @@
             <div class="footer-links">
                 <a href="mailto:sumeshchakkaravarthi@gmail.com">Email</a>
                 <a href="https://linkedin.com/in/sumesh-chakkaravarthi-purushothaman-1236631b7"
-                    target="_blank">LinkedIn</a>
+                    target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                <a href="https://github.com/Sumesh-Chakkaravarthi"
+                    target="_blank" rel="noopener noreferrer">GitHub</a>
                 <a href="tel:857-351-9440">Phone</a>
             </div>
-            <p>&copy; 2025 Sumesh Chakkaravarthi Purushothaman</p>
+            <p>&copy; 2026 Sumesh Chakkaravarthi Purushothaman</p>
             <p style="margin-top: 12px;">Crafted with data and creativity ✨</p>
         </div>
     </footer>
@@ -2074,13 +2189,14 @@
 
         // Interactive Skills - Project Highlighting
         const skillMapping = {
-            'machine learning': ['python,random-forest,scikit-learn,gridsearchcv,machine-learning', 'python,postgresql,langchain,rest-apis'],
-            'data science': ['python,arima,tableau,pandas,time-series', 'r,ggplot2,hypothesis-testing,regression'],
-            'time series': ['python,arima,tableau,pandas,time-series'],
-            'visualization': ['python,arima,tableau,pandas,time-series', 'r,ggplot2,hypothesis-testing,regression'],
+            'machine learning': ['python,postgresql,llm,rlvr,mcp,dowhy,machine-learning', 'python,pytorch,vllm,conformal,mcp,machine-learning', 'python,fastapi,pinn,shap,redpanda,time-series,machine-learning', 'python,xgboost,machine-learning,regression', 'python,random-forest,scikit-learn,gridsearchcv,machine-learning', 'python,postgresql,langchain,rest-apis'],
+            'data science': ['python,postgresql,llm,rlvr,mcp,dowhy,machine-learning', 'python,fastapi,pinn,shap,redpanda,time-series,machine-learning', 'python,arima,tableau,pandas,time-series', 'r,ggplot2,hypothesis-testing,regression'],
+            'time series': ['python,fastapi,pinn,shap,redpanda,time-series,machine-learning', 'python,arima,tableau,pandas,time-series'],
+            'visualization': ['python,postgresql,tableau,power-bi,etl', 'python,arima,tableau,pandas,time-series', 'r,ggplot2,hypothesis-testing,regression'],
             'ar/vr': ['unity,unreal-engine,python,ar-vr,voice-assistant'],
-            'cloud': ['python,postgresql,langchain,rest-apis'],
-            'python': ['python,random-forest,scikit-learn,gridsearchcv,machine-learning', 'python,arima,tableau,pandas,time-series', 'python,postgresql,langchain,rest-apis'],
+            'cloud': ['python,postgresql,llm,rlvr,mcp,dowhy,machine-learning', 'python,fastapi,pinn,shap,redpanda,time-series,machine-learning', 'python,postgresql,langchain,rest-apis', 'python,postgresql,tableau,power-bi,etl'],
+            'backend': ['python,postgresql,llm,rlvr,mcp,dowhy,machine-learning', 'python,pytorch,vllm,conformal,mcp,machine-learning', 'python,fastapi,pinn,shap,redpanda,time-series,machine-learning', 'python,postgresql,langchain,rest-apis'],
+            'programming': ['python,postgresql,llm,rlvr,mcp,dowhy,machine-learning', 'python,pytorch,vllm,conformal,mcp,machine-learning', 'python,fastapi,pinn,shap,redpanda,time-series,machine-learning', 'python,xgboost,machine-learning,regression', 'python,random-forest,scikit-learn,gridsearchcv,machine-learning', 'python,arima,tableau,pandas,time-series', 'python,postgresql,langchain,rest-apis', 'r,ggplot2,hypothesis-testing,regression'],
             'r': ['r,ggplot2,hypothesis-testing,regression']
         };
 
