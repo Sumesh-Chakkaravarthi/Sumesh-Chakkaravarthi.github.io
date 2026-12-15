@@ -7,7 +7,7 @@
     <title>Sumesh Chakkaravarthi | Data Scientist</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@600;700;800;900&display=swap"
         rel="stylesheet">
     <style>
         * {
@@ -95,6 +95,22 @@
             height: 100%;
             pointer-events: none;
             z-index: 0;
+        }
+
+        /* Subtle Futuristic Scanline Overlay */
+        .cyber-scanlines {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.22;
+            background: repeating-linear-gradient(
+                to bottom,
+                transparent 0px,
+                transparent 2px,
+                rgba(18, 15, 22, 0.22) 3px,
+                rgba(18, 15, 22, 0.22) 4px
+            );
         }
 
         /* Neural Network Canvas - Interactive Background */
@@ -545,20 +561,109 @@
             padding: 0 40px;
         }
 
-        /* Hero Section - Compact for Above the Fold */
+        /* Hero Section - Compact Cyberpunk Command Stage */
         header {
-            min-height: 70vh;
+            min-height: 78vh;
             display: flex;
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 100px 40px 60px;
+            padding: 110px 40px 70px;
             position: relative;
+            overflow: hidden;
+        }
+
+        .hero-cyber-bg {
+            position: absolute;
+            inset: 0;
+            background: url('assets/img/cyber_hero_bg.jpg') center center / cover no-repeat;
+            opacity: 0.58;
+            z-index: 0;
+            pointer-events: none;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.85) 68%, transparent 100%);
+            -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.85) 68%, transparent 100%);
+        }
+
+        .hero-cyber-vignette {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 45%, rgba(44, 40, 48, 0.22) 0%, rgba(44, 40, 48, 0.78) 78%, #2C2830 100%);
+            z-index: 0;
+            pointer-events: none;
         }
 
         .hero-content {
-            max-width: 950px;
+            max-width: 960px;
             animation: fadeInUp 1s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Holographic Avatar HUD Reticle */
+        .cyber-avatar-hud {
+            position: relative;
+            width: 196px;
+            height: 196px;
+            margin: 0 auto 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cyber-avatar-ring-outer {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1.5px dashed rgba(243, 191, 76, 0.65);
+            animation: cyberSpin 26s linear infinite;
+            pointer-events: none;
+        }
+
+        .cyber-avatar-ring-inner {
+            position: absolute;
+            inset: 10px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            border-top-color: #A87FE0;
+            border-bottom-color: #F3BF4C;
+            animation: cyberSpinReverse 14s linear infinite;
+            pointer-events: none;
+            box-shadow: 0 0 24px rgba(168, 127, 224, 0.35);
+        }
+
+        @keyframes cyberSpin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes cyberSpinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+
+        .cyber-status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 14px;
+            margin-bottom: 14px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            color: #F3BF4C;
+            background: rgba(44, 40, 48, 0.8);
+            border: 1px solid rgba(243, 191, 76, 0.45);
+            border-radius: 4px;
+        }
+
+        .cyber-status-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: #F3BF4C;
+            box-shadow: 0 0 10px #F3BF4C;
+            animation: cursorPulse 1.8s ease-in-out infinite;
         }
 
         @keyframes fadeInUp {
@@ -575,11 +680,12 @@
 
         .hero-badge {
             display: inline-block;
-            padding: 8px 24px;
-            background: var(--bg-card);
+            padding: 9px 26px;
+            background: rgba(107, 88, 124, 0.45);
             backdrop-filter: blur(20px);
-            border: 1px solid var(--border);
-            border-radius: 30px;
+            border: 1px solid rgba(243, 191, 76, 0.45);
+            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+            font-family: 'JetBrains Mono', monospace;
             font-size: 11px;
             font-weight: 700;
             color: var(--accent-primary);
@@ -590,15 +696,17 @@
         }
 
         .hero-content h1 {
-            font-size: 64px;
+            font-family: 'Orbitron', 'Inter', sans-serif;
+            font-size: 56px;
             font-weight: 900;
-            background: linear-gradient(135deg, #F3BF4C 0%, #FFE6A3 60%, #F3BF4C 100%);
+            background: linear-gradient(135deg, #F3BF4C 0%, #FFE6A3 55%, #C8A6F7 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
             margin-bottom: 16px;
-            letter-spacing: -2px;
-            line-height: 1.1;
+            letter-spacing: -1px;
+            line-height: 1.12;
+            text-shadow: 0 0 40px rgba(243, 191, 76, 0.15);
             animation: fadeInUp 1s ease 0.3s both;
         }
 
@@ -626,10 +734,13 @@
 
         .btn {
             padding: 14px 32px;
-            border-radius: 12px;
+            clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
+            border-radius: 4px;
             text-decoration: none;
+            font-family: 'Orbitron', 'Inter', sans-serif;
             font-weight: 700;
-            font-size: 14px;
+            font-size: 13px;
+            letter-spacing: 0.8px;
             transition: all 0.3s;
             position: relative;
             overflow: hidden;
@@ -743,26 +854,28 @@
         .section-tag {
             display: inline-block;
             padding: 8px 24px;
-            background: rgba(107, 88, 124, 0.48);
+            background: rgba(107, 88, 124, 0.5);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(243, 191, 76, 0.45);
-            border-radius: 24px;
-            font-size: 12px;
+            border: 1px solid rgba(243, 191, 76, 0.5);
+            clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
             font-weight: 700;
             color: var(--accent-primary);
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 2px;
         }
 
         h2 {
-            font-size: 56px;
+            font-family: 'Orbitron', 'Inter', sans-serif;
+            font-size: 46px;
             font-weight: 800;
-            background: linear-gradient(135deg, #F3BF4C 0%, #FFE49E 65%, #F3BF4C 100%);
+            background: linear-gradient(135deg, #F3BF4C 0%, #FFE49E 60%, #C8A6F7 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            letter-spacing: -2px;
+            letter-spacing: -1px;
             margin-bottom: 20px;
         }
 
@@ -773,16 +886,127 @@
             margin: 0 auto;
         }
 
-        /* Glass Card Base - Dusty Purple unselected, Shining Purple on click/select */
+        /* Glass Card Base - Cyberpunk HUD Corners + Dusty Purple unselected / Shining Purple selected */
         .glass-card {
-            background: rgba(107, 88, 124, 0.38);
+            background: rgba(107, 88, 124, 0.36);
             backdrop-filter: blur(30px);
             border: 1px solid rgba(107, 88, 124, 0.78);
-            border-radius: 24px;
-            padding: 44px;
+            border-radius: 14px;
+            padding: 40px;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
             position: relative;
             overflow: hidden;
+        }
+
+        /* Subtle HUD corner bracket & top laser accent */
+        .glass-card::after,
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 24px;
+            right: 24px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(243, 191, 76, 0.65), rgba(168, 127, 224, 0.8), transparent);
+            opacity: 0.6;
+            pointer-events: none;
+        }
+
+        /* Futuristic Circuit Section Divider */
+        .cyber-divider {
+            position: relative;
+            z-index: 2;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: -14px auto;
+            max-width: 1200px;
+            padding: 0 40px;
+            pointer-events: none;
+        }
+
+        .cyber-divider svg {
+            width: 100%;
+            height: 24px;
+            overflow: visible;
+        }
+
+        /* Holographic Core Showcase Card */
+        .cyber-core-panel {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 28px !important;
+        }
+
+        .cyber-core-viewport {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid rgba(243, 191, 76, 0.45);
+            background: #2C2830;
+            margin-bottom: 18px;
+            aspect-ratio: 16 / 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cyber-core-viewport img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .cyber-core-panel:hover .cyber-core-viewport img {
+            transform: scale(1.05);
+        }
+
+        .cyber-core-scan {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #F3BF4C, transparent);
+            box-shadow: 0 0 12px #F3BF4C;
+            animation: hudSweep 4.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes hudSweep {
+            0%, 100% { top: 8%; opacity: 0.25; }
+            50% { top: 90%; opacity: 0.9; }
+        }
+
+        .cyber-hud-readout {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .cyber-hud-metric {
+            background: rgba(44, 40, 48, 0.65);
+            border: 1px solid rgba(107, 88, 124, 0.7);
+            border-left: 3px solid #F3BF4C;
+            padding: 10px 12px;
+            border-radius: 6px;
+            text-align: left;
+        }
+
+        .cyber-hud-metric .val {
+            font-size: 15px;
+            font-weight: 700;
+            color: #F3BF4C;
+        }
+
+        .cyber-hud-metric .lbl {
+            font-size: 10px;
+            color: var(--text-tertiary);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
         }
 
         .glass-card::before {
@@ -977,14 +1201,16 @@
 
         /* Tech Tags - Glassmorphism Effect */
         .tech-tag {
-            padding: 8px 18px;
+            padding: 7px 15px;
             background: rgba(107, 88, 124, 0.45);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
             border: 1px solid rgba(243, 191, 76, 0.45);
             color: var(--accent-primary);
-            border-radius: 10px;
-            font-size: 13px;
+            clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+            border-radius: 4px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
             font-weight: 700;
             transition: all 0.3s;
             letter-spacing: 0.3px;
@@ -1020,13 +1246,15 @@
             justify-content: center;
             gap: 8px;
             margin-top: auto;
-            padding: 10px 16px;
+            padding: 10px 18px;
             background: rgba(107, 88, 124, 0.55);
             border: 1px solid rgba(243, 191, 76, 0.55);
             color: var(--accent-primary);
-            border-radius: 10px;
+            clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+            border-radius: 4px;
             text-decoration: none;
-            font-size: 13px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
             font-weight: 700;
             transition: all 0.3s;
             position: relative;
@@ -1487,6 +1715,7 @@
     <div class="cosmic-background"></div>
     <div class="grid-overlay"></div>
     <div class="particles"></div>
+    <div class="cyber-scanlines"></div>
     <canvas id="neural-network"></canvas>
 
     <!-- Custom Cursor Effects -->
@@ -1538,11 +1767,20 @@
     </nav>
 
     <header id="home">
+        <div class="hero-cyber-bg"></div>
+        <div class="hero-cyber-vignette"></div>
         <div class="hero-content">
-            <div class="profile-image-container" style="margin-bottom: 24px;">
+            <div class="cyber-avatar-hud">
+                <div class="cyber-avatar-ring-outer"></div>
+                <div class="cyber-avatar-ring-inner"></div>
                 <img src="profile.jpg" alt="Sumesh Chakkaravarthi"
-                    style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center 30%; border: 4px solid var(--accent-primary); box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(107, 88, 124, 0.5); animation: profileGlow 3s ease-in-out infinite;">
+                    style="width: 152px; height: 152px; border-radius: 50%; object-fit: cover; object-position: center 30%; border: 3px solid var(--accent-primary); box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(107, 88, 124, 0.5); animation: profileGlow 3s ease-in-out infinite; position: relative; z-index: 2;">
             </div>
+            <div class="cyber-status-pill">
+                <span class="cyber-status-dot"></span>
+                SYS.STATUS // ONLINE • BOSTON_NODE
+            </div>
+            <br>
             <div class="hero-badge">AI/ML Engineer • Full-Stack Python Systems</div>
             <h1>Sumesh Chakkaravarthi</h1>
             <p class="hero-tagline">Shipping production LLM, RAG, and Full-Stack Python systems with PyTorch, LangChain, AWS, and Kubernetes.</p>
@@ -1561,7 +1799,7 @@
     <section id="about">
         <div class="container">
             <div class="section-header">
-                <div class="section-tag">Background</div>
+                <div class="section-tag">01 // Background</div>
                 <h2>About Me</h2>
             </div>
             <div class="about-grid">
@@ -1588,17 +1826,44 @@
                 </div>
             </div>
             
-            <div style="display: flex; justify-content: center; margin-top: 50px; width: 100%;">
-                <div class="glass-card custom-linkedin-card" style="position: relative; padding: 36px 48px; text-align: center; border: 1px solid rgba(243, 191, 76, 0.45); border-radius: 24px; box-shadow: 0 15px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(107, 88, 124, 0.22); display: flex; flex-direction: column; align-items: center; max-width: 450px; width: 100%; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); overflow: hidden;" onmouseover="this.style.transform='translateY(-8px) scale(1.02)'; this.style.borderColor='#F3BF4C';" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.borderColor='rgba(243, 191, 76, 0.45)';">
+            <div class="about-grid" style="margin-top: 32px; align-items: stretch;">
+                <div class="glass-card cyber-core-panel">
+                    <div>
+                        <h3 style="font-family: 'Orbitron', 'Inter', sans-serif; font-size: 18px; color: #F3BF4C; margin-bottom: 14px; letter-spacing: 0.8px;">⚡ NEURAL SYSTEMS ARCHITECTURE</h3>
+                        <div class="cyber-core-viewport">
+                            <img src="assets/img/cyber_ai_core.jpg" alt="Futuristic Holographic AI Neural Core">
+                            <div class="cyber-core-scan"></div>
+                        </div>
+                    </div>
+                    <div class="cyber-hud-readout">
+                        <div class="cyber-hud-metric">
+                            <div class="val">8.59 ms</div>
+                            <div class="lbl">MCP Gateway P50</div>
+                        </div>
+                        <div class="cyber-hud-metric">
+                            <div class="val">1.000</div>
+                            <div class="lbl">vLLM Fisher AUROC</div>
+                        </div>
+                        <div class="cyber-hud-metric">
+                            <div class="val">5,240/s</div>
+                            <div class="lbl">IIoT Telemetry Peak</div>
+                        </div>
+                        <div class="cyber-hud-metric">
+                            <div class="val">100% BTR</div>
+                            <div class="lbl">SilentSQL-Bench</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card custom-linkedin-card" style="position: relative; padding: 36px 40px; text-align: center; border: 1px solid rgba(243, 191, 76, 0.45); border-radius: 14px; box-shadow: 0 15px 50px rgba(0,0,0,0.5), inset 0 0 20px rgba(107, 88, 124, 0.22); display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); overflow: hidden;" onmouseover="this.style.transform='translateY(-8px) scale(1.01)'; this.style.borderColor='#F3BF4C';" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.borderColor='rgba(243, 191, 76, 0.45)';">
                     
                     <!-- Decorative Gold & Shining Purple Glow -->
                     <div style="position: absolute; top: -40px; right: -40px; width: 150px; height: 150px; background: #F3BF4C; filter: blur(60px); opacity: 0.2; border-radius: 50%; pointer-events: none;"></div>
                     <div style="position: absolute; bottom: -40px; left: -40px; width: 150px; height: 150px; background: #A87FE0; filter: blur(60px); opacity: 0.22; border-radius: 50%; pointer-events: none;"></div>
                     
-                    <h3 style="color: var(--text-primary); margin-bottom: 24px; font-size: 22px; font-weight: 800; letter-spacing: 0.5px; position: relative; z-index: 2;">Let's <span style="color: #F3BF4C;">Connect</span></h3>
+                    <h3 style="font-family: 'Orbitron', 'Inter', sans-serif; color: var(--text-primary); margin-bottom: 24px; font-size: 20px; font-weight: 800; letter-spacing: 0.8px; position: relative; z-index: 2;">Let's <span style="color: #F3BF4C;">Connect</span></h3>
                     
                     <div style="position: relative; margin-bottom: 20px; z-index: 2;">
-                        <!-- Using the same highly-styled profile image as the hero section -->
                         <img src="profile.jpg" alt="Sumesh Chakkaravarthi" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; object-position: center 30%; border: 3px solid #F3BF4C; padding: 4px; background: #2C2830; box-shadow: 0 10px 25px rgba(243, 191, 76, 0.35);">
                         <div style="position: absolute; bottom: 0; right: 0; background: #F3BF4C; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #2C2830;">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="#221E26"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>
@@ -1606,20 +1871,31 @@
                     </div>
                     
                     <h4 style="color: #F7F4FA; font-size: 21px; font-weight: 700; margin-bottom: 6px; position: relative; z-index: 2;">Sumesh Chakkaravarthi</h4>
-                    <p style="color: var(--text-secondary); font-size: 14px; font-weight: 500; margin-bottom: 28px; max-width: 90%; position: relative; z-index: 2;">Data Scientist • ML Engineer</p>
+                    <p style="color: var(--text-secondary); font-size: 14px; font-weight: 500; margin-bottom: 28px; max-width: 90%; position: relative; z-index: 2;">AI/ML Engineer • Full-Stack Python Systems</p>
                     
-                    <a href="https://www.linkedin.com/in/sumesh-chakkaravarthi-purushothaman-1236631b7/" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 36px; background: #F3BF4C; color: #221E26; border-radius: 30px; text-decoration: none; font-weight: 800; font-size: 15px; box-shadow: 0 8px 20px rgba(243, 191, 76, 0.38); transition: all 0.3s; position: relative; z-index: 2;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 28px rgba(243, 191, 76, 0.58)'; this.style.background='#ffd066';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(243, 191, 76, 0.38)'; this.style.background='#F3BF4C';">
-                        View Profile
+                    <a href="https://www.linkedin.com/in/sumesh-chakkaravarthi-purushothaman-1236631b7/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 36px; background: #F3BF4C; color: #221E26; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); text-decoration: none; font-family: 'Orbitron', 'Inter', sans-serif; font-weight: 800; font-size: 13px; letter-spacing: 0.8px; box-shadow: 0 8px 20px rgba(243, 191, 76, 0.38); transition: all 0.3s; position: relative; z-index: 2;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 28px rgba(243, 191, 76, 0.58)'; this.style.background='#ffd066';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(243, 191, 76, 0.38)'; this.style.background='#F3BF4C';">
+                        VIEW PROFILE
                     </a>
                 </div>
             </div>
         </div>
     </section>
 
+    <div class="cyber-divider" aria-hidden="true">
+        <svg viewBox="0 0 1200 24" preserveAspectRatio="none">
+            <line x1="0" y1="12" x2="480" y2="12" stroke="rgba(243,191,76,0.35)" stroke-width="1"/>
+            <polygon points="480,12 496,4 704,4 720,12 704,20 496,20" fill="rgba(107,88,124,0.45)" stroke="#F3BF4C" stroke-width="1.2"/>
+            <circle cx="512" cy="12" r="3" fill="#F3BF4C"/>
+            <circle cx="600" cy="12" r="4" fill="#A87FE0"/>
+            <circle cx="688" cy="12" r="3" fill="#F3BF4C"/>
+            <line x1="720" y1="12" x2="1200" y2="12" stroke="rgba(243,191,76,0.35)" stroke-width="1"/>
+        </svg>
+    </div>
+
     <section id="skills">
         <div class="container">
             <div class="section-header">
-                <div class="section-tag">Expertise</div>
+                <div class="section-tag">02 // Expertise</div>
                 <h2>Technical Arsenal</h2>
             </div>
             <div class="skills-grid">
@@ -1670,7 +1946,7 @@
     <section id="experience">
         <div class="container">
             <div class="section-header">
-                <div class="section-tag">Career</div>
+                <div class="section-tag">03 // Career</div>
                 <h2>Professional Journey</h2>
             </div>
 
@@ -1798,10 +2074,21 @@
         </div>
     </section>
 
+    <div class="cyber-divider" aria-hidden="true">
+        <svg viewBox="0 0 1200 24" preserveAspectRatio="none">
+            <line x1="0" y1="12" x2="480" y2="12" stroke="rgba(243,191,76,0.35)" stroke-width="1"/>
+            <polygon points="480,12 496,4 704,4 720,12 704,20 496,20" fill="rgba(107,88,124,0.45)" stroke="#F3BF4C" stroke-width="1.2"/>
+            <circle cx="512" cy="12" r="3" fill="#F3BF4C"/>
+            <circle cx="600" cy="12" r="4" fill="#A87FE0"/>
+            <circle cx="688" cy="12" r="3" fill="#F3BF4C"/>
+            <line x1="720" y1="12" x2="1200" y2="12" stroke="rgba(243,191,76,0.35)" stroke-width="1"/>
+        </svg>
+    </div>
+
     <section id="projects">
         <div class="container">
             <div class="section-header">
-                <div class="section-tag">Portfolio</div>
+                <div class="section-tag">04 // Portfolio</div>
                 <h2>Featured Projects</h2>
             </div>
 
@@ -2124,7 +2411,7 @@
     <section id="certifications">
         <div class="container">
             <div class="section-header">
-                <div class="section-tag">Credentials</div>
+                <div class="section-tag">05 // Credentials</div>
                 <h2>Certifications</h2>
             </div>
             <div class="skills-grid">
@@ -2148,10 +2435,21 @@
         </div>
     </section>
 
+    <div class="cyber-divider" aria-hidden="true">
+        <svg viewBox="0 0 1200 24" preserveAspectRatio="none">
+            <line x1="0" y1="12" x2="480" y2="12" stroke="rgba(243,191,76,0.35)" stroke-width="1"/>
+            <polygon points="480,12 496,4 704,4 720,12 704,20 496,20" fill="rgba(107,88,124,0.45)" stroke="#F3BF4C" stroke-width="1.2"/>
+            <circle cx="512" cy="12" r="3" fill="#F3BF4C"/>
+            <circle cx="600" cy="12" r="4" fill="#A87FE0"/>
+            <circle cx="688" cy="12" r="3" fill="#F3BF4C"/>
+            <line x1="720" y1="12" x2="1200" y2="12" stroke="rgba(243,191,76,0.35)" stroke-width="1"/>
+        </svg>
+    </div>
+
     <section id="resume">
         <div class="container">
             <div class="section-header">
-                <div class="section-tag">Downloads</div>
+                <div class="section-tag">06 // Downloads</div>
                 <h2>Resume</h2>
                 <p class="section-description">Targeted resumes for your specific hiring needs. Click to preview,
                     download your preferred version.</p>
@@ -2312,7 +2610,7 @@
         });
 
         // Click-to-highlight any clicked topic card in Shining Purple
-        const selectableTopics = document.querySelectorAll('.about-card, .timeline-item, .project-card, #certifications .skill-card');
+        const selectableTopics = document.querySelectorAll('.about-card, .cyber-core-panel, .timeline-item, .project-card, #certifications .skill-card');
         selectableTopics.forEach(card => {
             card.addEventListener('click', function (e) {
                 if (e.target.closest('a, button, iframe')) return;
@@ -2326,7 +2624,7 @@
 
         // Clear highlights when clicking elsewhere
         document.addEventListener('click', (e) => {
-            if (!e.target.closest('.skill-card') && !e.target.closest('.project-card') && !e.target.closest('.timeline-item') && !e.target.closest('.about-card')) {
+            if (!e.target.closest('.skill-card') && !e.target.closest('.project-card') && !e.target.closest('.timeline-item') && !e.target.closest('.about-card') && !e.target.closest('.cyber-core-panel')) {
                 skillCards.forEach(c => c.classList.remove('active'));
                 projectCards.forEach(p => p.classList.remove('highlighted', 'dimmed'));
                 selectableTopics.forEach(c => c.classList.remove('topic-selected'));
