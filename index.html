@@ -21,16 +21,16 @@
         }
 
         :root {
-            --bg-primary: #0a0e27;
-            --bg-secondary: #111827;
-            --bg-card: rgba(17, 24, 39, 0.6);
-            --text-primary: #ffffff;
-            --text-secondary: rgba(255, 255, 255, 0.75);
-            --text-tertiary: rgba(255, 255, 255, 0.5);
-            --accent-primary: #06b6d4;
-            --accent-secondary: #14b8a6;
-            --accent-glow: rgba(6, 182, 212, 0.4);
-            --border: rgba(6, 182, 212, 0.15);
+            --bg-primary: #2D493B;
+            --bg-secondary: #22382D;
+            --bg-card: rgba(31, 52, 41, 0.72);
+            --text-primary: #F3EADB;
+            --text-secondary: rgba(243, 234, 219, 0.82);
+            --text-tertiary: rgba(243, 234, 219, 0.6);
+            --accent-primary: #FF7F50;
+            --accent-secondary: #F3EADB;
+            --accent-glow: rgba(255, 127, 80, 0.38);
+            --border: rgba(243, 234, 219, 0.18);
         }
 
         body {
@@ -51,10 +51,10 @@
             height: 100%;
             z-index: -1;
             background:
-                radial-gradient(ellipse at 20% 30%, rgba(6, 182, 212, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse at 80% 70%, rgba(20, 184, 166, 0.15) 0%, transparent 50%),
-                radial-gradient(ellipse at 50% 50%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
-                linear-gradient(180deg, #0a0e27 0%, #111827 50%, #0a0e27 100%);
+                radial-gradient(ellipse at 20% 30%, rgba(255, 127, 80, 0.14) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, rgba(243, 234, 219, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(255, 127, 80, 0.06) 0%, transparent 55%),
+                linear-gradient(180deg, #2D493B 0%, #22382D 50%, #2D493B 100%);
         }
 
         /* Animated Grid Overlay */
@@ -65,10 +65,10 @@
             width: 100%;
             height: 100%;
             z-index: -1;
-            opacity: 0.03;
+            opacity: 0.04;
             background-image:
-                linear-gradient(rgba(6, 182, 212, 0.3) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(6, 182, 212, 0.3) 1px, transparent 1px);
+                linear-gradient(rgba(243, 234, 219, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(243, 234, 219, 0.3) 1px, transparent 1px);
             background-size: 50px 50px;
             animation: gridMove 30s linear infinite;
         }
@@ -189,8 +189,8 @@
             width: 200px;
             height: 200px;
             background: radial-gradient(circle,
-                    rgba(6, 182, 212, 0.12) 0%,
-                    rgba(20, 184, 166, 0.06) 30%,
+                    rgba(255, 127, 80, 0.14) 0%,
+                    rgba(243, 234, 219, 0.06) 30%,
                     transparent 70%);
             border-radius: 50%;
             pointer-events: none;
@@ -204,7 +204,7 @@
             position: fixed;
             width: 4px;
             height: 4px;
-            background: #fff;
+            background: #F3EADB;
             border-radius: 50%;
             pointer-events: none;
             z-index: 10001;
@@ -235,7 +235,7 @@
             position: fixed;
             width: 28px;
             height: 28px;
-            border: 1px solid rgba(6, 182, 212, 0.4);
+            border: 1px solid rgba(255, 127, 80, 0.45);
             border-radius: 50%;
             pointer-events: none;
             z-index: 10000;
@@ -250,7 +250,7 @@
             left: -5px;
             right: -5px;
             bottom: -5px;
-            border: 1px solid rgba(6, 182, 212, 0.2);
+            border: 1px solid rgba(243, 234, 219, 0.25);
             border-radius: 50%;
             animation: cursorRingSpin 8s linear infinite;
         }
@@ -296,7 +296,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            border: 1px solid rgba(6, 182, 212, 0.3);
+            border: 1px solid rgba(255, 127, 80, 0.35);
             clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
             animation: hexRotate 12s linear infinite reverse;
         }
@@ -308,7 +308,7 @@
             left: 10px;
             right: 10px;
             bottom: 10px;
-            border: 1px solid rgba(20, 184, 166, 0.4);
+            border: 1px solid rgba(243, 234, 219, 0.35);
             clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
             animation: hexRotate 8s linear infinite;
         }
@@ -343,8 +343,8 @@
             border-color: var(--accent-primary);
             border-width: 2px;
             box-shadow:
-                0 0 20px rgba(6, 182, 212, 0.3),
-                inset 0 0 20px rgba(6, 182, 212, 0.1);
+                0 0 20px rgba(255, 127, 80, 0.35),
+                inset 0 0 20px rgba(255, 127, 80, 0.12);
         }
 
         .cursor-hex.hovering {
@@ -428,11 +428,11 @@
 
             0%,
             100% {
-                box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(6, 182, 212, 0.2);
+                box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(255, 127, 80, 0.2);
             }
 
             50% {
-                box-shadow: 0 0 60px var(--accent-primary), 0 0 120px rgba(6, 182, 212, 0.4);
+                box-shadow: 0 0 60px var(--accent-primary), 0 0 120px rgba(255, 127, 80, 0.4);
             }
         }
 
@@ -485,8 +485,8 @@
         }
 
         nav.scrolled {
-            background: rgba(17, 24, 39, 0.9);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+            background: rgba(31, 52, 41, 0.94);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
         }
 
         nav ul {
@@ -626,8 +626,8 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
-            color: white;
+            background: linear-gradient(135deg, #FF7F50 0%, #ff9b73 100%);
+            color: #1e3328;
             box-shadow: 0 10px 40px var(--accent-glow);
             border: none;
         }
@@ -639,7 +639,7 @@
             left: -100%;
             width: 100%;
             height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            background: linear-gradient(90deg, transparent, rgba(243, 234, 219, 0.35), transparent);
             transition: left 0.5s;
         }
 
@@ -655,13 +655,14 @@
         .btn-secondary {
             background: var(--bg-card);
             backdrop-filter: blur(20px);
-            color: var(--accent-primary);
+            color: var(--text-primary);
             border: 1px solid var(--border);
         }
 
         .btn-secondary:hover {
-            background: rgba(6, 182, 212, 0.15);
+            background: rgba(255, 127, 80, 0.16);
             border-color: var(--accent-primary);
+            color: var(--accent-primary);
             transform: translateY(-2px);
         }
 
@@ -757,7 +758,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1) 0%, rgba(20, 184, 166, 0.05) 100%);
+            background: linear-gradient(135deg, rgba(255, 127, 80, 0.1) 0%, rgba(243, 234, 219, 0.05) 100%);
             opacity: 0;
             transition: opacity 0.4s;
             pointer-events: none;
@@ -765,8 +766,8 @@
 
         .glass-card:hover {
             transform: translateY(-10px);
-            border-color: rgba(6, 182, 212, 0.4);
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(6, 182, 212, 0.2);
+            border-color: rgba(255, 127, 80, 0.45);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45), 0 0 60px rgba(255, 127, 80, 0.18);
         }
 
         .glass-card:hover::before {
@@ -819,7 +820,7 @@
 
         .skill-card.active {
             border-color: var(--accent-primary);
-            box-shadow: 0 0 30px rgba(6, 182, 212, 0.3);
+            box-shadow: 0 0 30px rgba(255, 127, 80, 0.35);
         }
 
         .skill-card h3 {
@@ -863,7 +864,7 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.05) 0%, transparent 100%);
+            background: linear-gradient(135deg, rgba(255, 127, 80, 0.06) 0%, transparent 100%);
             opacity: 0;
             transition: opacity 0.4s;
         }
@@ -875,7 +876,7 @@
         .timeline-item:hover {
             transform: translateX(12px);
             border-left-color: var(--accent-secondary);
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4), 0 0 40px rgba(6, 182, 212, 0.15);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35), 0 0 40px rgba(255, 127, 80, 0.16);
         }
 
         .timeline-item h3 {
@@ -934,24 +935,24 @@
         /* Tech Tags - Glassmorphism Effect */
         .tech-tag {
             padding: 8px 18px;
-            background: rgba(6, 182, 212, 0.1);
+            background: rgba(255, 127, 80, 0.12);
             backdrop-filter: blur(8px);
             -webkit-backdrop-filter: blur(8px);
-            border: 1px solid rgba(6, 182, 212, 0.35);
+            border: 1px solid rgba(255, 127, 80, 0.38);
             color: var(--accent-primary);
             border-radius: 10px;
             font-size: 13px;
             font-weight: 700;
             transition: all 0.3s;
             letter-spacing: 0.3px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 0 20px rgba(6, 182, 212, 0.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2), inset 0 0 20px rgba(255, 127, 80, 0.06);
         }
 
         .tech-tag:hover {
-            background: rgba(6, 182, 212, 0.2);
+            background: rgba(255, 127, 80, 0.22);
             border-color: var(--accent-primary);
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 20px rgba(6, 182, 212, 0.2);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3), 0 0 20px rgba(255, 127, 80, 0.25);
         }
 
         /* Projects Grid - Enhanced with Tech Pills at Top */
@@ -976,8 +977,8 @@
             gap: 8px;
             margin-top: auto;
             padding: 10px 16px;
-            background: rgba(6, 182, 212, 0.12);
-            border: 1px solid rgba(6, 182, 212, 0.4);
+            background: rgba(255, 127, 80, 0.14);
+            border: 1px solid rgba(255, 127, 80, 0.45);
             color: var(--accent-primary);
             border-radius: 10px;
             text-decoration: none;
@@ -990,11 +991,11 @@
         }
 
         .project-github-link:hover {
-            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-            color: #050816;
+            background: linear-gradient(135deg, #FF7F50, #ff9b73);
+            color: #1e3328;
             border-color: transparent;
             transform: translateY(-2px);
-            box-shadow: 0 8px 24px rgba(6, 182, 212, 0.35);
+            box-shadow: 0 8px 24px rgba(255, 127, 80, 0.38);
         }
 
         .project-card .tech-stack-top {
@@ -1063,7 +1064,7 @@
         .project-card .viz-thumbnail {
             width: 100%;
             height: 100px;
-            background: linear-gradient(135deg, rgba(6, 182, 212, 0.1), rgba(20, 184, 166, 0.05));
+            background: linear-gradient(135deg, rgba(255, 127, 80, 0.12), rgba(243, 234, 219, 0.06));
             border: 1px solid var(--border);
             border-radius: 8px;
             display: flex;
@@ -1094,13 +1095,13 @@
         }
 
         .viz-chatbot .bubble-user {
-            background: rgba(6, 182, 212, 0.3);
+            background: rgba(255, 127, 80, 0.3);
             align-self: flex-end;
             border-bottom-right-radius: 4px;
         }
 
         .viz-chatbot .bubble-bot {
-            background: rgba(20, 184, 166, 0.2);
+            background: rgba(243, 234, 219, 0.16);
             align-self: flex-start;
             border-bottom-left-radius: 4px;
         }
@@ -1112,8 +1113,8 @@
             border-radius: 50%;
             background: conic-gradient(var(--accent-primary) 0deg 120deg,
                     var(--accent-secondary) 120deg 200deg,
-                    rgba(6, 182, 212, 0.3) 200deg 280deg,
-                    rgba(20, 184, 166, 0.2) 280deg 360deg);
+                    rgba(255, 127, 80, 0.35) 200deg 280deg,
+                    rgba(243, 234, 219, 0.25) 280deg 360deg);
             position: relative;
         }
 
@@ -1164,7 +1165,7 @@
         .viz-fraud .shield {
             width: 100%;
             height: 100%;
-            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            background: linear-gradient(135deg, #FF7F50 0%, #ff9b73 100%);
             clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
             display: flex;
             align-items: center;
@@ -1174,7 +1175,8 @@
         .viz-fraud .shield::after {
             content: '✓';
             font-size: 24px;
-            color: white;
+            color: #1e3328;
+            font-weight: 800;
         }
 
         /* AR/VR Visual - 3D Cube */
@@ -1201,7 +1203,7 @@
             width: 40px;
             height: 40px;
             border: 2px solid var(--accent-primary);
-            background: rgba(6, 182, 212, 0.1);
+            background: rgba(255, 127, 80, 0.12);
         }
 
         .viz-arvr .front {
@@ -1240,7 +1242,7 @@
         /* Project highlight when skill selected */
         .project-card.highlighted {
             border-color: var(--accent-primary);
-            box-shadow: 0 0 40px rgba(6, 182, 212, 0.25);
+            box-shadow: 0 0 40px rgba(255, 127, 80, 0.28);
             transform: translateY(-5px);
         }
 
@@ -1250,7 +1252,7 @@
 
         /* Footer */
         footer {
-            background: rgba(10, 14, 39, 0.9);
+            background: rgba(30, 50, 40, 0.92);
             backdrop-filter: blur(20px);
             border-top: 1px solid var(--border);
             padding: 60px 40px;
@@ -1493,7 +1495,7 @@
         <div class="hero-content">
             <div class="profile-image-container" style="margin-bottom: 24px;">
                 <img src="profile.jpg" alt="Sumesh Chakkaravarthi"
-                    style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center 30%; border: 4px solid var(--accent-primary); box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(6, 182, 212, 0.2); animation: profileGlow 3s ease-in-out infinite;">
+                    style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover; object-position: center 30%; border: 4px solid var(--accent-primary); box-shadow: 0 0 40px var(--accent-glow), 0 0 80px rgba(255, 127, 80, 0.22); animation: profileGlow 3s ease-in-out infinite;">
             </div>
             <div class="hero-badge">AI/ML Engineer • Full-Stack Python Systems</div>
             <h1>Sumesh Chakkaravarthi</h1>
@@ -1541,26 +1543,26 @@
             </div>
             
             <div style="display: flex; justify-content: center; margin-top: 50px; width: 100%;">
-                <div class="glass-card custom-linkedin-card" style="position: relative; padding: 36px 48px; text-align: center; border: 1px solid rgba(0, 119, 181, 0.4); border-radius: 24px; box-shadow: 0 15px 50px rgba(0,0,0,0.6), inset 0 0 20px rgba(0, 119, 181, 0.1); display: flex; flex-direction: column; align-items: center; max-width: 450px; width: 100%; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); overflow: hidden;" onmouseover="this.style.transform='translateY(-8px) scale(1.02)'; this.style.borderColor='rgba(0, 119, 181, 0.8)';" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.borderColor='rgba(0, 119, 181, 0.4)';">
+                <div class="glass-card custom-linkedin-card" style="position: relative; padding: 36px 48px; text-align: center; border: 1px solid rgba(255, 127, 80, 0.4); border-radius: 24px; box-shadow: 0 15px 50px rgba(0,0,0,0.45), inset 0 0 20px rgba(255, 127, 80, 0.08); display: flex; flex-direction: column; align-items: center; max-width: 450px; width: 100%; transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); overflow: hidden;" onmouseover="this.style.transform='translateY(-8px) scale(1.02)'; this.style.borderColor='rgba(255, 127, 80, 0.85)';" onmouseout="this.style.transform='translateY(0) scale(1)'; this.style.borderColor='rgba(255, 127, 80, 0.4)';">
                     
-                    <!-- Decorative LinkedIn Blue Glow -->
-                    <div style="position: absolute; top: -40px; right: -40px; width: 150px; height: 150px; background: #0077b5; filter: blur(60px); opacity: 0.25; border-radius: 50%; pointer-events: none;"></div>
-                    <div style="position: absolute; bottom: -40px; left: -40px; width: 150px; height: 150px; background: var(--accent-primary); filter: blur(60px); opacity: 0.15; border-radius: 50%; pointer-events: none;"></div>
+                    <!-- Decorative Coral & Cream Glow -->
+                    <div style="position: absolute; top: -40px; right: -40px; width: 150px; height: 150px; background: #FF7F50; filter: blur(60px); opacity: 0.22; border-radius: 50%; pointer-events: none;"></div>
+                    <div style="position: absolute; bottom: -40px; left: -40px; width: 150px; height: 150px; background: #F3EADB; filter: blur(60px); opacity: 0.12; border-radius: 50%; pointer-events: none;"></div>
                     
-                    <h3 style="color: var(--text-primary); margin-bottom: 24px; font-size: 22px; font-weight: 800; letter-spacing: 0.5px; position: relative; z-index: 2;">Let's <span style="color: #0077b5;">Connect</span></h3>
+                    <h3 style="color: var(--text-primary); margin-bottom: 24px; font-size: 22px; font-weight: 800; letter-spacing: 0.5px; position: relative; z-index: 2;">Let's <span style="color: #FF7F50;">Connect</span></h3>
                     
                     <div style="position: relative; margin-bottom: 20px; z-index: 2;">
                         <!-- Using the same highly-styled profile image as the hero section -->
-                        <img src="profile.jpg" alt="Sumesh Chakkaravarthi" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; object-position: center 30%; border: 3px solid #0077b5; padding: 4px; background: var(--bg-card); box-shadow: 0 10px 25px rgba(0, 119, 181, 0.4);">
-                        <div style="position: absolute; bottom: 0; right: 0; background: #0077b5; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid var(--bg-card);">
-                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="#ffffff"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>
+                        <img src="profile.jpg" alt="Sumesh Chakkaravarthi" style="width: 110px; height: 110px; border-radius: 50%; object-fit: cover; object-position: center 30%; border: 3px solid #FF7F50; padding: 4px; background: #22382D; box-shadow: 0 10px 25px rgba(255, 127, 80, 0.35);">
+                        <div style="position: absolute; bottom: 0; right: 0; background: #FF7F50; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #22382D;">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="14" height="14" fill="#1e3328"><path d="M4.98 3.5c0 1.381-1.11 2.5-2.48 2.5s-2.48-1.119-2.48-2.5c0-1.38 1.11-2.5 2.48-2.5s2.48 1.12 2.48 2.5zm.02 4.5h-5v16h5v-16zm7.982 0h-4.968v16h4.969v-8.399c0-4.67 6.029-5.052 6.029 0v8.399h4.988v-10.131c0-7.88-8.922-7.593-11.018-3.714v-2.155z"/></svg>
                         </div>
                     </div>
                     
-                    <h4 style="color: white; font-size: 21px; font-weight: 700; margin-bottom: 6px; position: relative; z-index: 2;">Sumesh Chakkaravarthi</h4>
+                    <h4 style="color: #F3EADB; font-size: 21px; font-weight: 700; margin-bottom: 6px; position: relative; z-index: 2;">Sumesh Chakkaravarthi</h4>
                     <p style="color: var(--text-secondary); font-size: 14px; font-weight: 500; margin-bottom: 28px; max-width: 90%; position: relative; z-index: 2;">Data Scientist • ML Engineer</p>
                     
-                    <a href="https://www.linkedin.com/in/sumesh-chakkaravarthi-purushothaman-1236631b7/" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 36px; background: #0077b5; color: white; border-radius: 30px; text-decoration: none; font-weight: 700; font-size: 15px; box-shadow: 0 8px 20px rgba(0, 119, 181, 0.4); transition: all 0.3s; position: relative; z-index: 2;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 25px rgba(0, 119, 181, 0.6)'; this.style.background='#006499';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(0, 119, 181, 0.4)'; this.style.background='#0077b5';">
+                    <a href="https://www.linkedin.com/in/sumesh-chakkaravarthi-purushothaman-1236631b7/" target="_blank" style="display: inline-flex; align-items: center; gap: 8px; padding: 12px 36px; background: #FF7F50; color: #1e3328; border-radius: 30px; text-decoration: none; font-weight: 800; font-size: 15px; box-shadow: 0 8px 20px rgba(255, 127, 80, 0.38); transition: all 0.3s; position: relative; z-index: 2;" onmouseover="this.style.transform='translateY(-3px)'; this.style.boxShadow='0 12px 25px rgba(255, 127, 80, 0.55)'; this.style.background='#ff936a';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 8px 20px rgba(255, 127, 80, 0.38)'; this.style.background='#FF7F50';">
                         View Profile
                     </a>
                 </div>
@@ -1628,8 +1630,8 @@
 
             <div class="timeline-item" style="border-left: 3px solid var(--accent-primary); position: relative;">
                 <div style="position: absolute; top: 0; left: -2px; width: 4px; height: 100%; background: linear-gradient(to bottom, var(--accent-primary), var(--accent-secondary)); border-radius: 2px;"></div>
-                <div style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); padding: 4px 14px; border-radius: 20px; margin-bottom: 10px;">
-                    <span style="font-size: 11px; font-weight: 800; color: #000; text-transform: uppercase; letter-spacing: 1px;">✅ Completed Internship • May – Aug 2026</span>
+                <div style="display: inline-flex; align-items: center; gap: 8px; background: linear-gradient(135deg, #FF7F50, #F3EADB); padding: 4px 14px; border-radius: 20px; margin-bottom: 10px;">
+                    <span style="font-size: 11px; font-weight: 800; color: #1e3328; text-transform: uppercase; letter-spacing: 1px;">✅ Completed Internship • May – Aug 2026</span>
                 </div>
                 <h3>Software Engineer (AI Infrastructure &amp; Automation)</h3>
                 <p class="meta">2Witech Solutions LLC • Andover, MA • May 2026 – Aug 2026</p>
@@ -1763,14 +1765,14 @@
                     style="grid-column: span 3; border: 2px solid var(--accent-primary); box-shadow: 0 0 30px var(--accent-glow); position: relative; overflow: hidden;">
                     <!-- Animated background gradient -->
                     <div
-                        style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(6, 182, 212, 0.05) 0%, transparent 50%, rgba(20, 184, 166, 0.05) 100%); pointer-events: none;">
+                        style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(135deg, rgba(255, 127, 80, 0.07) 0%, transparent 50%, rgba(243, 234, 219, 0.05) 100%); pointer-events: none;">
                     </div>
 
                     <div
                         style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; position: relative;">
                         <div class="tech-stack-top">
                             <span class="tech-tag"
-                                style="background: linear-gradient(135deg, var(--accent-primary), #14b8a6); color: #000; font-weight: 800; padding: 10px 16px;">⭐
+                                style="background: linear-gradient(135deg, #FF7F50, #F3EADB); color: #1e3328; font-weight: 800; padding: 10px 16px;">⭐
                                 CAPSTONE</span>
                             <span class="tech-tag">PostgreSQL</span>
                             <span class="tech-tag">Python</span>
@@ -1783,7 +1785,7 @@
                     <div class="project-header" style="margin-bottom: 12px;">
                         <div class="icon" style="font-size: 36px;">📊</div>
                         <h3
-                            style="font-size: 24px; background: linear-gradient(90deg, #fff, var(--accent-primary)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                            style="font-size: 24px; background: linear-gradient(90deg, #F3EADB, #FF7F50); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
                             SGC Growth Intelligence: Strategic Partner & Vendor Dashboard</h3>
                     </div>
                     <p style="color: var(--accent-primary); font-size: 13px; font-weight: 600; margin-bottom: 20px;">
@@ -1792,27 +1794,27 @@
 
                     <!-- Key Metrics Bar -->
                     <div
-                        style="display: flex; gap: 20px; margin-bottom: 24px; padding: 16px; background: rgba(6, 182, 212, 0.08); border-radius: 12px; border: 1px solid rgba(6, 182, 212, 0.2);">
+                        style="display: flex; gap: 20px; margin-bottom: 24px; padding: 16px; background: rgba(255, 127, 80, 0.08); border-radius: 12px; border: 1px solid rgba(243, 234, 219, 0.2);">
                         <div style="text-align: center; flex: 1;">
                             <div style="font-size: 28px; font-weight: 800; color: var(--accent-primary);">5,000+</div>
                             <div style="font-size: 11px; color: var(--text-tertiary); text-transform: uppercase;">
                                 Records Migrated</div>
                         </div>
-                        <div style="width: 1px; background: rgba(6, 182, 212, 0.3);"></div>
+                        <div style="width: 1px; background: rgba(243, 234, 219, 0.25);"></div>
                         <div style="text-align: center; flex: 1;">
                             <div style="font-size: 28px; font-weight: 800; color: var(--accent-primary);">200+</div>
                             <div style="font-size: 11px; color: var(--text-tertiary); text-transform: uppercase;">Target
                                 Accounts</div>
                         </div>
-                        <div style="width: 1px; background: rgba(6, 182, 212, 0.3);"></div>
+                        <div style="width: 1px; background: rgba(243, 234, 219, 0.25);"></div>
                         <div style="text-align: center; flex: 1;">
                             <div style="font-size: 28px; font-weight: 800; color: var(--accent-primary);">40%</div>
                             <div style="font-size: 11px; color: var(--text-tertiary); text-transform: uppercase;">Effort
                                 Reduced</div>
                         </div>
-                        <div style="width: 1px; background: rgba(6, 182, 212, 0.3);"></div>
+                        <div style="width: 1px; background: rgba(243, 234, 219, 0.25);"></div>
                         <div style="text-align: center; flex: 1;">
-                            <div style="font-size: 28px; font-weight: 800; color: #14b8a6;">3</div>
+                            <div style="font-size: 28px; font-weight: 800; color: #F3EADB;">3</div>
                             <div style="font-size: 11px; color: var(--text-tertiary); text-transform: uppercase;">Phases
                                 Delivered</div>
                         </div>
@@ -1821,8 +1823,8 @@
                     <!-- Phase Cards -->
                     <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px;">
                         <div
-                            style="background: rgba(6, 182, 212, 0.06); padding: 16px; border-radius: 10px; border-left: 3px solid var(--accent-primary);">
-                            <h4 style="color: var(--accent-primary); font-size: 14px; margin-bottom: 12px;">🔧 Phase 1:
+                            style="background: rgba(255, 127, 80, 0.08); padding: 16px; border-radius: 10px; border-left: 3px solid #FF7F50;">
+                            <h4 style="color: #FF7F50; font-size: 14px; margin-bottom: 12px;">🔧 Phase 1:
                                 Data Engineering</h4>
                             <ul style="font-size: 12px; color: var(--text-secondary); line-height: 1.7;">
                                 <li>Architected PostgreSQL infrastructure</li>
@@ -1831,8 +1833,8 @@
                             </ul>
                         </div>
                         <div
-                            style="background: rgba(20, 184, 166, 0.06); padding: 16px; border-radius: 10px; border-left: 3px solid #14b8a6;">
-                            <h4 style="color: #14b8a6; font-size: 14px; margin-bottom: 12px;">📈 Phase 2: Business
+                            style="background: rgba(243, 234, 219, 0.07); padding: 16px; border-radius: 10px; border-left: 3px solid #F3EADB;">
+                            <h4 style="color: #F3EADB; font-size: 14px; margin-bottom: 12px;">📈 Phase 2: Business
                                 Intelligence</h4>
                             <ul style="font-size: 12px; color: var(--text-secondary); line-height: 1.7;">
                                 <li>Dynamic Tableau & Power BI mapping</li>
@@ -1841,8 +1843,8 @@
                             </ul>
                         </div>
                         <div
-                            style="background: rgba(139, 92, 246, 0.06); padding: 16px; border-radius: 10px; border-left: 3px solid #8b5cf6;">
-                            <h4 style="color: #8b5cf6; font-size: 14px; margin-bottom: 12px;">🤖 Phase 3: ML Bridge</h4>
+                            style="background: rgba(255, 127, 80, 0.08); padding: 16px; border-radius: 10px; border-left: 3px solid #ff9b73;">
+                            <h4 style="color: #ff9b73; font-size: 14px; margin-bottom: 12px;">🤖 Phase 3: ML Bridge</h4>
                             <ul style="font-size: 12px; color: var(--text-secondary); line-height: 1.7;">
                                 <li>Applied ML Predictive Vendor Scoring</li>
                                 <li>Accelerated analytics & tracking</li>
@@ -1860,9 +1862,9 @@
                         <span class="tech-tag">DoWhy</span>
                         <span class="tech-tag">PostgreSQL</span>
                     </div>
-                    <div class="viz-thumbnail" style="flex-direction: column; gap: 6px; padding: 12px; background: linear-gradient(135deg, rgba(6, 182, 212, 0.14), rgba(168, 85, 247, 0.12));">
-                        <div style="font-size: 11px; font-weight: 800; color: var(--accent-primary); letter-spacing: 0.8px;">SILENTSQL-BENCH</div>
-                        <div style="font-size: 16px; font-weight: 800; color: #fff;">100% BTR • 0% FSR</div>
+                    <div class="viz-thumbnail" style="flex-direction: column; gap: 6px; padding: 12px; background: linear-gradient(135deg, rgba(255, 127, 80, 0.16), rgba(243, 234, 219, 0.08));">
+                        <div style="font-size: 11px; font-weight: 800; color: #FF7F50; letter-spacing: 0.8px;">SILENTSQL-BENCH</div>
+                        <div style="font-size: 16px; font-weight: 800; color: #F3EADB;">100% BTR • 0% FSR</div>
                         <div style="font-size: 10px; color: var(--text-secondary);">8.59 ms P50 MCP Gateway</div>
                     </div>
                     <div class="project-header">
@@ -1885,9 +1887,9 @@
                         <span class="tech-tag">MCP v2</span>
                         <span class="tech-tag">CUDA</span>
                     </div>
-                    <div class="viz-thumbnail" style="flex-direction: column; gap: 6px; padding: 12px; background: linear-gradient(135deg, rgba(20, 184, 166, 0.14), rgba(6, 182, 212, 0.12));">
-                        <div style="font-size: 11px; font-weight: 800; color: #14b8a6; letter-spacing: 0.8px;">WHITE-BOX vLLM TELEMETRY</div>
-                        <div style="font-size: 16px; font-weight: 800; color: #fff;">1.000 AUROC • 16,000× Mem ↓</div>
+                    <div class="viz-thumbnail" style="flex-direction: column; gap: 6px; padding: 12px; background: linear-gradient(135deg, rgba(243, 234, 219, 0.10), rgba(255, 127, 80, 0.14));">
+                        <div style="font-size: 11px; font-weight: 800; color: #FF7F50; letter-spacing: 0.8px;">WHITE-BOX vLLM TELEMETRY</div>
+                        <div style="font-size: 16px; font-weight: 800; color: #F3EADB;">1.000 AUROC • 16,000× Mem ↓</div>
                         <div style="font-size: 10px; color: var(--text-secondary);">Conformal E-Process • Cal FAR 0.03</div>
                     </div>
                     <div class="project-header">
@@ -1910,9 +1912,9 @@
                         <span class="tech-tag">TreeSHAP</span>
                         <span class="tech-tag">Redpanda</span>
                     </div>
-                    <div class="viz-thumbnail" style="flex-direction: column; gap: 6px; padding: 12px; background: linear-gradient(135deg, rgba(59, 130, 246, 0.14), rgba(6, 182, 212, 0.12));">
-                        <div style="font-size: 11px; font-weight: 800; color: #38bdf8; letter-spacing: 0.8px;">INDUSTRIAL IOT &amp; DIGITAL TWIN</div>
-                        <div style="font-size: 16px; font-weight: 800; color: #fff;">5,240 pkts/s • 14.2 ms p99</div>
+                    <div class="viz-thumbnail" style="flex-direction: column; gap: 6px; padding: 12px; background: linear-gradient(135deg, rgba(255, 127, 80, 0.14), rgba(45, 73, 59, 0.45));">
+                        <div style="font-size: 11px; font-weight: 800; color: #FF7F50; letter-spacing: 0.8px;">INDUSTRIAL IOT &amp; DIGITAL TWIN</div>
+                        <div style="font-size: 16px; font-weight: 800; color: #F3EADB;">5,240 pkts/s • 14.2 ms p99</div>
                         <div style="font-size: 10px; color: var(--text-secondary);">0.00% Packet Drop • 45-Day RUL</div>
                     </div>
                     <div class="project-header">
@@ -1935,7 +1937,7 @@
                         <span class="tech-tag">Scikit-Learn</span>
                     </div>
                     <div class="viz-thumbnail">
-                        <div class="viz-fraud" style="display: flex; align-items: center; justify-content: center; background: rgba(245, 158, 11, 0.1);">
+                        <div class="viz-fraud" style="display: flex; align-items: center; justify-content: center; background: rgba(255, 127, 80, 0.12);">
                             <div style="font-size: 64px;">🚖</div>
                         </div>
                     </div>
@@ -2001,8 +2003,8 @@
                             <svg viewBox="0 0 100 40">
                                 <defs>
                                     <linearGradient id="gradient" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="rgba(6,182,212,0.4)" />
-                                        <stop offset="100%" stop-color="rgba(6,182,212,0)" />
+                                        <stop offset="0%" stop-color="rgba(255,127,80,0.45)" />
+                                        <stop offset="100%" stop-color="rgba(255,127,80,0)" />
                                     </linearGradient>
                                 </defs>
                                 <path class="area" d="M0,35 Q15,30 25,25 T50,20 T75,15 T100,10 L100,40 L0,40 Z" />
@@ -2113,7 +2115,7 @@
                     <h3 style="font-size: 28px; margin-bottom: 12px;">🤖 AI / ML Engineer</h3>
                     <p style="font-size: 12px; margin-bottom: 16px; color: var(--text-tertiary);">PyTorch • LangChain • RAG • MLflow • Docker • SHAP</p>
                     <div
-                        style="background: #1a1a2e; border-radius: 8px; overflow: hidden; margin-bottom: 16px; height: 320px;">
+                        style="background: #22382D; border-radius: 8px; overflow: hidden; margin-bottom: 16px; height: 320px;">
                         <iframe src="Sumesh_AIML_resume.pdf" style="width: 100%; height: 100%; border: none;"></iframe>
                     </div>
                     <a href="Sumesh_AIML_resume.pdf" download class="btn btn-primary"
@@ -2123,7 +2125,7 @@
                     <h3 style="font-size: 28px; margin-bottom: 12px;">⚙️ ML / Software Engineer</h3>
                     <p style="font-size: 12px; margin-bottom: 16px; color: var(--text-tertiary);">Python • REST APIs • WebSockets • AWS • Kubernetes</p>
                     <div
-                        style="background: #1a1a2e; border-radius: 8px; overflow: hidden; margin-bottom: 16px; height: 320px;">
+                        style="background: #22382D; border-radius: 8px; overflow: hidden; margin-bottom: 16px; height: 320px;">
                         <iframe src="Sumesh_Purushothaman_MLE.pdf" style="width: 100%; height: 100%; border: none;"></iframe>
                     </div>
                     <a href="Sumesh_Purushothaman_MLE.pdf" download class="btn btn-primary"
@@ -2318,7 +2320,7 @@
                 // Draw node
                 ctx.beginPath();
                 ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(6, 182, 212, 0.5)';
+                ctx.fillStyle = 'rgba(243, 234, 219, 0.45)';
                 ctx.fill();
 
                 // Draw connections to nearby nodes
@@ -2328,7 +2330,7 @@
                         ctx.beginPath();
                         ctx.moveTo(node.x, node.y);
                         ctx.lineTo(other.x, other.y);
-                        ctx.strokeStyle = `rgba(6, 182, 212, ${0.15 * (1 - d / 120)})`;
+                        ctx.strokeStyle = `rgba(255, 127, 80, ${0.22 * (1 - d / 120)})`;
                         ctx.lineWidth = 0.5;
                         ctx.stroke();
                     }
