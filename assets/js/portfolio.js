@@ -312,9 +312,11 @@
      -------------------------------------------------------------------------- */
   const mobileBtn = document.getElementById("mobile-menu-btn");
   const mobileDrawer = document.getElementById("mobile-drawer");
+  const mobileCloseBtn = document.getElementById("mobile-drawer-close");
 
   function setDrawerOpen(open) {
     mobileDrawer?.classList.toggle("open", open);
+    mobileDrawer?.setAttribute("aria-hidden", String(!open));
     mobileBtn?.setAttribute("aria-expanded", String(open));
     document.body.style.overflow = open ? "hidden" : "";
   }
@@ -324,8 +326,10 @@
     setDrawerOpen(!isOpen);
   });
 
-  mobileDrawer?.querySelectorAll("a").forEach((a) => {
-    a.addEventListener("click", () => setDrawerOpen(false));
+  mobileCloseBtn?.addEventListener("click", () => setDrawerOpen(false));
+
+  mobileDrawer?.querySelectorAll("a, button[data-open-cmdk]").forEach((el) => {
+    el.addEventListener("click", () => setDrawerOpen(false));
   });
 
   /* --------------------------------------------------------------------------

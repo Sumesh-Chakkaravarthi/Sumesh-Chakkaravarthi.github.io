@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="description" content="Sumesh Chakkaravarthi Purushothaman — AI/ML & Systems Engineer building vLLM control planes, MCP verification gateways, PINN telemetry, and production Python systems.">
   <meta name="theme-color" content="#072D59">
   <meta property="og:title" content="Sumesh Chakkaravarthi — AI/ML & Systems Engineer">
@@ -82,7 +82,11 @@
   </nav>
 
   <!-- Mobile Navigation Drawer -->
-  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation">
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+    <div class="mobile-drawer-head">
+      <span class="mobile-drawer-brand">Menu</span>
+      <button type="button" class="mobile-drawer-close" id="mobile-drawer-close" aria-label="Close menu">×</button>
+    </div>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#skills">Arsenal</a></li>
@@ -92,7 +96,8 @@
       <li><a href="#certifications">Credentials</a></li>
       <li><a href="#resume">Resume</a></li>
     </ul>
-    <div style="display:flex; flex-direction:column; gap:12px;">
+    <div class="mobile-drawer-ctas">
+      <button type="button" class="btn btn-outline btn-pill" data-open-cmdk>Search &amp; Quick Jump</button>
       <a href="mailto:purushothaman.s@northeastern.edu" class="btn btn-primary btn-pill">Get in touch</a>
       <a href="https://github.com/Sumesh-Chakkaravarthi" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-pill">GitHub ↗</a>
     </div>

@@ -319,18 +319,27 @@
   );
   setSqlScenario("fanout");
 
-  /* --- HiDPI Canvas Helper --- */
+  /* --- HiDPI Canvas Helper (only reallocates backing buffer when size changes!) --- */
   function resizeCanvasHiDPI(canvas) {
     if (!canvas) return null;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const rect = canvas.getBoundingClientRect();
     if (!rect.width || !rect.height) return null;
-    canvas.width = Math.round(rect.width * dpr);
-    canvas.height = Math.round(rect.height * dpr);
+    const targetW = Math.round(rect.width * dpr);
+    const targetH = Math.round(rect.height * dpr);
+    if (canvas.width !== targetW || canvas.height !== targetH) {
+      canvas.width = targetW;
+      canvas.height = targetH;
+    }
     const ctx = canvas.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { ctx, w: rect.width, h: rect.height };
   }
+
+  window.addEventListener("resize", () => {
+    if (activeLab === "vigilrt") resizeCanvasHiDPI(vigilCanvas);
+    if (activeLab === "streampulse") resizeCanvasHiDPI(streamCanvas);
+  }, { passive: true });
 
   /* --- Tab B: VigilRT Live White-Box Activation Oscilloscope --- */
   const vigilCanvas = document.getElementById("vigil-canvas");
