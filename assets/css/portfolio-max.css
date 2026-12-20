@@ -1247,6 +1247,87 @@ body::after {
   transition: opacity 0.18s ease, transform 0.18s ease !important;
 }
 
+/* Deep-Dive Case Study Modal Grid & Rich Experience Layout */
+.footer-btn-main {
+  background: var(--accent) !important;
+  color: var(--accent-ink) !important;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.35);
+}
+
+.career-expand-btn {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--surface-border-strong);
+}
+
+.modal-deep-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0 22px;
+}
+
+.modal-deep-card {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: var(--surface-alt);
+  border: 1px solid var(--surface-border);
+}
+
+.modal-deep-card h4 {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 8px;
+}
+
+.modal-deep-card p,
+.modal-deep-card li {
+  font-size: 0.87rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+.modal-deep-card ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.modal-deep-card li {
+  position: relative;
+  padding-left: 14px;
+}
+
+.modal-deep-card li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 5px;
+  height: 1.5px;
+  background: var(--accent-text);
+}
+
+.career-context-note {
+  font-size: 0.9rem;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+  margin-bottom: 14px;
+  padding-left: 14px;
+  border-left: 2px solid var(--accent-text);
+}
+
+@media (max-width: 680px) {
+  .modal-deep-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .mobile-drawer-head {
   display: flex;
   justify-content: space-between;

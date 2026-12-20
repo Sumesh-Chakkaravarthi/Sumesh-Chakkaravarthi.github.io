@@ -1,12 +1,20 @@
 /* ==========================================================================
-   Sumesh Chakkaravarthi — Portfolio Interactive Engine
-   7 Live Reference Palettes • Project Filtering • Case-Study Modal • Motion
+   Sumesh Chakkaravarthi · Editorial Applied Intelligence Portfolio
+   6 Live Reference Palettes • Project Filtering • Deep Case Study Modal
    ========================================================================== */
 
 (function () {
   "use strict";
 
   const PALETTES = [
+    {
+      id: "butter",
+      name: "Butter Coral",
+      ref: "#F5E8CC · #F34E3D · #55263D",
+      swatches: ["#F5E8CC", "#F34E3D", "#55263D"],
+      heroArt: "assets/img/hd/project-university.jpg",
+      heroPos: "66% 48%",
+    },
     {
       id: "visionary",
       name: "Visionary",
@@ -40,14 +48,6 @@
       heroPos: "66% 52%",
     },
     {
-      id: "butter",
-      name: "Butter Coral",
-      ref: "#F5E8CC · #F34E3D · #55263D",
-      swatches: ["#F5E8CC", "#F34E3D", "#55263D"],
-      heroArt: "assets/img/hd/project-university.jpg",
-      heroPos: "66% 48%",
-    },
-    {
       id: "mandarin",
       name: "Mandarin Forest",
       ref: "#FD550A · #015D47 · #E0F354",
@@ -55,130 +55,256 @@
       heroArt: "assets/img/hd/project-streampulse.jpg",
       heroPos: "58% 48%",
     },
-    {
-      id: "glacier",
-      name: "Glacier Lemon",
-      ref: "#62A7EA · #0C1B48 · #F2EA1E",
-      swatches: ["#62A7EA", "#0C1B48", "#F2EA1E"],
-      heroArt: "assets/img/hd/project-taxi.jpg",
-      heroPos: "62% 48%",
-    },
   ];
 
   const PROJECT_DATA = {
     capstone: {
       kicker: "01 // Flagship Capstone · Northeastern University",
-      title: "SGC Growth Intelligence: Strategic Partner & Vendor Dashboard",
-      metrics: "5,000+ Records · 200+ Accounts · 40% Effort ↓ · 3 Phases",
+      title: "SGC Growth Intelligence: Strategic Partner and Vendor Dashboard",
+      metrics: "5,000+ Records · 200+ Accounts · 40% Effort Reduced · 3 Phases",
       image: "assets/img/hd/project-capstone.jpg",
       description:
-        "End-to-end analytics intelligence platform unifying partner and vendor ecosystems across PostgreSQL, BI dashboards, and predictive ML vendor scoring. Engineered for executive strategy and spatial market discovery.",
-      tags: ["PostgreSQL", "Python", "Tableau", "Power BI", "ETL", "Applied ML"],
+        "Built as a flagship graduate analytics capstone, SGC Growth Intelligence turns fragmented spreadsheets and disconnected vendor directories into a single governed decision platform. Spanning relational database engineering, geospatial business intelligence, and applied machine learning vendor scoring, the system enables leadership to discover underserved regions, evaluate partner capacity, and prioritize outreach with measurable speed and accuracy.",
+      tags: ["PostgreSQL", "Python", "Tableau", "Power BI", "ETL", "Geospatial Analytics", "Applied ML"],
       github: "",
       phases: [
         {
           title: "Phase 1 · Data Engineering",
-          body: "Architected PostgreSQL schema, automated ETL migrations across 5,000+ records, and deployed fuzzy deduplication workflows.",
+          body: "Designed normalized PostgreSQL schemas, automated Python extraction and loading pipelines across more than 5,000 records, and deployed fuzzy deduplication logic to reconcile naming inconsistencies and eliminate duplicate partner profiles.",
         },
         {
           title: "Phase 2 · Business Intelligence",
-          body: "Delivered dynamic Tableau & Power BI geospatial heat maps, sector breakdowns, and spatial vendor clustering for 200+ accounts.",
+          body: "Published interactive Tableau and Power BI workbooks featuring geospatial heat maps, industry sector rollups, and spatial clustering overlays covering more than 200 strategic target accounts for executive reviews.",
         },
         {
-          title: "Phase 3 · ML Bridge",
-          body: "Integrated applied ML predictive vendor scoring and automated pipeline KPI tracking, cutting manual reporting effort by 40%.",
+          title: "Phase 3 · Applied ML Bridge",
+          body: "Introduced predictive vendor scoring features alongside automated metric tracking jobs, allowing account teams to rank expansion prospects consistently and reducing manual analyst reporting effort by 40%.",
         },
+      ],
+      architecture: [
+        "Normalized PostgreSQL star schema preserving partner lineage, audit timestamps, and repeatable migration scripts.",
+        "Fuzzy string matching and entity resolution pipelines consolidating conflicting vendor titles across source exports.",
+        "Dual BI presentation layer separating executive scorecards in Power BI from deep geographic exploration in Tableau.",
+      ],
+      outcomes: [
+        "Unified over 5,000 raw records into a single clean analytical source of truth with zero duplicate account entries.",
+        "Accelerated regional market prioritization across more than 200 strategic partner and vendor accounts.",
+        "Reduced recurring manual data preparation and presentation assembly time by 40% each reporting cycle.",
       ],
     },
     falsifysql: {
-      kicker: "02 // Dec 2026 · Neurosymbolic SQL Verification & RLVR",
+      kicker: "02 // Dec 2026 · Neurosymbolic SQL Verification and RLVR",
       title: "FalsifySQL",
       metrics: "100.0% BTR (vs. 0.0% raw) · 0.0% FSR (vs. 93.1%) · 8.59 ms P50 / 91.77 ms P95",
       image: "assets/img/hd/project-falsifysql.jpg",
       description:
-        "5-Layer neurosymbolic MCP verification gateway (stdio + Streamable HTTP) using sqlglot[c] AST security and grain-FD profiling to intercept 1:N fan-out joins, snapshot-sum overcounts, and partial-period bias. Integrates ruptures PELT changepoints, MAPIE conformal CQR/ACI intervals, DoWhy/EconML AIPW causal refutation, and 4-bit QLoRA GRPO repair (Qwen3-8B + vLLM + XGrammar EBNF) verified via Counterexample Micro-DB on 260 tasks.",
-      tags: ["Python", "sqlglot[c]", "DoWhy / EconML", "MAPIE / PELT", "QLoRA GRPO", "vLLM", "XGrammar", "FastMCP", "PGVector", "Kubernetes"],
+        "Syntax errors fail loudly and harmlessly. The costly enterprise failure occurs when an AI data agent generates SQL that compiles cleanly, runs in milliseconds, and silently returns plausible yet mathematically wrong executive metrics. FalsifySQL places a deterministic, statistical, causal, and reinforcement learning verification plane at the Model Context Protocol boundary between AI agents and production warehouses, attempting to falsify every query before a single number leaves the database.",
+      tags: ["Python", "sqlglot[c]", "DoWhy", "EconML", "MAPIE", "PELT", "QLoRA GRPO", "vLLM", "XGrammar", "FastMCP", "PGVector", "Kubernetes"],
       github: "https://github.com/Sumesh-Chakkaravarthi/falsifysql",
+      phases: [
+        {
+          title: "Gate 1 · AST and Grain Profiling",
+          body: "Uses sqlglot[c] AST allowlists, dangerous UDF blocks, tenant predicate injection, EXPLAIN dry runs, and empirical grain functional dependency profiling to catch 1:N fan out chasm traps, 90 day snapshot sum overcounts, partial period bias, and fabricated filter enums.",
+        },
+        {
+          title: "Gate 2 · Regime and Conformal Checks",
+          body: "Runs ruptures PELT L2 changepoint segmentation linked to versioned business context commits, paired with split conformalized quantile regression, adaptive conformal inference, an anytime valid online martingale test, and Shapley slice attributions.",
+        },
+        {
+          title: "Gate 3 and Layer 4 · Causal and RLVR",
+          body: "Executes DoWhy and EconML doubly robust AIPW estimation with placebo permutation refutation on causal prompts, then repairs broken SQL using 4 bit QLoRA GRPO on Qwen3 8B with XGrammar EBNF constraints verified on an adversarial Counterexample Micro DB.",
+        },
+      ],
+      architecture: [
+        "Decouples SQL generation from mathematical falsification so language models can never grade their own arithmetic.",
+        "Four signal deterministic GRPO reward combining syntax safety (0.20), clean grain invariants (0.25), counterexample execution accuracy (0.40), and calibrated abstention (0.15).",
+        "Counterexample Micro DB duplicates child rows and appends snapshot partitions so reward hacking repairs fail immediately.",
+        "Ships as a FastMCP gateway supporting both stdio and Streamable HTTP transports, Postgres with PGVector context memory, and automated SQL pull request guards.",
+      ],
+      outcomes: [
+        "Achieved 100.0% Business Truth Rate across 260 adversarial SilentSQL Bench tasks compared with 0.0% for unguarded SQL and 80.0% for detection alone.",
+        "Reduced False Success Rate from 93.1% raw down to 0.0% while holding 100.0% precision on clean control queries.",
+        "Delivered 8.59 ms median latency and 91.77 ms P95 latency at the MCP gateway boundary.",
+      ],
     },
     vigilrt: {
-      kicker: "03 // Dec 2026 · White-Box vLLM Runtime Control Plane",
+      kicker: "03 // Dec 2026 · White Box vLLM Runtime Control Plane",
       title: "VigilRT",
-      metrics: "1.000 AUROC (vs. 0.068) · 16,000× Mem ↓ · 12.71 GB VRAM @ 32K FP8 · 18/18 CI",
+      metrics: "1.000 AUROC (vs. 0.068) · 16,000× Mem Reduction · 12.71 GB VRAM @ 32K FP8 · 18/18 CI",
       image: "assets/img/hd/hero-onyx-vigilrt.jpg",
       description:
-        "Zero-fork vllm.general_plugins/endpoint_plugins runtime extracting boundary residual states without host-device sync and scoring paged K-cache blocks (4:1 GQA), cutting 16K attention RAM from 64 GB to 4.0 MB. Trains 3 FP32 bottleneck MLP probes (1.57M params) + diagonal Fisher LDA for 32K FP8 Qwen3-8B (0.03 FAR at α = 0.05), CUDA-graph-safe SLERP steering (max norm drift 9.54 × 10⁻⁷), attention context surgery, OpenTelemetry tracing, and an MCP v2 interlock proxy.",
-      tags: ["Python", "PyTorch", "vLLM Plugins", "CUDA Graphs", "Fisher LDA", "Conformal E-Processes", "SLERP", "OpenTelemetry", "FastAPI"],
+        "External LLM judges add latency and inherit the exact same context rot and prompt hijacking vulnerabilities as the agent they monitor. VigilRT instruments live Qwen3 8B transformer activations directly inside vLLM through zero fork entry points, detecting indirect prompt injection, context degradation, and repetitive tool loops before an irreversible action executes. Every engineering choice respects GPU memory math, CUDA graph capture rules, and strict sequential error control.",
+      tags: ["Python", "PyTorch", "vLLM Plugins", "CUDA Graphs", "Fisher LDA", "Conformal E Processes", "SLERP", "OpenTelemetry", "FastAPI"],
       github: "https://github.com/Sumesh-Chakkaravarthi/vigilrt",
+      phases: [
+        {
+          title: "Tier 0 · Zero Fork Telemetry",
+          body: "Packages exclusively through vllm.general_plugins and vllm.endpoint_plugins with an idempotent guard and environment kill switch. Captures boundary residual states at layers 18, 24, and 30 and computes linear boundary attention directly over resident paged K blocks with 4:1 grouped query head expansion.",
+        },
+        {
+          title: "Tier 1 · Probes and Steering",
+          body: "Runs three FP32 bottleneck MLP probes totaling 1.57M parameters alongside diagonal Fisher LDA head weighting that preserves signal across multi turn distractor heads. Triggers branchless CUDA graph safe SLERP spherical steering preserving exact residual vector norms.",
+        },
+        {
+          title: "Tier 2 and 3 · Surgery and Proxy",
+          body: "Performs turn boundary context surgery evicting noisy tool payloads into compact handle teasers to protect prefix caching, backed by a deterministic MCP v2 proxy enforcing CAREFUL Bench effect labels, idempotency deduplication, and OpenTelemetry traces.",
+        },
+      ],
+      architecture: [
+        "Drops 16K token attention memory 16,000× from 64.00 GB down to 4.00 MB by scoring only the boundary query against active post RoPE K cache blocks (0.537 GFLOPs, roughly 0.133 ms bandwidth read on RTX 4090).",
+        "Eliminates naive posterior odds squaring via Bayes prior odds correction and pairs predictable betting martingales with supremum conformal calibration plus Clopper Pearson conservatism and Kolmogorov Smirnov drift tracking.",
+        "Ships a TextReminderBaseline ablation mode and exact single 24 GB GPU budget: 8.19 GB FP8 weights, 4.50 GB 32K KV cache, 6.01 MB probes, 4.00 MB attention buffer, and 128.0 KiB steering bank.",
+      ],
+      outcomes: [
+        "Reached 1.000 multi turn AUROC with diagonal Fisher LDA weighting versus 0.068 for unweighted attention averaging.",
+        "Attained 1.000 detection rate (confidence interval 0.963 to 1.0) at a calibrated false alarm rate of 0.03 with alpha 0.05 across 200 sequential episodes.",
+        "Preserved residual L2 norms under SLERP steering with maximum drift of 9.54 × 10⁻⁷ and passed 18 of 18 automated CI tests in 0.21 seconds.",
+      ],
     },
     streampulse: {
-      kicker: "04 // Nov 2026 · Industrial IIoT Telemetry & PINN Anomaly Engine",
+      kicker: "04 // Nov 2026 · Industrial IIoT Telemetry and PINN Engine",
       title: "StreamPulse AI",
-      metrics: "5,240 pkts/s · 2.1 ms P50 / 14.2 ms P99 · 0.00% Packet Loss · 45-Day RUL",
+      metrics: "5,240 pkts/s · 2.1 ms P50 / 14.2 ms P99 · 0.00% Packet Loss · 45 Day RUL",
       image: "assets/img/hd/project-streampulse.jpg",
       description:
-        "Distributed IIoT telemetry (Redpanda Kafka, 18 FastAPI endpoints, WebSockets, SQLite edge buffering) enforcing Nernstian (54–62 mV/pH) and Cottrell PINN guardrails alongside Isolation Forest detectors. Pairs TreeSHAP with an LLM CoT diagnostic agent querying ASTM D1293-18 / EPA 180.1 / ISO 17025 SOPs, exposed via Prometheus /metrics and validated under Locust load testing.",
-      tags: ["Python", "FastAPI", "Redpanda (Kafka)", "PINNs", "TreeSHAP", "CoT Agents", "TimescaleDB", "Prometheus", "Locust"],
+        "Purely statistical anomaly detectors produce overwhelming false alerts on industrial instrumentation because they ignore physical chemistry. StreamPulse AI fuses distributed Kafka streaming with physics informed neural constraints encoding Nernstian potentiometric slope envelopes and Cottrell diffusion decay curves directly into the live monitoring pipeline. When hardware drift occurs, explainable TreeSHAP attributions feed a reasoning diagnostic agent grounded in formal laboratory standard operating procedures.",
+      tags: ["Python", "FastAPI", "Redpanda Kafka", "PINNs", "TreeSHAP", "CoT Agents", "TimescaleDB", "Prometheus", "Locust"],
       github: "https://github.com/Sumesh-Chakkaravarthi/StreamPulse-AI",
+      phases: [
+        {
+          title: "Ingestion and Resilience",
+          body: "Streams high volume industrial sensor packets through Redpanda Kafka into 18 FastAPI endpoints and live WebSocket feeds, persisting time series history in TimescaleDB while buffering offline packets safely in SQLite edge storage during network interruptions.",
+        },
+        {
+          title: "Physics Guardrails and Drift",
+          body: "Combines hard Nernstian (54 to 62 mV/pH) and Cottrell electrochemical bounds with Isolation Forest scoring and sequential drift autoencoders to separate genuine probe fouling or electrolyte depletion from benign transient noise.",
+        },
+        {
+          title: "Diagnostics and RUL Twins",
+          body: "Feeds ranked TreeSHAP feature contributions into a chain of thought diagnostic agent retrieving ASTM D1293, EPA 180.1, and ISO 17025 standard procedures, alongside digital twin forecasts tracking 45 day remaining useful life.",
+        },
+      ],
+      architecture: [
+        "Store and forward SQLite edge buffering guarantees zero lost sensor frames through transient plant connectivity drops.",
+        "Decoupled ingestion, physics scoring, diagnostic reasoning, and Prometheus observability exporters allow horizontal scaling without starving live dashboards.",
+        "Structured SOP retrieval constrains language model recommendations strictly to verifiable regulatory calibration steps.",
+      ],
+      outcomes: [
+        "Sustained 5,240 packets per second under Locust load testing with 2.1 ms median latency, 14.2 ms P99 latency, and 0.00% packet loss.",
+        "Exposed production Prometheus metrics enabling instant alert routing across slope drift, impedance variance, and queue backpressure.",
+        "Extended proactive maintenance visibility to 45 days of modeled sensor remaining useful life.",
+      ],
     },
     taxi: {
-      kicker: "05 // Large-Scale Predictive Modeling",
-      title: "Multi-City Taxi Fare Prediction",
-      metrics: "4M+ Trips · 5 US Cities · R² = 0.996",
+      kicker: "05 // Large Scale Predictive Modeling",
+      title: "Multi City Taxi Fare Prediction",
+      metrics: "4M+ Trips · 5 Major US Cities · R² = 0.996",
       image: "assets/img/hd/project-taxi.jpg",
       description:
-        "Scalable machine learning fare prediction system spanning 5 major US cities (NYC, DC, SF, Chicago, and Austin) analyzing over 4M+ trips. Engineered leak-free temporal and geospatial features to model nonlinear surge pricing logic using Gradient Boosting, XGBoost, and Random Forest.",
-      tags: ["Python", "XGBoost", "Gradient Boosting", "Scikit-Learn", "Geospatial"],
+        "Urban mobility pricing shifts sharply across city regulations, airport flat rates, rush hour congestion, and nonlinear distance tiers. This large scale modeling initiative unifies over four million trip records across New York City, Washington DC, San Francisco, Chicago, and Austin into one disciplined regression benchmark engineered to prevent data leakage while accurately explaining fare variance across completely different municipal economies.",
+      tags: ["Python", "XGBoost", "Gradient Boosting", "Random Forest", "Scikit Learn", "Geospatial Engineering"],
       github: "",
+      architecture: [
+        "Harmonized heterogeneous municipal schemas covering pickup coordinates, dropoff coordinates, timestamps, passenger counts, and city specific tariff zones.",
+        "Engineered leak free temporal encodings, haversine and directional corridor features, airport zone flags, and congestion hour interactions.",
+        "Evaluated Gradient Boosting, XGBoost, and Random Forest regressors under strict out of sample validation to balance predictive accuracy with inference speed.",
+      ],
+      outcomes: [
+        "Achieved R² of 0.996 across more than 4 million trip records spanning five major metropolitan markets.",
+        "Isolated nonlinear surge effects and corridor distance thresholds supporting transparent pricing comparisons across cities.",
+        "Established repeatable feature pipelines preventing target leakage common in raw taxicab fare notebooks.",
+      ],
     },
     university: {
-      kicker: "06 // Conversational AI & Cloud Data Systems",
+      kicker: "06 // Conversational AI and Cloud Data Systems",
       title: "University Explorer AI Chatbot",
-      metrics: "7,000+ Institutions · PostgreSQL + OpenShift",
+      metrics: "7,000+ Institutions · 40% Query Latency ↓ · PostgreSQL and OpenShift",
       image: "assets/img/hd/project-university.jpg",
       description:
-        "Scalable AI chatbot guiding prospective students across 7,000+ institutions powered by LangChain and a PostgreSQL backend migrated securely to Red Hat OpenShift. Integrated IPEDS datasets with production REST APIs for fast structured querying and grounded retrieval.",
-      tags: ["Python", "PostgreSQL", "LangChain", "REST APIs", "Red Hat OpenShift"],
-      github: "",
+        "Prospective students routinely struggle to compare tuition, admissions selectivity, graduation outcomes, and academic programs buried across massive federal education tables. University Explorer pairs an autonomous LangChain retrieval agent with PostgreSQL and PGVector semantic search over more than 7,000 institutional IPEDS records, deployed behind containerized REST services orchestrated on Kubernetes and Red Hat OpenShift for dependable enterprise throughput.",
+      tags: ["Python", "LangChain", "RAG", "AWS", "PostgreSQL", "PGVector", "Docker", "Kubernetes", "Red Hat OpenShift"],
+      architecture: [
+        "Engineered structured ETL pipelines unifying federal IPEDS records inside PostgreSQL augmented with PGVector embeddings for hybrid keyword and semantic lookup.",
+        "Built REST retrieval endpoints and dynamic caching alongside concurrent inference logic developed in collaboration with Akamai engineering practices.",
+        "Migrated database and application containers securely onto Red Hat OpenShift with Kubernetes horizontal scaling and health probes.",
+      ],
+      outcomes: [
+        "Grounded conversational answers across more than 7,000 higher education institutions, eliminating unverified admissions hallucinations.",
+        "Reduced multi query response latency by 40% through dynamic caching and tuned vector indexing.",
+        "Delivered reliable containerized cloud operations ready for concurrent seasonal admissions spikes.",
+      ],
     },
     disparity: {
-      kicker: "07 // Statistical Inference & Civic Data",
+      kicker: "07 // Statistical Inference and Civic Data",
       title: "Traffic Stop Disparity Analysis",
-      metrics: "Stanford Open Policing · t-tests & Regression",
+      metrics: "Stanford Open Policing · Hypothesis Tests and Regression",
       image: "assets/img/hd/project-disparity.jpg",
       description:
-        "Investigated racial and age-based disparities in traffic enforcement using the Stanford Open Policing dataset. Applied rigorous hypothesis testing (t-tests), linear regression modeling, and ggplot2 publication visuals to surface statistically significant patterns.",
-      tags: ["R", "ggplot2", "Hypothesis Testing", "Regression"],
-      github: "",
+        "Public policy discussions require careful statistical discipline rather than anecdotal summaries. Working with the Stanford Open Policing dataset, this study examines racial and age based differences in traffic enforcement stops, searches, and outcomes through transparent assumption checks, controlled regression modeling, and clear publication visuals built in R.",
+      tags: ["R", "ggplot2", "Hypothesis Testing", "Linear Regression", "Statistical Auditing"],
+      architecture: [
+        "Cleaned missing demographic fields, normalized timestamp intervals, and documented filtering rules to ensure reproducible civic auditing.",
+        "Combined two sample t tests with multivariable linear regression controlling for time of day, location context, and stop category.",
+        "Produced accessible layered ggplot2 visualizations communicating confidence intervals and effect sizes to policy readers.",
+      ],
+      outcomes: [
+        "Surfaced statistically significant enforcement and search disparity patterns backed by transparent test statistics rather than raw counts alone.",
+        "Created reusable R analytical scripts enabling rapid cross jurisdiction comparison.",
+      ],
     },
     timeseries: {
       kicker: "08 // Healthcare Demand Forecasting",
-      title: "Time Series Forecasting",
-      metrics: "National Medicare Data · ARIMA & ETS",
+      title: "Time Series Prescription Demand Forecasting",
+      metrics: "4 Years Medicare Data · MAPE Under 8% · 25% Fewer Stockouts",
       image: "assets/img/hd/project-timeseries.jpg",
       description:
-        "Built and benchmarked ARIMA and exponential smoothing models predicting national prescription demand from Medicare datasets. Paired quantitative residual diagnostics with interactive Tableau dashboards highlighting seasonal trends and demand spikes.",
-      tags: ["Python", "ARIMA", "Exponential Smoothing", "Tableau", "Pandas"],
-      github: "",
+        "Medication inventory imbalance creates both costly waste and critical patient access gaps. Spanning four years of national Medicare prescription records, this forecasting pipeline cleans seasonal claims noise, benchmarks classical statistical models rigorously via rolling window cross validation, and delivers interactive Tableau views helping operations planners anticipate surges well ahead of peak dispensing months.",
+      tags: ["Python", "ARIMA", "Exponential Smoothing", "Statsmodels", "Tableau", "SQL"],
+      architecture: [
+        "Built automated Python and SQL extraction pipelines aggregating four years of Medicare claims into consistent monthly demand series.",
+        "Benchmarked seasonal ARIMA and Exponential Smoothing models using rolling window validation and residual autocorrelation diagnostics.",
+        "Translated point forecasts and uncertainty bands into executive Tableau dashboards tailored for supply chain planners.",
+      ],
+      outcomes: [
+        "Achieved mean absolute percentage error under 8% across forward rolling evaluation horizons.",
+        "Reduced projected inventory stockout exposure by 25% through earlier seasonal replenishment signals.",
+      ],
     },
     fraud: {
-      kicker: "09 // Anomaly Detection & Financial Risk",
-      title: "Payment Fraud Detection",
-      metrics: "92% Accuracy · GridSearchCV Random Forest",
+      kicker: "09 // Anomaly Detection and Financial Risk",
+      title: "Online Payment Fraud Detection",
+      metrics: "92% Accuracy · PyTorch and SMOTE · Docker and SHAP",
       image: "assets/img/hd/project-fraud.jpg",
       description:
-        "End-to-end fraud detection pipeline achieving 92% accuracy via thorough preprocessing, feature engineering, and GridSearchCV-tuned Random Forest classifiers. Built stakeholder-ready Tableau dashboards translating probability triggers into clear risk explanations.",
-      tags: ["Python", "Random Forest", "Scikit-Learn", "GridSearchCV", "Tableau"],
-      github: "",
+        "Payment fraud represents a tiny fraction of transaction volume, making naive accuracy misleading and black box denials unacceptable to compliance analysts. This containerized risk scoring pipeline trains balanced PyTorch neural models and tuned tree ensembles with SMOTE oversampling, prioritizing recall and ROC AUC while surfacing transparent SHAP feature explanations so review teams immediately understand why each alert fired.",
+      tags: ["Python", "PyTorch", "Scikit Learn", "SMOTE", "GridSearchCV", "SHAP", "Docker", "Tableau"],
+      architecture: [
+        "Addressed severe class imbalance via SMOTE resampling inside validation folds only, preventing inflated synthetic metrics.",
+        "Tuned models with GridSearchCV and evaluated precision, recall, and ROC AUC alongside overall classification accuracy.",
+        "Packaged inference inside Docker containers and exported SHAP risk drivers to intuitive Tableau investigation dashboards.",
+      ],
+      outcomes: [
+        "Achieved 92% classification accuracy while prioritizing fraud recall for high risk transaction capture.",
+        "Accelerated manual analyst triage by exposing clear feature level explanations behind every flagged transaction.",
+      ],
     },
     arvr: {
-      kicker: "10 // Spatial Computing & Voice AI",
-      title: "Smart Education AR/VR",
+      kicker: "10 // Spatial Computing and Voice AI",
+      title: "Smart Education AR and VR Platform",
       metrics: "+30% Engagement · Custom Voice AI (JESSIE)",
       image: "assets/img/hd/project-arvr.jpg",
       description:
-        "Immersive AR/VR learning environment designed for remedial education with a custom Python voice assistant (JESSIE). Integrated real-time data visualization and interaction telemetry to personalize pacing, lifting learner engagement by 30%.",
-      tags: ["Unity", "Unreal Engine", "Python", "AR/VR", "Voice Assistant"],
-      github: "",
+        "Remedial learners frequently disengage from passive textbooks and flat video lessons. Smart Education reimagines foundational instruction inside interactive spatial environments built with Unity and Unreal Engine, enhanced by JESSIE, a custom Python voice assistant that answers questions naturally and adapts pacing from live learner interaction telemetry.",
+      tags: ["Unity", "Unreal Engine", "Python", "AR and VR", "Voice AI", "Interaction Analytics"],
+      architecture: [
+        "Designed tactile three dimensional lesson modules in Unity and Unreal Engine optimized for responsive frame pacing.",
+        "Integrated JESSIE, a custom Python conversational voice assistant supporting hands free guidance inside spatial scenes.",
+        "Captured granular session interaction metrics feeding personalized pacing dashboards for instructors.",
+      ],
+      outcomes: [
+        "Increased measured student engagement by 30% compared with conventional static remedial study materials.",
+        "Demonstrated practical fusion of spatial rendering, voice interfaces, and educational telemetry in one cohesive prototype.",
+      ],
     },
   };
 
@@ -204,7 +330,7 @@
   }
 
   /* --------------------------------------------------------------------------
-     Palette Studio — 7 Live Reference Themes with Native HD Hero Crossfade
+     Palette Studio · 6 Live Reference Themes with Native HD Hero Crossfade
      -------------------------------------------------------------------------- */
   function renderPaletteOptions(activeId) {
     if (!paletteList) return;
@@ -233,7 +359,7 @@
     const palette = PALETTES.find((p) => p.id === id) || PALETTES[0];
     root.setAttribute("data-theme", palette.id);
     try {
-      localStorage.setItem("sc-portfolio-palette", palette.id);
+      localStorage.setItem("sc-portfolio-palette-v2", palette.id);
     } catch (_) {
       /* ignore storage restrictions */
     }
@@ -297,10 +423,10 @@
     }
   });
 
-  // Load persisted palette or default to Visionary (IMG_1746)
-  let initialPalette = "visionary";
+  // Load persisted palette or default to Butter Coral (IMG_1743)
+  let initialPalette = "butter";
   try {
-    const saved = localStorage.getItem("sc-portfolio-palette");
+    const saved = localStorage.getItem("sc-portfolio-palette-v2");
     if (saved && PALETTES.some((p) => p.id === saved)) {
       initialPalette = saved;
     }
@@ -483,6 +609,22 @@
     } else {
       modalPhases.style.display = "none";
       modalPhases.innerHTML = "";
+    }
+
+    const modalDeep = document.getElementById("modal-deep-grid");
+    if (modalDeep) {
+      const hasArch = Array.isArray(data.architecture) && data.architecture.length;
+      const hasOut = Array.isArray(data.outcomes) && data.outcomes.length;
+      if (hasArch || hasOut) {
+        modalDeep.style.display = "grid";
+        modalDeep.innerHTML = `
+          ${hasArch ? `<div class="modal-deep-card"><h4>Engineering Decisions</h4><ul>${data.architecture.map((item) => `<li>${item}</li>`).join("")}</ul></div>` : ""}
+          ${hasOut ? `<div class="modal-deep-card"><h4>Verified Impact</h4><ul>${data.outcomes.map((item) => `<li>${item}</li>`).join("")}</ul></div>` : ""}
+        `;
+      } else {
+        modalDeep.style.display = "none";
+        modalDeep.innerHTML = "";
+      }
     }
 
     if (data.github) {

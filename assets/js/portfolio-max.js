@@ -122,13 +122,12 @@
      04. Live Palette Hex Token Inspector inside Studio Popover
      -------------------------------------------------------------------------- */
   const HEX_MAP = {
+    butter: ["#F5E8CC", "#F34E3D", "#55263D"],
     visionary: ["#DBF2FC", "#072D59", "#FD6E88"],
     onyx: ["#01010D", "#6331FB", "#88F9C0"],
     graphite: ["#222526", "#CCDCEF", "#FF6574"],
     oat: ["#E9E5D6", "#2589D8", "#FF783D"],
-    butter: ["#F5E8CC", "#F34E3D", "#55263D"],
     mandarin: ["#015D47", "#FD550A", "#E0F354"],
-    glacier: ["#62A7EA", "#0C1B48", "#F2EA1E"],
   };
 
   function syncTokenStrip() {
@@ -141,8 +140,8 @@
       strip.className = "studio-tokens";
       popover.appendChild(strip);
     }
-    const theme = document.documentElement.getAttribute("data-theme") || "visionary";
-    const hexes = HEX_MAP[theme] || HEX_MAP.visionary;
+    const theme = document.documentElement.getAttribute("data-theme") || "butter";
+    const hexes = HEX_MAP[theme] || HEX_MAP.butter;
     strip.innerHTML = `
       <div class="studio-tokens-label">
         <span>Active Hex Tokens</span>
@@ -581,33 +580,32 @@
   const cmdkTriggers = document.querySelectorAll("[data-open-cmdk]");
 
   const COMMANDS = [
-    { group: "Section", title: "Jump to Visionary Hero", action: () => goto("#home") },
-    { group: "Section", title: "Jump to About & Benchmarks", action: () => goto("#about") },
+    { group: "Section", title: "Jump to Hero", action: () => goto("#home") },
+    { group: "Section", title: "Jump to About and Benchmarks", action: () => goto("#about") },
     { group: "Section", title: "Jump to Technical Arsenal", action: () => goto("#skills") },
     { group: "Section", title: "Jump to Interactive Systems Lab", action: () => goto("#architecture") },
     { group: "Section", title: "Jump to Selected Work (10 Projects)", action: () => goto("#projects") },
     { group: "Section", title: "Jump to Experience Career Ledger", action: () => goto("#experience") },
-    { group: "Section", title: "Jump to Certifications & IEEE Paper", action: () => goto("#certifications") },
+    { group: "Section", title: "Jump to Certifications and IEEE Paper", action: () => goto("#certifications") },
     { group: "Section", title: "Jump to Resume Studio", action: () => goto("#resume") },
-    { group: "Lab", title: "Open FalsifySQL 5-Layer Firewall Simulator", action: () => { goto("#architecture"); activateLab("falsifysql"); } },
+    { group: "Lab", title: "Open FalsifySQL 5 Layer Firewall Simulator", action: () => { goto("#architecture"); activateLab("falsifysql"); } },
     { group: "Lab", title: "Open VigilRT Activation Oscilloscope", action: () => { goto("#architecture"); activateLab("vigilrt"); } },
     { group: "Lab", title: "Open StreamPulse AI PINN Telemetry Monitor", action: () => { goto("#architecture"); activateLab("streampulse"); } },
-    { group: "Project", title: "Inspect VigilRT (White-Box vLLM)", action: () => openTile("vigilrt") },
+    { group: "Project", title: "Inspect VigilRT (White Box vLLM)", action: () => openTile("vigilrt") },
     { group: "Project", title: "Inspect FalsifySQL (Neurosymbolic SQL)", action: () => openTile("falsifysql") },
-    { group: "Project", title: "Inspect StreamPulse AI (IIoT & PINN)", action: () => openTile("streampulse") },
+    { group: "Project", title: "Inspect StreamPulse AI (IIoT and PINN)", action: () => openTile("streampulse") },
     { group: "Project", title: "Inspect SGC Growth Intelligence Capstone", action: () => openTile("capstone") },
-    { group: "Project", title: "Inspect Multi-City Taxi Fare Prediction", action: () => openTile("taxi") },
+    { group: "Project", title: "Inspect Multi City Taxi Fare Prediction", action: () => openTile("taxi") },
     { group: "Project", title: "Inspect University Explorer AI Chatbot", action: () => openTile("university") },
+    { group: "Palette", title: "Theme · Butter Coral (#F5E8CC / #F34E3D / #55263D)", action: () => setPalette("butter") },
     { group: "Palette", title: "Theme · Visionary (#DBF2FC / #072D59 / #FD6E88)", action: () => setPalette("visionary") },
     { group: "Palette", title: "Theme · Onyx Electric (#01010D / #6331FB / #88F9C0)", action: () => setPalette("onyx") },
     { group: "Palette", title: "Theme · Graphite Mist (#222526 / #CCDCEF / #FF6574)", action: () => setPalette("graphite") },
     { group: "Palette", title: "Theme · Oat Coffee (#E9E5D6 / #2589D8 / #FF783D)", action: () => setPalette("oat") },
-    { group: "Palette", title: "Theme · Butter Coral (#F5E8CC / #F34E3D / #55263D)", action: () => setPalette("butter") },
     { group: "Palette", title: "Theme · Mandarin Forest (#FD550A / #015D47 / #E0F354)", action: () => setPalette("mandarin") },
-    { group: "Palette", title: "Theme · Glacier Lemon (#62A7EA / #0C1B48 / #F2EA1E)", action: () => setPalette("glacier") },
     { group: "Action", title: "Copy Email · purushothaman.s@northeastern.edu", action: () => copyEmail("purushothaman.s@northeastern.edu") },
-    { group: "Action", title: "Download AI/ML Engineer Resume (PDF)", action: () => window.open("Sumesh_AIML_resume.pdf", "_blank") },
-    { group: "Action", title: "Download ML/Software Engineer Resume (PDF)", action: () => window.open("Sumesh_Purushothaman_MLE.pdf", "_blank") },
+    { group: "Action", title: "Download AI and ML Engineer Resume (PDF)", action: () => window.open("Sumesh_AIML_resume.pdf", "_blank") },
+    { group: "Action", title: "Download ML and Software Engineer Resume (PDF)", action: () => window.open("Sumesh_Purushothaman_MLE.pdf", "_blank") },
     { group: "Link", title: "Open GitHub Profile ↗", action: () => window.open("https://github.com/Sumesh-Chakkaravarthi", "_blank") },
     { group: "Link", title: "Open LinkedIn Profile ↗", action: () => window.open("https://www.linkedin.com/in/sumesh-chakkaravarthi-purushothaman-1236631b7/", "_blank") },
   ];
