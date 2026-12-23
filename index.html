@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="butter">
+<html lang="en" data-theme="butter" class="reel-locked">
 
 <head>
   <meta charset="UTF-8">
@@ -43,30 +43,251 @@
   </script>
 </head>
 
-<body>
-  <!-- Opening Session Logo Flow Splash Curtain (2.3s, skippable, once per session) -->
-  <div class="sc-splash" id="sc-splash" aria-hidden="false" role="region" aria-label="Brand intro animation">
-    <canvas class="sc-splash-canvas" id="sc-splash-canvas"></canvas>
-    <div class="sc-splash-center">
-      <svg class="sc-splash-svg" viewBox="0 0 100 100" aria-hidden="true">
-        <defs>
-          <linearGradient id="splashGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stop-color="#F5E8CC" />
-            <stop offset="52%" stop-color="#F34E3D" />
-            <stop offset="100%" stop-color="#9A3648" />
-          </linearGradient>
-        </defs>
-        <path class="sc-splash-trace" d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="rgba(245,232,204,0.42)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        <path class="sc-splash-trace-b" d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="rgba(243,78,61,0.58)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-        <path class="sc-splash-fill" d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="url(#splashGrad)" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path class="sc-splash-fill" d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#F5E8CC" stroke-width="10.5" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-      <div class="sc-splash-word">
-        <strong>sumesh</strong>
-        <em>ai</em>
+<body class="reel-locked">
+  <!-- 15 Second 9 Scene Swipeable Opening Brand Reel (Plays on EVERY Refresh!) -->
+  <div class="sc-reel" id="sc-reel" role="dialog" aria-modal="true" aria-label="Sumesh opening brand reel">
+    <div class="reel-hud-top" id="reel-hud-top">
+      <div class="reel-story-bars" role="group" aria-label="Intro reel scenes">
+        <button type="button" class="reel-story-seg" aria-label="Scene 1"><span class="reel-story-fill"></span></button>
+        <button type="button" class="reel-story-seg" aria-label="Scene 2"><span class="reel-story-fill"></span></button>
+        <button type="button" class="reel-story-seg" aria-label="Scene 3"><span class="reel-story-fill"></span></button>
+        <button type="button" class="reel-story-seg" aria-label="Scene 4"><span class="reel-story-fill"></span></button>
+        <button type="button" class="reel-story-seg" aria-label="Scene 5"><span class="reel-story-fill"></span></button>
+        <button type="button" class="reel-story-seg" aria-label="Scene 6"><span class="reel-story-fill"></span></button>
+        <button type="button" class="reel-story-seg" aria-label="Scene 7"><span class="reel-story-fill"></span></button>
+        <button type="button" class="reel-story-seg" aria-label="Scene 8"><span class="reel-story-fill"></span></button>
+        <button type="button" class="reel-story-seg" aria-label="Scene 9"><span class="reel-story-fill"></span></button>
+      </div>
+      <div class="reel-hud-row">
+        <div class="reel-brand-mini">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <path d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F34E3D" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span>sumesh</span>
+        </div>
+        <span class="reel-scene-tag" id="reel-scene-tag">01 · Neural Traces &amp; Blueprint</span>
+        <div class="reel-hud-actions">
+          <button type="button" class="reel-chip-btn" id="reel-pause-btn">Pause</button>
+          <button type="button" class="reel-chip-btn" id="reel-skip-btn">Skip →</button>
+        </div>
       </div>
     </div>
-    <button type="button" class="sc-splash-skip" id="sc-splash-skip">Skip Intro</button>
+
+    <div class="reel-stage">
+      <!-- Scene 01 & 02: Chamfered Traces -> Blueprint -> Liquid Fill -> sumesh Lockup -->
+      <section class="reel-scene reel-s1 is-active" id="reel-s1" aria-label="Logo construction animation">
+        <canvas class="reel-beam-canvas" id="reel-beam-canvas"></canvas>
+        <div class="reel-lockup-core">
+          <div class="reel-emblem-box">
+            <svg class="reel-emblem-svg" viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <linearGradient id="reelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#F5E8CC" />
+                  <stop offset="50%" stop-color="#F34E3D" />
+                  <stop offset="100%" stop-color="#55263D" />
+                </linearGradient>
+              </defs>
+              <g class="reel-bp-guides" fill="none" stroke="rgba(245,232,204,0.34)" stroke-width="0.65" stroke-dasharray="2.5 2.5">
+                <circle cx="50" cy="50" r="42" />
+                <circle cx="50" cy="50" r="24" />
+                <line x1="6" y1="26" x2="94" y2="26" />
+                <line x1="6" y1="74" x2="94" y2="74" />
+                <line x1="18" y1="6" x2="18" y2="94" />
+                <line x1="82" y1="6" x2="82" y2="94" />
+                <line x1="8" y1="8" x2="92" y2="92" />
+              </g>
+              <path class="reel-trace-a" d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F5E8CC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path class="reel-trace-b" d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#F34E3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              <path class="reel-fill-a" d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="url(#reelGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+              <path class="reel-fill-b" d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+              <g class="reel-bp-nodes">
+                <rect x="73.5" y="23.5" width="5" height="5" fill="#10060c" stroke="#F5E8CC" stroke-width="1.2" />
+                <circle cx="18" cy="44" r="2.7" fill="#F34E3D" />
+                <rect x="35.5" y="57.5" width="5" height="5" fill="#10060c" stroke="#F5E8CC" stroke-width="1.2" />
+                <circle cx="76" cy="72" r="2.7" fill="#F5E8CC" />
+                <rect x="21.5" y="71.5" width="5" height="5" fill="#10060c" stroke="#F34E3D" stroke-width="1.2" />
+                <circle cx="82" cy="56" r="2.7" fill="#F5E8CC" />
+                <rect x="59.5" y="37.5" width="5" height="5" fill="#10060c" stroke="#F34E3D" stroke-width="1.2" />
+                <circle cx="24" cy="28" r="2.7" fill="#F34E3D" />
+              </g>
+            </svg>
+          </div>
+          <div class="reel-s1-word">
+            <strong>sumesh</strong>
+            <span>Sumesh Chakkaravarthi · Boston</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 03: Split Template OS Dock + Editorial Portrait -->
+      <section class="reel-scene reel-s3" aria-label="Application icon and portrait">
+        <div class="reel-s3-left">
+          <div class="reel-dock-frame">
+            <div class="reel-dock-pill">
+              <div class="reel-dock-icon finder" aria-hidden="true">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <path d="M5 12h14M12 5v14" opacity="0.35" />
+                  <circle cx="9" cy="10" r="1.2" fill="currentColor" stroke="none" />
+                  <circle cx="15" cy="10" r="1.2" fill="currentColor" stroke="none" />
+                  <path d="M8 15c1.2 1.4 2.6 2 4 2s2.8-.6 4-2" />
+                </svg>
+              </div>
+              <div class="reel-dock-icon sc-main">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <path d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                  <path d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+              <div class="reel-dock-icon gear" aria-hidden="true">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="3.4" />
+                  <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" />
+                </svg>
+              </div>
+            </div>
+            <div class="reel-s3-caption">Precision Identity System</div>
+          </div>
+        </div>
+        <div class="reel-s3-right">
+          <img src="assets/img/hd/portrait-editorial.jpg" alt="Sumesh Chakkaravarthi editorial portrait">
+          <div class="reel-s3-overlay">
+            <strong>Sumesh<br>Chakkaravarthi</strong>
+            <span>AI, ML &amp; Systems Engineer</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 04: Scattered to Structured Manifesto -->
+      <section class="reel-scene reel-s4" id="reel-s4" aria-label="Core engineering philosophy">
+        <p class="reel-manifesto-text">
+          Your AI is not<span class="reel-chaos-word" id="reel-chaos-word">unreliable</span>.
+          <span class="reel-manifesto-sub">It is missing <em>control.</em></span>
+        </p>
+      </section>
+
+      <!-- Scene 05: Full Bleed Butter Coral Color System Wipe -->
+      <section class="reel-scene reel-s5" aria-label="Butter Coral color identity">
+        <div class="reel-swatch-col c1">
+          <span class="reel-swatch-role">01 · Signal</span>
+          <h3>Coral<br>Orange</h3>
+          <div class="reel-swatch-meta">#F34E3D<br>RGB 243 · 78 · 61</div>
+        </div>
+        <div class="reel-swatch-col c2">
+          <span class="reel-swatch-role">02 · Canvas</span>
+          <h3>Butter<br>Cream</h3>
+          <div class="reel-swatch-meta">#F5E8CC<br>RGB 245 · 232 · 204</div>
+        </div>
+        <div class="reel-swatch-col c3">
+          <span class="reel-swatch-role">03 · Anchor</span>
+          <h3>Galactic<br>Purple</h3>
+          <div class="reel-swatch-meta">#55263D<br>RGB 85 · 38 · 61</div>
+        </div>
+      </section>
+
+      <!-- Scene 06: Display Typography Specimen Sheet -->
+      <section class="reel-scene reel-s6" aria-label="Typography scale specimen">
+        <div class="reel-type-row">
+          <span class="reel-type-big">Verified <em>Intelligence</em></span>
+          <span class="reel-type-spec">Display · Plus Jakarta + Instrument</span>
+        </div>
+        <div class="reel-type-row">
+          <span class="reel-type-h1">H1 · Systems Engineer</span>
+          <span class="reel-type-spec">Barlow Condensed 900</span>
+        </div>
+        <div class="reel-type-row">
+          <span class="reel-type-h2">H2 · Zero Fork vLLM Control Planes</span>
+          <span class="reel-type-spec">Plus Jakarta Sans 700</span>
+        </div>
+        <div class="reel-type-row">
+          <span class="reel-type-h2">H3 · Neurosymbolic SQL Gateways</span>
+          <span class="reel-type-spec">Plus Jakarta Sans 600</span>
+        </div>
+        <div class="reel-type-row">
+          <span class="reel-type-mono">8.59 ms P50 · 1.000 AUROC · 5,240 pkts/s · 0.00% Loss</span>
+          <span class="reel-type-spec">JetBrains Mono</span>
+        </div>
+      </section>
+
+      <!-- Scene 07: Fullscreen Repeating SC Monogram Matrix Wave -->
+      <section class="reel-scene reel-s7" aria-label="Repeating monogram matrix wave">
+        <canvas class="reel-matrix-canvas" id="reel-matrix-canvas"></canvas>
+        <div class="reel-matrix-overlay">
+          <div class="reel-matrix-label">Built for Scale · Boston</div>
+        </div>
+      </section>
+
+      <!-- Scene 08: 3D Work Mosaic + Split Identity Card -->
+      <section class="reel-scene reel-s8" aria-label="Project mosaic and identity card">
+        <div class="reel-mosaic" aria-hidden="true">
+          <div class="reel-mosaic-col up">
+            <img src="assets/img/hd/project-falsifysql.jpg" alt="">
+            <img src="assets/img/hd/project-capstone.jpg" alt="">
+            <img src="assets/img/hd/project-disparity.jpg" alt="">
+          </div>
+          <div class="reel-mosaic-col down">
+            <img src="assets/img/hd/hero-onyx-vigilrt.jpg" alt="">
+            <img src="assets/img/hd/project-university.jpg" alt="">
+            <img src="assets/img/hd/project-timeseries.jpg" alt="">
+          </div>
+          <div class="reel-mosaic-col up">
+            <img src="assets/img/hd/project-streampulse.jpg" alt="">
+            <img src="assets/img/hd/project-taxi.jpg" alt="">
+            <img src="assets/img/hd/project-fraud.jpg" alt="">
+          </div>
+        </div>
+        <div class="reel-card-pair">
+          <div class="reel-bcard-coral">
+            <span class="reel-swatch-role">Portfolio Edition</span>
+            <strong>
+              <svg viewBox="0 0 100 100" aria-hidden="true">
+                <path d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              sumesh
+            </strong>
+          </div>
+          <div class="reel-bcard-cream">
+            <div>
+              <h4>Sumesh Chakkaravarthi</h4>
+              <p>AI, ML &amp; Systems Engineer<br>Northeastern University · M.S. ’26</p>
+            </div>
+            <span>purushothaman.s@northeastern.edu</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scene 09: Final Ambient sumesh Lockup + Swipe Up to Unlock -->
+      <section class="reel-scene reel-s9" aria-label="Enter portfolio">
+        <canvas class="reel-beam-canvas" id="reel-finale-canvas"></canvas>
+        <div class="reel-finale-content">
+          <div class="reel-finale-lockup">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F34E3D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <strong>sumesh</strong>
+          </div>
+          <div class="reel-finale-sub">Sumesh Chakkaravarthi · Verified Intelligence</div>
+          <button type="button" class="reel-enter-btn" id="reel-enter-btn">
+            <span>Enter Portfolio</span>
+            <span aria-hidden="true">↑</span>
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <div class="reel-hud-bottom" id="reel-hud-bottom">
+      <div class="reel-swipe-hint">
+        <span class="reel-swipe-chevron" aria-hidden="true">↑</span>
+        <span id="reel-swipe-hint-text">Swipe to advance</span>
+      </div>
+      <span class="reel-timer" id="reel-timer">0.0s / 15.0s</span>
+      <div class="reel-nav-arrows">
+        <button type="button" class="reel-arrow-btn" id="reel-prev-btn" aria-label="Previous scene">←</button>
+        <button type="button" class="reel-arrow-btn" id="reel-next-btn" aria-label="Next scene">→</button>
+      </div>
+    </div>
   </div>
 
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -88,7 +309,6 @@
 
     <ul class="nav-links">
       <li><a href="#about">About</a></li>
-      <li><a href="#identity">Brand</a></li>
       <li><a href="#skills">Arsenal</a></li>
       <li><a href="#architecture">Lab</a></li>
       <li><a href="#projects">Work</a></li>
@@ -120,7 +340,6 @@
     </div>
     <ul>
       <li><a href="#about">About</a></li>
-      <li><a href="#identity">Brand Cinema</a></li>
       <li><a href="#skills">Arsenal</a></li>
       <li><a href="#architecture">Systems Lab</a></li>
       <li><a href="#projects">Work</a></li>
@@ -147,7 +366,7 @@
 
       <div class="hero-inner">
         <div class="hero-copy">
-          <a href="#identity" class="hero-monogram-badge hero-fade-in">
+          <button type="button" class="hero-monogram-badge hero-fade-in" data-replay-intro title="Replay 15s intro reel">
             <span class="hero-monogram-squircle" aria-hidden="true">
               <svg viewBox="0 0 100 100">
                 <path d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
@@ -155,7 +374,7 @@
               </svg>
             </span>
             <span>Open to Full Time Roles · Boston, MA</span>
-          </a>
+          </button>
 
           <p class="hero-name-kicker hero-fade-in d1">Sumesh Chakkaravarthi Purushothaman · AI, ML, and Systems Engineer</p>
 
@@ -201,6 +420,7 @@
           <span>Production Systems &amp; Stack</span>
           <div class="hero-stack-right">
             <span class="font-mono">Boston · 42.3601° N · <span data-boston-clock>--:--:-- ET</span></span>
+            <button type="button" class="hero-replay-subtle" data-replay-intro title="Replay 15s intro reel" aria-label="Replay 15 second intro reel">↺ Intro</button>
             <div class="studio-anchor">
               <button type="button" class="studio-trigger-subtle" id="studio-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="studio-popover" title="Switch portfolio palette" aria-label="Switch portfolio color palette">
                 <span class="swatch-trio" id="trigger-swatch" aria-hidden="true">
@@ -321,226 +541,6 @@
             <div class="benchmark-lbl">SilentSQL-Bench BTR</div>
             <div class="benchmark-src">0.0% FSR (vs. 93.1% Raw SQL)</div>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================================
-         02 // Brand Identity & Kinetic Logo Flow Cinema (#identity)
-         ====================================================================== -->
-    <section class="identity-section" id="identity">
-      <div class="container">
-        <div class="identity-header reveal">
-          <div>
-            <div class="section-kicker">Brand Identity · Motion System</div>
-            <h2 class="section-title">A mark built like a <em>control loop.</em></h2>
-          </div>
-          <p class="section-sub">
-            Two interlocking chamfered ribbons form both the SC initials and a closed feedback circuit. Watch the six act filament trace unfold, scrub any stage live, or interact directly with the repeating monogram matrix below.
-          </p>
-        </div>
-
-        <!-- 6 Act Procedural Logo Flow Stage -->
-        <div class="cinema-stage reveal" id="cinema-stage">
-          <div class="cinema-topbar">
-            <div class="cinema-topbar-left">
-              <span class="cinema-pulse" aria-hidden="true"></span>
-              <span>SC Aperture · Motion Study</span>
-            </div>
-            <div class="cinema-act-pills" role="group" aria-label="Jump to animation act">
-              <button type="button" class="act-pill active" data-act="0">01 Traces</button>
-              <button type="button" class="act-pill" data-act="1">02 Grid</button>
-              <button type="button" class="act-pill" data-act="2">03 Fill</button>
-              <button type="button" class="act-pill" data-act="3">04 Lockup</button>
-              <button type="button" class="act-pill" data-act="4">05 Icon</button>
-              <button type="button" class="act-pill" data-act="5">06 Crest</button>
-            </div>
-          </div>
-
-          <div class="cinema-viewport" id="cinema-viewport">
-            <canvas class="cinema-canvas" id="cinema-canvas" aria-label="Animated neural trace filament convergence canvas"></canvas>
-
-            <div class="cinema-lockup">
-              <div class="cinema-mark-wrap" id="cinema-mark-wrap">
-                <div class="cinema-squircle-shell" id="cinema-squircle-shell" aria-hidden="true"></div>
-                <div class="cinema-squircle-sheen" aria-hidden="true"></div>
-
-                <svg class="cinema-svg" viewBox="0 0 100 100" role="img" aria-label="Custom interlocking SC geometric monogram">
-                  <defs>
-                    <linearGradient id="cinemaFillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop id="cinema-grad-s1" offset="0%" stop-color="#F5E8CC" />
-                      <stop id="cinema-grad-s2" offset="52%" stop-color="#F34E3D" />
-                      <stop id="cinema-grad-s3" offset="100%" stop-color="#55263D" />
-                    </linearGradient>
-                  </defs>
-
-                  <!-- Blueprint Construction Guides (Act 02) -->
-                  <g class="cinema-blueprint-guides" id="cinema-blueprint-guides" fill="none" stroke="rgba(245,232,204,0.28)" stroke-width="0.6" stroke-dasharray="2.5 2.5">
-                    <circle cx="50" cy="50" r="42" />
-                    <circle cx="50" cy="50" r="24" />
-                    <line x1="6" y1="26" x2="94" y2="26" />
-                    <line x1="6" y1="74" x2="94" y2="74" />
-                    <line x1="18" y1="6" x2="18" y2="94" />
-                    <line x1="82" y1="6" x2="82" y2="94" />
-                    <line x1="10" y1="10" x2="90" y2="90" />
-                  </g>
-
-                  <!-- Stroke Trace Wireframe (Acts 01 to 02) -->
-                  <path id="cinema-trace-a" d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F5E8CC" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="300" stroke-dashoffset="300" />
-                  <path id="cinema-trace-b" d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#F34E3D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="300" stroke-dashoffset="300" />
-
-                  <!-- Liquid Solid Ribbon Fill (Acts 03 to 06) -->
-                  <path id="cinema-fill-a" d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="url(#cinemaFillGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" style="opacity:0; transform-origin:center;" />
-                  <path id="cinema-fill-b" d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" style="opacity:0; transform-origin:center;" />
-
-                  <!-- Precision Vector Anchor Nodes (Act 02) -->
-                  <g class="cinema-nodes" id="cinema-nodes">
-                    <rect x="73.5" y="23.5" width="5" height="5" fill="#0e060b" stroke="#F5E8CC" stroke-width="1.2" />
-                    <circle cx="18" cy="44" r="2.6" fill="#F34E3D" />
-                    <rect x="35.5" y="57.5" width="5" height="5" fill="#0e060b" stroke="#F5E8CC" stroke-width="1.2" />
-                    <circle cx="76" cy="72" r="2.6" fill="#F5E8CC" />
-                    <rect x="21.5" y="71.5" width="5" height="5" fill="#0e060b" stroke="#F34E3D" stroke-width="1.2" />
-                    <circle cx="82" cy="56" r="2.6" fill="#F5E8CC" />
-                    <rect x="59.5" y="37.5" width="5" height="5" fill="#0e060b" stroke="#F34E3D" stroke-width="1.2" />
-                    <circle cx="24" cy="28" r="2.6" fill="#F34E3D" />
-                  </g>
-                </svg>
-              </div>
-
-              <div class="cinema-wordmark" id="cinema-wordmark">
-                <div class="cinema-wordmark-title">sumesh<em id="cinema-word-em">ai</em></div>
-                <div class="cinema-wordmark-sub">Verified Systems · Boston</div>
-              </div>
-            </div>
-
-            <div class="cinema-act-caption" id="cinema-act-caption">
-              <b>01 · Neural Traces</b><span>Luminous chamfered filaments converge on the emblem origin</span>
-            </div>
-          </div>
-
-          <div class="cinema-controls">
-            <button type="button" class="cinema-btn cinema-btn-accent" id="cinema-play-btn">⏸ Pause</button>
-            <button type="button" class="cinema-btn" id="cinema-replay-btn">↺ Replay</button>
-            <div class="cinema-scrubber-wrap">
-              <input type="range" class="cinema-scrubber" id="cinema-scrubber" min="0" max="9" step="0.02" value="0" aria-label="Scrub logo flow timeline">
-              <span class="cinema-time" id="cinema-time">0.0s / 9.0s</span>
-            </div>
-            <button type="button" class="cinema-btn" id="cinema-intro-btn">Fullscreen Intro</button>
-          </div>
-        </div>
-
-        <!-- Scattered to Structured Kinetic Typography Statement -->
-        <div class="kinetic-manifesto reveal" id="kinetic-manifesto">
-          <p class="manifesto-line">
-            Your AI is not<span class="manifesto-word-chaos" id="chaos-word">unreliable</span>.<br>
-            It is missing <span class="manifesto-highlight">control.</span>
-          </p>
-          <div class="manifesto-actions">
-            <button type="button" class="cinema-btn cinema-btn-accent" id="toggle-chaos-btn">Snap to Control</button>
-            <a href="#architecture" class="cinema-btn">Open Live Systems Lab →</a>
-          </div>
-        </div>
-
-        <!-- Interactive Repeating SC Monogram Matrix Wave (100+ live marks) -->
-        <div class="matrix-card reveal">
-          <div class="matrix-head">
-            <div class="matrix-head-title">
-              <strong>Interactive Monogram Matrix Field</strong>
-              <span>Move your pointer across the field to ignite nearby emblems</span>
-            </div>
-            <div class="matrix-modes">
-              <button type="button" class="act-pill active" data-matrix-mode="radial">Radial Pulse</button>
-              <button type="button" class="act-pill" data-matrix-mode="diagonal">Diagonal Wave</button>
-              <button type="button" class="act-pill" data-matrix-mode="flow">Flow Field</button>
-            </div>
-          </div>
-          <canvas class="matrix-canvas" id="matrix-canvas" aria-label="Interactive grid of repeating SC monograms reacting to pointer motion"></canvas>
-        </div>
-
-        <!-- Live Brand Applications Bento (Dock, Chromatic Deck, Specimen, Pass) -->
-        <div class="brand-apps-grid reveal">
-          <!-- OS Floating App Icon Dock -->
-          <article class="brand-app-tile app-dock-tile">
-            <div class="brand-app-label"><span>Application Icon</span><span>Squircle</span></div>
-            <div class="os-dock-scene">
-              <div class="os-dock" aria-label="Floating dock preview featuring the SC emblem icon">
-                <div class="os-icon os-icon-finder" aria-hidden="true">
-                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <path d="M5 12h14M12 5v14" opacity="0.35" />
-                    <circle cx="9" cy="10" r="1.2" fill="currentColor" stroke="none" />
-                    <circle cx="15" cy="10" r="1.2" fill="currentColor" stroke="none" />
-                    <path d="M8 15c1.2 1.4 2.6 2 4 2s2.8-.6 4-2" />
-                  </svg>
-                </div>
-                <div class="os-icon os-icon-sc" id="os-icon-sc" title="Sumesh SC Control Plane App Icon">
-                  <svg viewBox="0 0 100 100">
-                    <path d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                </div>
-                <div class="os-icon os-icon-gear" aria-hidden="true">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <circle cx="12" cy="12" r="3.4" />
-                    <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" />
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <!-- Live Expandable Chromatic Swatch Deck -->
-          <article class="brand-app-tile swatch-deck-tile">
-            <div class="brand-app-label"><span>Chromatic System</span><span>Click swatch to copy</span></div>
-            <div class="chromatic-deck" id="chromatic-deck"></div>
-          </article>
-
-          <!-- Typography Scale Specimen -->
-          <article class="brand-app-tile type-specimen-tile">
-            <div class="brand-app-label"><span>Typography Scale</span><span>Editorial Pairing</span></div>
-            <div class="specimen-rows">
-              <div class="specimen-row">
-                <span class="spec-display">Display <em>Serif</em></span>
-                <span class="spec-meta">Plus Jakarta + Instrument</span>
-              </div>
-              <div class="specimen-row">
-                <span class="spec-h1">Condensed Title</span>
-                <span class="spec-meta">Barlow Condensed 900</span>
-              </div>
-              <div class="specimen-row">
-                <span class="spec-body">Deterministic control planes verified under real latency.</span>
-                <span class="spec-meta">Body · 16px</span>
-              </div>
-              <div class="specimen-row">
-                <span class="spec-mono">8.59 ms P50 · 1.000 AUROC · 0.00% Loss</span>
-                <span class="spec-meta">JetBrains Mono</span>
-              </div>
-            </div>
-          </article>
-
-          <!-- Executive Identity Pass (3D Pointer Tilt) -->
-          <article class="brand-app-tile pass-tile">
-            <div class="brand-app-label" style="width:100%"><span>Identity Pass</span><span>Hover to tilt</span></div>
-            <div class="id-pass" id="id-pass">
-              <div class="id-pass-top">
-                <span class="id-pass-mark">
-                  <svg viewBox="0 0 100 100">
-                    <path d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F34E3D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                    <path d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                  </svg>
-                  sumesh.ai
-                </span>
-                <span class="font-mono" style="font-size:0.64rem;opacity:0.78;">BOSTON</span>
-              </div>
-              <div class="id-pass-body">
-                <h4>Sumesh Chakkaravarthi</h4>
-                <p>AI, ML, and Systems Engineer<br>M.S. Applied Machine Intelligence</p>
-                <div class="id-pass-strip">
-                  <span>NORTHEASTERN ’26</span>
-                  <span>ID 42.36° N</span>
-                </div>
-              </div>
-            </div>
-          </article>
         </div>
       </div>
     </section>
