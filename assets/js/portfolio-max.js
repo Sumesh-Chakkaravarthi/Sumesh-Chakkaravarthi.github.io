@@ -580,8 +580,8 @@
   const cmdkTriggers = document.querySelectorAll("[data-open-cmdk]");
 
   const COMMANDS = [
-    { group: "Section", title: "Jump to Verified Intelligence Hero", action: () => goto("#home") },
-    { group: "Action", title: "Replay 15s Opening Brand Reel", action: () => window.scReplayIntro?.() },
+    { group: "Section", title: "Jump to Proof Over Hype Hero", action: () => goto("#home") },
+    { group: "Action", title: "Dive Into Opening 3D World", action: () => window.scReplayIntro?.() },
     { group: "Section", title: "Jump to About and Benchmarks", action: () => goto("#about") },
     { group: "Section", title: "Jump to Technical Arsenal", action: () => goto("#skills") },
     { group: "Section", title: "Jump to Interactive Systems Lab", action: () => goto("#architecture") },

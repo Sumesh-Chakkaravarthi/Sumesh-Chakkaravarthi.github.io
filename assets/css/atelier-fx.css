@@ -1,0 +1,1155 @@
+/* ==========================================================================
+   Sumesh Chakkaravarthi · Atelier FX Innovation Layer
+   Custom SC Navbar Emblem • Magnetic Cursor Lens • Chapter Depth Dial
+   Interactive Skill Synergy Constellation • Neural Ribbon Dividers
+   Scroll Linked Reveals • Velocity Marquee • Ambient Glows
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   01. Custom SC Navbar Emblem & Hero Identity Elements
+   -------------------------------------------------------------------------- */
+.nav-brand-sc {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: var(--nav-active-bg);
+  color: var(--nav-active-ink);
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.nav-brand-sc svg {
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+}
+
+.nav-brand-sc .nav-sc-stroke {
+  stroke-dasharray: 220;
+  stroke-dashoffset: 0;
+}
+
+.nav-brand:hover .nav-brand-sc {
+  transform: scale(1.08) rotate(-4deg);
+  box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--accent) 55%, rgba(0, 0, 0, 0.3));
+}
+
+.nav-brand:hover .nav-sc-stroke {
+  animation: scNavFlow 0.88s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+@keyframes scNavFlow {
+  0% { stroke-dashoffset: 220; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.nav-brand-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.nav-brand-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: inline-block;
+  margin-bottom: 1px;
+}
+
+.hero-replay-subtle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--hero-strip-ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.48;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.22s ease, background-color 0.22s ease;
+}
+
+.hero-replay-subtle:hover,
+.hero-replay-subtle:focus-visible {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.hero-role-cycler {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  color: var(--accent-text);
+  min-height: 22px;
+}
+
+[data-theme="onyx"] .hero-role-cycler,
+[data-theme="mandarin"] .hero-role-cycler {
+  color: var(--accent);
+}
+
+.hero-role-cursor {
+  display: inline-block;
+  width: 7px;
+  height: 14px;
+  background: currentColor;
+  vertical-align: middle;
+  margin-left: 2px;
+  animation: scCaret 1s steps(2, end) infinite;
+}
+
+@keyframes scCaret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.hero-monogram-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 14px 6px 6px;
+  margin-bottom: 18px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  border: 1px solid color-mix(in srgb, var(--hero-ink) 14%, transparent);
+  backdrop-filter: blur(12px);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--hero-ink);
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+[data-theme="onyx"] .hero-monogram-badge,
+[data-theme="mandarin"] .hero-monogram-badge {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.hero-monogram-badge:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.hero-monogram-squircle {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.35);
+}
+
+.hero-monogram-squircle svg {
+  width: 20px;
+  height: 20px;
+}
+
+.footer-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  opacity: 0.94;
+}
+
+.footer-brand-lockup svg {
+  width: 36px;
+  height: 36px;
+}
+
+.footer-brand-lockup span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--footer-muted);
+}
+
+/* --------------------------------------------------------------------------
+   02. Refined Magnetic Cursor Lens (Desktop Fine Pointer Only)
+   -------------------------------------------------------------------------- */
+.atelier-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--accent) 72%, transparent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  pointer-events: none;
+  z-index: 2500;
+  transform: translate(-50%, -50%) scale(1);
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition:
+    width 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.25s ease;
+  backdrop-filter: blur(2px);
+}
+
+.atelier-cursor.is-visible {
+  opacity: 1;
+}
+
+.atelier-cursor.is-labeled {
+  width: 72px;
+  height: 72px;
+  background: color-mix(in srgb, var(--accent) 92%, transparent);
+  border-color: transparent;
+  backdrop-filter: blur(8px);
+}
+
+.atelier-cursor.is-compact {
+  width: 48px;
+  height: 48px;
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.atelier-cursor-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.2s ease, transform 0.22s ease;
+}
+
+.atelier-cursor.is-labeled .atelier-cursor-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 960px) {
+  .atelier-cursor {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   03. Floating Chapter Depth Dial (Right Edge Micro Indicator)
+   -------------------------------------------------------------------------- */
+.depth-dial {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 940;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 74%, transparent);
+  border: 1px solid var(--surface-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.depth-dial.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.depth-dial-track {
+  width: 2px;
+  height: 78px;
+  border-radius: 999px;
+  background: var(--surface-border-strong);
+  position: relative;
+  overflow: hidden;
+}
+
+.depth-dial-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  transform-origin: top center;
+  transform: scaleY(0);
+  background: linear-gradient(180deg, var(--accent-2), var(--accent));
+  border-radius: inherit;
+}
+
+.depth-dial-pct {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-variant-numeric: tabular-nums;
+}
+
+.depth-dial-chapter {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: var(--accent-text);
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 1180px) {
+  .depth-dial {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   04. Neural Ribbon Divider Canvases (Alive Transitions Between Bands)
+   -------------------------------------------------------------------------- */
+.neural-divider-wrap {
+  position: relative;
+  width: 100%;
+  height: 92px;
+  overflow: hidden;
+  background: var(--bg);
+  pointer-events: none;
+}
+
+.neural-divider-wrap.on-dark {
+  background: var(--dark-bg);
+}
+
+.neural-divider-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   05. Interactive Skill to Project Synergy Constellation Canvas (#skills)
+   -------------------------------------------------------------------------- */
+.constellation-panel {
+  margin-top: 38px;
+  border-radius: 24px;
+  border: 1px solid var(--dark-border);
+  background: rgba(255, 255, 255, 0.03);
+  overflow: hidden;
+  position: relative;
+  box-shadow: 0 30px 70px -30px rgba(0, 0, 0, 0.55);
+}
+
+.constellation-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--dark-border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.constellation-head strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--dark-ink);
+}
+
+.constellation-head span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--dark-muted);
+}
+
+.constellation-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  color: var(--dark-muted);
+}
+
+.constellation-legend i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: middle;
+}
+
+.constellation-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 38vw, 430px);
+}
+
+.constellation-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+}
+
+.constellation-tooltip {
+  position: absolute;
+  bottom: 16px;
+  left: 20px;
+  right: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(10, 6, 14, 0.78);
+  border: 1px solid var(--dark-border);
+  backdrop-filter: blur(12px);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--dark-ink);
+  pointer-events: none;
+}
+
+.constellation-tooltip b {
+  color: var(--dark-accent);
+}
+
+/* --------------------------------------------------------------------------
+   06. Elevated Card Polish, Ambient Shimmer & Project Metric Bars
+   -------------------------------------------------------------------------- */
+.project-tile {
+  position: relative;
+  isolation: isolate;
+}
+
+.project-tile::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent) 44%, transparent),
+    transparent 45%,
+    color-mix(in srgb, var(--accent-2) 32%, transparent)
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.project-tile:hover::before {
+  opacity: 1;
+}
+
+/* Dynamic Hero Headline Shine (Chains heroRise so Hype. always animates in!) */
+.hero-mask-line {
+  padding: 0 0.14em 0.1em 0;
+}
+
+.hero-title .line-accent {
+  background: linear-gradient(
+    120deg,
+    var(--hero-ink) 0%,
+    var(--hero-ink) 38%,
+    var(--accent-text) 56%,
+    var(--hero-ink) 74%,
+    var(--hero-ink) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  padding-right: 0.08em;
+  animation:
+    heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards,
+    accentSweep 8.5s ease-in-out 0.95s infinite;
+}
+
+[data-theme="onyx"] .hero-title .line-accent,
+[data-theme="mandarin"] .hero-title .line-accent {
+  background: linear-gradient(
+    120deg,
+    var(--hero-ink) 0%,
+    var(--accent) 50%,
+    var(--hero-ink) 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation:
+    heroRise 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards,
+    accentSweep 8.5s ease-in-out 0.95s infinite;
+}
+
+@keyframes accentSweep {
+  0%, 100% { background-position: 100% 0; }
+  50% { background-position: 0% 0; }
+}
+
+/* Subtle Clip-Path Wipe on Project Media Reveal */
+.project-tile.reveal .project-media img {
+  transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.6s ease;
+}
+
+.project-tile:not(.visible) .project-media img {
+  filter: saturate(0.7);
+}
+
+/* Ambient breathing glow behind Lab shell & Benchmark strip */
+.benchmarks-strip {
+  position: relative;
+}
+
+.benchmarks-strip::after {
+  content: "";
+  position: absolute;
+  bottom: -24px;
+  left: 10%;
+  right: 10%;
+  height: 48px;
+  background: radial-gradient(ellipse at center, var(--accent-soft), transparent 72%);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Button Ripple Micro-Interaction */
+.btn,
+.filter-pill,
+.lab-tab {
+  position: relative;
+  overflow: hidden;
+}
+
+.atelier-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  transform: scale(0);
+  animation: btnRipple 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes btnRipple {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  .neural-divider-wrap {
+    height: 60px;
+  }
+  .constellation-stage {
+    height: 280px;
+  }
+  .constellation-tooltip {
+    font-size: 0.64rem;
+    padding: 8px 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title .line-accent {
+    animation: none !important;
+    background: none !important;
+    -webkit-text-fill-color: currentColor !important;
+  }
+  .atelier-cursor {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   07. Interactive Clickable Chapter Depth Dial Nodes
+   -------------------------------------------------------------------------- */
+.depth-dial-nodes {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+
+.depth-dial-dot {
+  position: relative;
+  width: 7px;
+  height: 7px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--surface-border-strong);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.depth-dial-dot::before {
+  content: attr(data-label);
+  position: absolute;
+  right: calc(100% + 14px);
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--nav-active-bg);
+  color: var(--nav-active-ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.38);
+  transition: opacity 0.2s ease, transform 0.22s ease;
+}
+
+.depth-dial-dot:hover,
+.depth-dial-dot:focus-visible {
+  transform: scale(1.45);
+  background: var(--accent);
+}
+
+.depth-dial-dot:hover::before,
+.depth-dial-dot:focus-visible::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.depth-dial-dot.is-active {
+  background: var(--accent);
+  transform: scale(1.3);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 70%, transparent);
+}
+
+/* --------------------------------------------------------------------------
+   08. Ambient Telemetry Mesh Canvas Behind Technical Arsenal (#skills)
+   -------------------------------------------------------------------------- */
+.dark-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.arsenal-bg-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.62;
+}
+
+.dark-band > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* --------------------------------------------------------------------------
+   09. Live Benchmark Micro Sparklines Inside .benchmarks-strip
+   -------------------------------------------------------------------------- */
+.benchmark-cell {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.benchmark-spark {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 44px;
+  z-index: 0;
+  opacity: 0.36;
+  pointer-events: none;
+}
+
+.benchmark-cell > *:not(.benchmark-spark) {
+  position: relative;
+  z-index: 1;
+}
+
+/* --------------------------------------------------------------------------
+   10. Flagship Engineering Radar Matrix (#impact-matrix inside #projects)
+   -------------------------------------------------------------------------- */
+.impact-matrix {
+  margin-top: 56px;
+  border-radius: 28px;
+  border: 1px solid var(--surface-border-strong);
+  background:
+    radial-gradient(
+      ellipse 80% 60% at 90% 10%,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      transparent 65%
+    ),
+    var(--surface);
+  box-shadow: 0 34px 80px -36px rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+}
+
+.impact-matrix-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 28px 32px 22px;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.impact-matrix-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 8px;
+}
+
+.impact-matrix-head h3 {
+  font-size: clamp(1.38rem, 2.5vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.impact-matrix-head p {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  max-width: 520px;
+  margin-top: 6px;
+  line-height: 1.5;
+}
+
+.impact-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.impact-tab {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border-strong);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.impact-tab:hover,
+.impact-tab:focus-visible {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.impact-tab.active {
+  background: var(--nav-active-bg);
+  color: var(--nav-active-ink);
+  border-color: transparent;
+  box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.3);
+}
+
+.impact-matrix-body {
+  display: grid;
+  grid-template-columns: minmax(280px, 1.05fr) minmax(280px, 1.1fr);
+  gap: 32px;
+  padding: 30px 32px 34px;
+  align-items: center;
+}
+
+.radar-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  max-width: 440px;
+  margin: 0 auto;
+  display: grid;
+  place-items: center;
+}
+
+.radar-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.impact-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.impact-system-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent-text);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.impact-detail h4 {
+  font-size: clamp(1.24rem, 2.2vw, 1.56rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+.impact-summary {
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--ink-muted);
+}
+
+.impact-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.impact-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.impact-bar-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--ink);
+}
+
+.impact-bar-meta span {
+  color: var(--ink-muted);
+}
+
+.impact-bar-meta strong {
+  color: var(--accent-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.impact-bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 10%, transparent);
+  overflow: hidden;
+}
+
+.impact-bar-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent-2), var(--accent));
+  transition: width 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.impact-footer-note {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--surface-border-strong);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.impact-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.impact-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.impact-legend i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* --------------------------------------------------------------------------
+   11. Interactive Resume Role Track Switcher (#resume-tracks)
+   -------------------------------------------------------------------------- */
+.resume-tracks {
+  margin-bottom: 34px;
+  padding: 24px 26px;
+  border-radius: 22px;
+  border: 1px solid var(--surface-border);
+  background: color-mix(in srgb, var(--surface) 92%, var(--accent-soft));
+}
+
+.resume-tracks-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.resume-tracks-head strong {
+  display: block;
+  font-size: 0.96rem;
+  color: var(--ink);
+}
+
+.resume-tracks-head span {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--ink-muted);
+}
+
+.track-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.track-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--surface-border-strong);
+  background: var(--surface);
+  color: var(--ink-muted);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.track-pill:hover,
+.track-pill:focus-visible {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.track-pill.active {
+  background: var(--accent);
+  color: var(--accent-ink);
+  border-color: transparent;
+}
+
+.track-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.track-card {
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--surface-border);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.track-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.track-card-kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+  margin-bottom: 6px;
+}
+
+.track-card h4 {
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.track-card p {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* --------------------------------------------------------------------------
+   12. Fine-Pointer 3D Perspective Tilt & Specular Sheen
+   -------------------------------------------------------------------------- */
+.tilt-surface {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.22s ease-out, box-shadow 0.28s ease;
+  will-change: transform;
+}
+
+.tilt-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    360px circle at var(--tilt-mx, 50%) var(--tilt-my, 50%),
+    color-mix(in srgb, var(--accent) 12%, transparent),
+    transparent 62%
+  );
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 4;
+}
+
+.tilt-surface:hover::after {
+  opacity: 1;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .tilt-surface::after {
+    display: none !important;
+  }
+}
+
+/* Dark theme readability tweaks for Matrix & Tracks */
+[data-theme="onyx"] .impact-bar-meta strong,
+[data-theme="mandarin"] .impact-bar-meta strong,
+[data-theme="onyx"] .impact-system-tag,
+[data-theme="mandarin"] .impact-system-tag,
+[data-theme="onyx"] .track-card-kicker,
+[data-theme="mandarin"] .track-card-kicker,
+[data-theme="onyx"] .impact-matrix-kicker,
+[data-theme="mandarin"] .impact-matrix-kicker {
+  color: var(--accent);
+}
+
+@media (max-width: 960px) {
+  .impact-matrix-body {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+  .impact-matrix-head {
+    padding: 22px 24px 18px;
+  }
+  .track-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .impact-matrix {
+    margin-top: 38px;
+    border-radius: 20px;
+  }
+  .impact-matrix-head {
+    padding: 18px;
+  }
+  .impact-matrix-body {
+    padding: 14px 12px 18px;
+  }
+  .radar-stage {
+    max-width: 340px;
+  }
+  .impact-tab {
+    padding: 7px 11px;
+    font-size: 0.62rem;
+  }
+  .resume-tracks {
+    padding: 18px;
+    border-radius: 18px;
+  }
+  .track-pill {
+    padding: 6px 11px;
+    font-size: 0.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arsenal-bg-canvas,
+  .benchmark-spark {
+    display: none !important;
+  }
+  .tilt-surface {
+    transform: none !important;
+  }
+}

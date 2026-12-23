@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="butter" class="reel-locked">
+<html lang="en" data-theme="butter" class="dive-active">
 
 <head>
   <meta charset="UTF-8">
@@ -20,7 +20,8 @@
   <link rel="preload" as="image" href="assets/img/hd/project-university.jpg">
   <link rel="stylesheet" href="assets/css/portfolio.css">
   <link rel="stylesheet" href="assets/css/portfolio-max.css">
-  <link rel="stylesheet" href="assets/css/brand-cinema.css">
+  <link rel="stylesheet" href="assets/css/immersion-intro.css">
+  <link rel="stylesheet" href="assets/css/atelier-fx.css">
 
   <script type="application/ld+json">
   {
@@ -43,252 +44,175 @@
   </script>
 </head>
 
-<body class="reel-locked">
-  <!-- 15 Second 9 Scene Swipeable Opening Brand Reel (Plays on EVERY Refresh!) -->
-  <div class="sc-reel" id="sc-reel" role="dialog" aria-modal="true" aria-label="Sumesh opening brand reel">
-    <div class="reel-hud-top" id="reel-hud-top">
-      <div class="reel-story-bars" role="group" aria-label="Intro reel scenes">
-        <button type="button" class="reel-story-seg" aria-label="Scene 1"><span class="reel-story-fill"></span></button>
-        <button type="button" class="reel-story-seg" aria-label="Scene 2"><span class="reel-story-fill"></span></button>
-        <button type="button" class="reel-story-seg" aria-label="Scene 3"><span class="reel-story-fill"></span></button>
-        <button type="button" class="reel-story-seg" aria-label="Scene 4"><span class="reel-story-fill"></span></button>
-        <button type="button" class="reel-story-seg" aria-label="Scene 5"><span class="reel-story-fill"></span></button>
-        <button type="button" class="reel-story-seg" aria-label="Scene 6"><span class="reel-story-fill"></span></button>
-        <button type="button" class="reel-story-seg" aria-label="Scene 7"><span class="reel-story-fill"></span></button>
-        <button type="button" class="reel-story-seg" aria-label="Scene 8"><span class="reel-story-fill"></span></button>
-        <button type="button" class="reel-story-seg" aria-label="Scene 9"><span class="reel-story-fill"></span></button>
+<body class="dive-active">
+  <!-- Frameless 6 Dimension 3D World Dive Intro (Plays Fresh on Every Refresh · Zero Slides) -->
+  <div class="dive-world" id="dive-world" data-dim="0" role="dialog" aria-modal="true" aria-label="Sumesh immersive opening world">
+    <canvas class="dive-canvas" id="dive-canvas-base"></canvas>
+    <canvas class="dive-canvas dive-canvas-fx" id="dive-canvas-fx"></canvas>
+
+    <div class="dive-atmosphere" aria-hidden="true">
+      <div class="dive-godrays"></div>
+      <div class="dive-nebula dive-nebula-coral"></div>
+      <div class="dive-nebula dive-nebula-plum"></div>
+      <div class="dive-nebula dive-nebula-cream"></div>
+      <div class="dive-lens-arc"></div>
+      <div class="dive-horizon-glow"></div>
+    </div>
+
+    <div class="dive-aperture-core" aria-hidden="true"></div>
+    <div class="dive-flare-horizontal" id="dive-flare-h" aria-hidden="true"></div>
+    <div class="dive-crosshair-h" aria-hidden="true"></div>
+    <div class="dive-crosshair-v" aria-hidden="true"></div>
+
+    <!-- CSS 3D Concentric Optical Aperture Rings -->
+    <div class="dive-rings-layer" aria-hidden="true">
+      <div class="dive-rings-rig">
+        <div class="dive-ring dive-ring-1"><span class="dive-ring-tick"></span></div>
+        <div class="dive-ring dive-ring-2"><span class="dive-ring-tick cream"></span></div>
+        <div class="dive-ring dive-ring-3"></div>
+        <div class="dive-ring dive-ring-4"><span class="dive-ring-tick"></span></div>
       </div>
-      <div class="reel-hud-row">
-        <div class="reel-brand-mini">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <path d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F34E3D" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
-            <path d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+    </div>
+
+    <!-- Orbiting HD Project Artworks (Dimension V) -->
+    <div class="dive-art-orbit" id="dive-art-orbit" aria-hidden="true">
+      <div class="dive-orbit-card c1"><img src="assets/img/hd/project-falsifysql.jpg" alt=""><span>FalsifySQL</span></div>
+      <div class="dive-orbit-card c2"><img src="assets/img/hd/hero-onyx-vigilrt.jpg" alt=""><span>VigilRT</span></div>
+      <div class="dive-orbit-card c3"><img src="assets/img/hd/project-streampulse.jpg" alt=""><span>StreamPulse</span></div>
+      <div class="dive-orbit-card c4"><img src="assets/img/hd/project-capstone.jpg" alt=""><span>Capstone</span></div>
+      <div class="dive-orbit-card c5"><img src="assets/img/hd/project-taxi.jpg" alt=""><span>4M+ Trips</span></div>
+      <div class="dive-orbit-card c6"><img src="assets/img/hd/portrait-editorial.jpg" alt="" style="object-position:center 15%"><span>Boston</span></div>
+    </div>
+
+    <!-- Centerpiece SC Interlocking Monogram & Wordmark -->
+    <div class="dive-emblem-stage">
+      <div class="dive-emblem-assembly" id="dive-emblem-assembly">
+        <div class="dive-emblem-orb is-resting" id="dive-emblem-orb">
+          <div class="dive-halo-pulse" aria-hidden="true"></div>
+          <div class="dive-halo-pulse h2" aria-hidden="true"></div>
+          <div class="dive-squircle" id="dive-squircle" aria-hidden="true"></div>
+          <div class="dive-squircle-glint" id="dive-squircle-glint" aria-hidden="true"></div>
+          <svg class="dive-emblem-svg" viewBox="0 0 100 100" aria-hidden="true">
+            <defs>
+              <linearGradient id="diveFillGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F5E8CC" />
+                <stop offset="52%" stop-color="#F34E3D" />
+                <stop offset="100%" stop-color="#55263D" />
+              </linearGradient>
+            </defs>
+            <g class="dive-bp-group" id="dive-bp-group" fill="none" stroke="rgba(245,232,204,0.34)" stroke-width="0.65" stroke-dasharray="2.5 2.5">
+              <circle cx="50" cy="50" r="42" />
+              <circle cx="50" cy="50" r="24" />
+              <line x1="6" y1="26" x2="94" y2="26" />
+              <line x1="6" y1="74" x2="94" y2="74" />
+              <line x1="18" y1="6" x2="18" y2="94" />
+              <line x1="82" y1="6" x2="82" y2="94" />
+              <rect x="73.5" y="23.5" width="5" height="5" fill="#10060c" stroke="#F5E8CC" stroke-dasharray="none" stroke-width="1.2" />
+              <circle cx="18" cy="44" r="2.7" fill="#F34E3D" stroke="none" />
+              <rect x="35.5" y="57.5" width="5" height="5" fill="#10060c" stroke="#F5E8CC" stroke-dasharray="none" stroke-width="1.2" />
+              <circle cx="76" cy="72" r="2.7" fill="#F5E8CC" stroke="none" />
+            </g>
+            <path id="dive-trace-a" class="dive-trace-path" d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F5E8CC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="dive-trace-b" class="dive-trace-path" d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#F34E3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="dive-fill-a" class="dive-fill-path" d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="url(#diveFillGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+            <path id="dive-fill-b" class="dive-fill-path" d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
-          <span>sumesh</span>
         </div>
-        <span class="reel-scene-tag" id="reel-scene-tag">01 · Neural Traces &amp; Blueprint</span>
-        <div class="reel-hud-actions">
-          <button type="button" class="reel-chip-btn" id="reel-pause-btn">Pause</button>
-          <button type="button" class="reel-chip-btn" id="reel-skip-btn">Skip →</button>
+        <div class="dive-wordmark" id="dive-wordmark">
+          <strong>sumesh</strong>
+          <span>Sumesh Chakkaravarthi · Data, AI &amp; ML</span>
         </div>
       </div>
     </div>
 
-    <div class="reel-stage">
-      <!-- Scene 01 & 02: Chamfered Traces -> Blueprint -> Liquid Fill -> sumesh Lockup -->
-      <section class="reel-scene reel-s1 is-active" id="reel-s1" aria-label="Logo construction animation">
-        <canvas class="reel-beam-canvas" id="reel-beam-canvas"></canvas>
-        <div class="reel-lockup-core">
-          <div class="reel-emblem-box">
-            <svg class="reel-emblem-svg" viewBox="0 0 100 100" aria-hidden="true">
-              <defs>
-                <linearGradient id="reelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#F5E8CC" />
-                  <stop offset="50%" stop-color="#F34E3D" />
-                  <stop offset="100%" stop-color="#55263D" />
-                </linearGradient>
-              </defs>
-              <g class="reel-bp-guides" fill="none" stroke="rgba(245,232,204,0.34)" stroke-width="0.65" stroke-dasharray="2.5 2.5">
-                <circle cx="50" cy="50" r="42" />
-                <circle cx="50" cy="50" r="24" />
-                <line x1="6" y1="26" x2="94" y2="26" />
-                <line x1="6" y1="74" x2="94" y2="74" />
-                <line x1="18" y1="6" x2="18" y2="94" />
-                <line x1="82" y1="6" x2="82" y2="94" />
-                <line x1="8" y1="8" x2="92" y2="92" />
-              </g>
-              <path class="reel-trace-a" d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F5E8CC" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              <path class="reel-trace-b" d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#F34E3D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-              <path class="reel-fill-a" d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="url(#reelGrad)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-              <path class="reel-fill-b" d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-              <g class="reel-bp-nodes">
-                <rect x="73.5" y="23.5" width="5" height="5" fill="#10060c" stroke="#F5E8CC" stroke-width="1.2" />
-                <circle cx="18" cy="44" r="2.7" fill="#F34E3D" />
-                <rect x="35.5" y="57.5" width="5" height="5" fill="#10060c" stroke="#F5E8CC" stroke-width="1.2" />
-                <circle cx="76" cy="72" r="2.7" fill="#F5E8CC" />
-                <rect x="21.5" y="71.5" width="5" height="5" fill="#10060c" stroke="#F34E3D" stroke-width="1.2" />
-                <circle cx="82" cy="56" r="2.7" fill="#F5E8CC" />
-                <rect x="59.5" y="37.5" width="5" height="5" fill="#10060c" stroke="#F34E3D" stroke-width="1.2" />
-                <circle cx="24" cy="28" r="2.7" fill="#F34E3D" />
-              </g>
-            </svg>
-          </div>
-          <div class="reel-s1-word">
-            <strong>sumesh</strong>
-            <span>Sumesh Chakkaravarthi · Boston</span>
-          </div>
+    <!-- Floating Continuous Poetic Dimensions (Zero Slide Chrome!) -->
+    <div class="dive-poetry-layer" aria-live="polite">
+      <div class="dive-phrase">
+        <span class="dive-phrase-kicker">Applied Machine Intelligence</span>
+        <div class="dive-phrase-main">
+          Data is not<span id="dive-chaos-word" style="margin-left:8px;font-weight:600;">unstructured</span><br>
+          until you give it <em>signal.</em>
         </div>
-      </section>
+        <p class="dive-phrase-sub">From raw sensor telemetry and clinical records to deterministic LLM control planes.</p>
+      </div>
 
-      <!-- Scene 03: Split Template OS Dock + Editorial Portrait -->
-      <section class="reel-scene reel-s3" aria-label="Application icon and portrait">
-        <div class="reel-s3-left">
-          <div class="reel-dock-frame">
-            <div class="reel-dock-pill">
-              <div class="reel-dock-icon finder" aria-hidden="true">
-                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <path d="M5 12h14M12 5v14" opacity="0.35" />
-                  <circle cx="9" cy="10" r="1.2" fill="currentColor" stroke="none" />
-                  <circle cx="15" cy="10" r="1.2" fill="currentColor" stroke="none" />
-                  <path d="M8 15c1.2 1.4 2.6 2 4 2s2.8-.6 4-2" />
-                </svg>
-              </div>
-              <div class="reel-dock-icon sc-main">
-                <svg viewBox="0 0 100 100" aria-hidden="true">
-                  <path d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                  <path d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#FFFFFF" stroke-opacity="0.86" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </div>
-              <div class="reel-dock-icon gear" aria-hidden="true">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                  <circle cx="12" cy="12" r="3.4" />
-                  <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7" />
-                </svg>
-              </div>
-            </div>
-            <div class="reel-s3-caption">Precision Identity System</div>
-          </div>
+      <div class="dive-phrase">
+        <span class="dive-phrase-kicker">Production First · Zero Fluff</span>
+        <div class="dive-phrase-main">
+          Proof over <em>hype.</em>
         </div>
-        <div class="reel-s3-right">
-          <img src="assets/img/hd/portrait-editorial.jpg" alt="Sumesh Chakkaravarthi editorial portrait">
-          <div class="reel-s3-overlay">
-            <strong>Sumesh<br>Chakkaravarthi</strong>
-            <span>AI, ML &amp; Systems Engineer</span>
-          </div>
+        <div class="dive-metrics-orbit">
+          <span class="dive-metric-pill"><b>8.59 ms</b> MCP Gateway</span>
+          <span class="dive-metric-pill"><b>1.000</b> Fisher AUROC</span>
+          <span class="dive-metric-pill"><b>5,240/s</b> Kafka SLA</span>
+          <span class="dive-metric-pill"><b>100%</b> Truth Rate</span>
         </div>
-      </section>
+      </div>
 
-      <!-- Scene 04: Scattered to Structured Manifesto -->
-      <section class="reel-scene reel-s4" id="reel-s4" aria-label="Core engineering philosophy">
-        <p class="reel-manifesto-text">
-          Your AI is not<span class="reel-chaos-word" id="reel-chaos-word">unreliable</span>.
-          <span class="reel-manifesto-sub">It is missing <em>control.</em></span>
-        </p>
-      </section>
-
-      <!-- Scene 05: Full Bleed Butter Coral Color System Wipe -->
-      <section class="reel-scene reel-s5" aria-label="Butter Coral color identity">
-        <div class="reel-swatch-col c1">
-          <span class="reel-swatch-role">01 · Signal</span>
-          <h3>Coral<br>Orange</h3>
-          <div class="reel-swatch-meta">#F34E3D<br>RGB 243 · 78 · 61</div>
+      <div class="dive-phrase">
+        <span class="dive-phrase-kicker">Step Inside The Craft</span>
+        <div class="dive-phrase-main">
+          Systems built <em>different.</em>
         </div>
-        <div class="reel-swatch-col c2">
-          <span class="reel-swatch-role">02 · Canvas</span>
-          <h3>Butter<br>Cream</h3>
-          <div class="reel-swatch-meta">#F5E8CC<br>RGB 245 · 232 · 204</div>
+        <div class="dive-domain-tags">
+          <span class="dive-domain-tag">vLLM &amp; CUDA</span>
+          <span class="dive-domain-tag">Causal AI</span>
+          <span class="dive-domain-tag">PINNs</span>
+          <span class="dive-domain-tag">Full Stack Python</span>
         </div>
-        <div class="reel-swatch-col c3">
-          <span class="reel-swatch-role">03 · Anchor</span>
-          <h3>Galactic<br>Purple</h3>
-          <div class="reel-swatch-meta">#55263D<br>RGB 85 · 38 · 61</div>
-        </div>
-      </section>
-
-      <!-- Scene 06: Display Typography Specimen Sheet -->
-      <section class="reel-scene reel-s6" aria-label="Typography scale specimen">
-        <div class="reel-type-row">
-          <span class="reel-type-big">Verified <em>Intelligence</em></span>
-          <span class="reel-type-spec">Display · Plus Jakarta + Instrument</span>
-        </div>
-        <div class="reel-type-row">
-          <span class="reel-type-h1">H1 · Systems Engineer</span>
-          <span class="reel-type-spec">Barlow Condensed 900</span>
-        </div>
-        <div class="reel-type-row">
-          <span class="reel-type-h2">H2 · Zero Fork vLLM Control Planes</span>
-          <span class="reel-type-spec">Plus Jakarta Sans 700</span>
-        </div>
-        <div class="reel-type-row">
-          <span class="reel-type-h2">H3 · Neurosymbolic SQL Gateways</span>
-          <span class="reel-type-spec">Plus Jakarta Sans 600</span>
-        </div>
-        <div class="reel-type-row">
-          <span class="reel-type-mono">8.59 ms P50 · 1.000 AUROC · 5,240 pkts/s · 0.00% Loss</span>
-          <span class="reel-type-spec">JetBrains Mono</span>
-        </div>
-      </section>
-
-      <!-- Scene 07: Fullscreen Repeating SC Monogram Matrix Wave -->
-      <section class="reel-scene reel-s7" aria-label="Repeating monogram matrix wave">
-        <canvas class="reel-matrix-canvas" id="reel-matrix-canvas"></canvas>
-        <div class="reel-matrix-overlay">
-          <div class="reel-matrix-label">Built for Scale · Boston</div>
-        </div>
-      </section>
-
-      <!-- Scene 08: 3D Work Mosaic + Split Identity Card -->
-      <section class="reel-scene reel-s8" aria-label="Project mosaic and identity card">
-        <div class="reel-mosaic" aria-hidden="true">
-          <div class="reel-mosaic-col up">
-            <img src="assets/img/hd/project-falsifysql.jpg" alt="">
-            <img src="assets/img/hd/project-capstone.jpg" alt="">
-            <img src="assets/img/hd/project-disparity.jpg" alt="">
-          </div>
-          <div class="reel-mosaic-col down">
-            <img src="assets/img/hd/hero-onyx-vigilrt.jpg" alt="">
-            <img src="assets/img/hd/project-university.jpg" alt="">
-            <img src="assets/img/hd/project-timeseries.jpg" alt="">
-          </div>
-          <div class="reel-mosaic-col up">
-            <img src="assets/img/hd/project-streampulse.jpg" alt="">
-            <img src="assets/img/hd/project-taxi.jpg" alt="">
-            <img src="assets/img/hd/project-fraud.jpg" alt="">
-          </div>
-        </div>
-        <div class="reel-card-pair">
-          <div class="reel-bcard-coral">
-            <span class="reel-swatch-role">Portfolio Edition</span>
-            <strong>
-              <svg viewBox="0 0 100 100" aria-hidden="true">
-                <path d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-                <path d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-              sumesh
-            </strong>
-          </div>
-          <div class="reel-bcard-cream">
-            <div>
-              <h4>Sumesh Chakkaravarthi</h4>
-              <p>AI, ML &amp; Systems Engineer<br>Northeastern University · M.S. ’26</p>
-            </div>
-            <span>purushothaman.s@northeastern.edu</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Scene 09: Final Ambient sumesh Lockup + Swipe Up to Unlock -->
-      <section class="reel-scene reel-s9" aria-label="Enter portfolio">
-        <canvas class="reel-beam-canvas" id="reel-finale-canvas"></canvas>
-        <div class="reel-finale-content">
-          <div class="reel-finale-lockup">
-            <svg viewBox="0 0 100 100" aria-hidden="true">
-              <path d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F34E3D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-              <path d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-            <strong>sumesh</strong>
-          </div>
-          <div class="reel-finale-sub">Sumesh Chakkaravarthi · Verified Intelligence</div>
-          <button type="button" class="reel-enter-btn" id="reel-enter-btn">
-            <span>Enter Portfolio</span>
-            <span aria-hidden="true">↑</span>
-          </button>
-        </div>
-      </section>
+      </div>
     </div>
 
-    <div class="reel-hud-bottom" id="reel-hud-bottom">
-      <div class="reel-swipe-hint">
-        <span class="reel-swipe-chevron" aria-hidden="true">↑</span>
-        <span id="reel-swipe-hint-text">Swipe to advance</span>
+    <div class="dive-flash-band" id="dive-flash-band" aria-hidden="true"></div>
+    <div class="dive-vignette" aria-hidden="true"></div>
+    <div class="dive-grain" aria-hidden="true"></div>
+    <div class="dive-breach-ring" aria-hidden="true"></div>
+
+    <!-- Whisper-Minimal Viewfinder Corners -->
+    <div class="dive-corner tl" aria-hidden="true"></div>
+    <div class="dive-corner tr" aria-hidden="true"></div>
+    <div class="dive-corner bl" aria-hidden="true"></div>
+    <div class="dive-corner br" aria-hidden="true"></div>
+
+    <div class="dive-coords" aria-hidden="true">
+      <span class="dive-coords-dot"></span>
+      <span id="dive-coords-label">ORIGIN · 0.00 AU</span>
+    </div>
+
+    <button type="button" class="dive-skip-btn" id="dive-skip-btn">Skip</button>
+
+    <div class="dive-footer-ui">
+      <div class="dive-depth-hairline" aria-hidden="true">
+        <div class="dive-depth-hairline-fill" id="dive-depth-fill"></div>
       </div>
-      <span class="reel-timer" id="reel-timer">0.0s / 15.0s</span>
-      <div class="reel-nav-arrows">
-        <button type="button" class="reel-arrow-btn" id="reel-prev-btn" aria-label="Previous scene">←</button>
-        <button type="button" class="reel-arrow-btn" id="reel-next-btn" aria-label="Next scene">→</button>
-      </div>
+      <button type="button" class="dive-prompt-btn" id="dive-prompt-btn">
+        <span class="dive-chevron-stack" aria-hidden="true"><span>⌃</span><span>⌃</span></span>
+        <span id="dive-prompt-label">Swipe to dive into the experience</span>
+      </button>
     </div>
   </div>
+
+  <!-- Magnetic Cursor Lens (Desktop Fine Pointer Only) -->
+  <div class="atelier-cursor" id="atelier-cursor" aria-hidden="true">
+    <span class="atelier-cursor-label" id="atelier-cursor-label">OPEN</span>
+  </div>
+
+  <!-- Floating Right-Edge Interactive Chapter Depth Dial -->
+  <aside class="depth-dial" id="depth-dial" aria-label="Chapter quick navigation">
+    <span class="depth-dial-chapter" id="depth-dial-chapter">HOME</span>
+    <div class="depth-dial-nodes" role="list">
+      <button type="button" class="depth-dial-dot is-active" data-target="home" data-label="Home" aria-label="Jump to Home"></button>
+      <button type="button" class="depth-dial-dot" data-target="about" data-label="Story" aria-label="Jump to Story"></button>
+      <button type="button" class="depth-dial-dot" data-target="skills" data-label="Arsenal" aria-label="Jump to Technical Arsenal"></button>
+      <button type="button" class="depth-dial-dot" data-target="architecture" data-label="Lab" aria-label="Jump to Systems Lab"></button>
+      <button type="button" class="depth-dial-dot" data-target="projects" data-label="Work" aria-label="Jump to Projects"></button>
+      <button type="button" class="depth-dial-dot" data-target="experience" data-label="Career" aria-label="Jump to Experience"></button>
+      <button type="button" class="depth-dial-dot" data-target="certifications" data-label="Proof" aria-label="Jump to Certifications"></button>
+      <button type="button" class="depth-dial-dot" data-target="resume" data-label="Resume" aria-label="Jump to Resume Studio"></button>
+    </div>
+    <div class="depth-dial-track"><div class="depth-dial-fill" id="depth-dial-fill"></div></div>
+    <span class="depth-dial-pct" id="depth-dial-pct">0%</span>
+  </aside>
 
   <a href="#main-content" class="skip-link">Skip to main content</a>
   <div class="scroll-rail" id="scroll-rail" aria-hidden="true"></div>
@@ -366,7 +290,7 @@
 
       <div class="hero-inner">
         <div class="hero-copy">
-          <button type="button" class="hero-monogram-badge hero-fade-in" data-replay-intro title="Replay 15s intro reel">
+          <button type="button" class="hero-monogram-badge hero-fade-in" data-replay-intro title="Dive back into intro world">
             <span class="hero-monogram-squircle" aria-hidden="true">
               <svg viewBox="0 0 100 100">
                 <path d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
@@ -379,8 +303,8 @@
           <p class="hero-name-kicker hero-fade-in d1">Sumesh Chakkaravarthi Purushothaman · AI, ML, and Systems Engineer</p>
 
           <h1 class="hero-title">
-            <span class="hero-mask-line"><span class="hero-mask-inner">Verified</span></span>
-            <span class="hero-mask-line"><span class="hero-mask-inner line-accent">Intelligence.</span></span>
+            <span class="hero-mask-line"><span class="hero-mask-inner">Proof Over</span></span>
+            <span class="hero-mask-line"><span class="hero-mask-inner line-accent">Hype.</span></span>
           </h1>
 
           <div class="hero-role-cycler hero-fade-in d2" aria-live="polite">
@@ -420,7 +344,7 @@
           <span>Production Systems &amp; Stack</span>
           <div class="hero-stack-right">
             <span class="font-mono">Boston · 42.3601° N · <span data-boston-clock>--:--:-- ET</span></span>
-            <button type="button" class="hero-replay-subtle" data-replay-intro title="Replay 15s intro reel" aria-label="Replay 15 second intro reel">↺ Intro</button>
+            <button type="button" class="hero-replay-subtle" data-replay-intro title="Dive back into intro world" aria-label="Dive back into intro world">↺ Dive</button>
             <div class="studio-anchor">
               <button type="button" class="studio-trigger-subtle" id="studio-trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="studio-popover" title="Switch portfolio palette" aria-label="Switch portfolio color palette">
                 <span class="swatch-trio" id="trigger-swatch" aria-hidden="true">
@@ -522,21 +446,25 @@
 
         <div class="benchmarks-strip reveal" aria-label="Verified system benchmarks">
           <div class="benchmark-cell">
+            <canvas class="benchmark-spark" aria-hidden="true"></canvas>
             <div class="benchmark-val" data-countup="8.59" data-decimals="2" data-suffix="ms">8.59<span>ms</span></div>
             <div class="benchmark-lbl">MCP Gateway P50 Latency</div>
             <div class="benchmark-src">FalsifySQL · 91.77ms P95 · 260 Tasks</div>
           </div>
           <div class="benchmark-cell">
+            <canvas class="benchmark-spark" aria-hidden="true"></canvas>
             <div class="benchmark-val" data-countup="1.000" data-decimals="3">1.000</div>
             <div class="benchmark-lbl">vLLM Fisher LDA AUROC</div>
             <div class="benchmark-src">VigilRT · 16,000× Mem ↓ · 18/18 CI</div>
           </div>
           <div class="benchmark-cell">
+            <canvas class="benchmark-spark" aria-hidden="true"></canvas>
             <div class="benchmark-val" data-countup="5240" data-comma="true" data-suffix="/s">5,240<span>/s</span></div>
             <div class="benchmark-lbl">IIoT Telemetry Peak Rate</div>
             <div class="benchmark-src">StreamPulse AI · 2.1ms P50 · 0% Loss</div>
           </div>
           <div class="benchmark-cell">
+            <canvas class="benchmark-spark" aria-hidden="true"></canvas>
             <div class="benchmark-val" data-countup="100.0" data-decimals="1" data-suffix="%">100.0<span>%</span></div>
             <div class="benchmark-lbl">SilentSQL-Bench BTR</div>
             <div class="benchmark-src">0.0% FSR (vs. 93.1% Raw SQL)</div>
@@ -548,7 +476,10 @@
     <!-- ======================================================================
          02 // Dark Showcase Band — Technical Arsenal (IMG_1745 Onyx Electric)
          ====================================================================== -->
+    <div class="neural-divider-wrap" aria-hidden="true"><canvas class="neural-divider-canvas" data-dark="false"></canvas></div>
+
     <section class="dark-band" id="skills">
+      <canvas class="arsenal-bg-canvas" id="arsenal-bg-canvas" aria-hidden="true"></canvas>
       <div class="container">
         <div class="monumental-head reveal">
           <div class="dark-kicker">02 // Technical Arsenal</div>
@@ -614,6 +545,25 @@
             <h3>Engineering Craft</h3>
             <p>Sole-Engineer Ownership · Architecture RFCs · Deterministic Testing · Agile Delivery · Stakeholder Clarity</p>
           </button>
+        </div>
+
+        <div class="constellation-panel reveal" id="skills-constellation">
+          <div class="constellation-head">
+            <div>
+              <strong>Interactive Skill Synergy Graph</strong>
+              <span>Live topology connecting core Data, AI, ML, and Systems domains directly to shipped work</span>
+            </div>
+            <div class="constellation-legend">
+              <span><i style="background:var(--dark-accent-2)"></i>Domain</span>
+              <span><i style="background:var(--dark-accent)"></i>Shipped System</span>
+            </div>
+          </div>
+          <div class="constellation-stage">
+            <canvas class="constellation-canvas" id="constellation-canvas" aria-label="Interactive network map connecting skills to shipped AI and ML projects"></canvas>
+            <div class="constellation-tooltip" id="constellation-tooltip">
+              <b>Hover any node</b><span>Explore how engineering domains wire directly into shipped systems</span>
+            </div>
+          </div>
         </div>
 
         <div class="arsenal-hint">
@@ -1130,12 +1080,47 @@
             </div>
           </article>
         </div>
+
+        <!-- Interactive Flagship Engineering Radar Matrix -->
+        <div class="impact-matrix reveal" id="impact-matrix">
+          <div class="impact-matrix-head">
+            <div>
+              <div class="impact-matrix-kicker">Interactive Comparison Matrix</div>
+              <h3>Compare <em>flagship</em> engineering profiles.</h3>
+              <p>Inspect how four shipped production systems balance verification rigor, low latency execution, throughput capacity, and deterministic safety.</p>
+            </div>
+            <div class="impact-tabs" role="tablist" aria-label="Select flagship system to compare">
+              <button type="button" class="impact-tab active" data-matrix="falsifysql" role="tab">FalsifySQL</button>
+              <button type="button" class="impact-tab" data-matrix="vigilrt" role="tab">VigilRT</button>
+              <button type="button" class="impact-tab" data-matrix="streampulse" role="tab">StreamPulse</button>
+              <button type="button" class="impact-tab" data-matrix="witech" role="tab">2Witech</button>
+              <button type="button" class="impact-tab" data-matrix="compare" role="tab">Overlay All</button>
+            </div>
+          </div>
+          <div class="impact-matrix-body">
+            <div class="radar-stage">
+              <canvas class="radar-canvas" id="radar-canvas" aria-label="Radar chart comparing engineering benchmarks across flagship systems"></canvas>
+            </div>
+            <div class="impact-detail">
+              <span class="impact-system-tag" id="impact-system-tag">Neurosymbolic MCP Control Plane</span>
+              <h4 id="impact-title">FalsifySQL · Zero Silent Failures</h4>
+              <p class="impact-summary" id="impact-summary"></p>
+              <div class="impact-bars" id="impact-bars"></div>
+              <div class="impact-footer-note">
+                <div class="impact-legend" id="impact-legend"></div>
+                <span>Verified benchmark telemetry · Dec 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ======================================================================
          05 // Experience — Swiss Editorial Career Ledger (Synced with New Resume)
          ====================================================================== -->
+    <div class="neural-divider-wrap" aria-hidden="true"><canvas class="neural-divider-canvas" data-dark="false"></canvas></div>
+
     <section class="section" id="experience">
       <div class="container">
         <div class="section-header reveal">
@@ -1402,6 +1387,22 @@
           </p>
         </div>
 
+        <div class="resume-tracks reveal" id="resume-tracks">
+          <div class="resume-tracks-head">
+            <div>
+              <strong>Role Focused Highlights</strong>
+              <span>Filter key proof points matching your hiring lens before downloading the PDF</span>
+            </div>
+            <div class="track-pills" role="group" aria-label="Filter resume highlights by role focus">
+              <button type="button" class="track-pill active" data-track="all">All Highlights</button>
+              <button type="button" class="track-pill" data-track="llm">AI / LLM Systems</button>
+              <button type="button" class="track-pill" data-track="ml">Data &amp; ML Science</button>
+              <button type="button" class="track-pill" data-track="infra">Systems &amp; Infra</button>
+            </div>
+          </div>
+          <div class="track-grid" id="track-grid"></div>
+        </div>
+
         <div class="resume-grid reveal">
           <article class="resume-card">
             <div class="resume-card-head">
@@ -1453,7 +1454,7 @@
           <path d="M 76 26 L 38 26 C 24 26 18 34 18 44 C 18 54 25 60 38 60 L 62 60 C 71 60 76 64 76 72" fill="none" stroke="#F34E3D" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
           <path d="M 24 74 L 62 74 C 76 74 82 66 82 56 C 82 46 75 40 62 40 L 38 40 C 29 40 24 36 24 28" fill="none" stroke="#F5E8CC" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
-        <span>sumesh · Verified Intelligence</span>
+        <span>sumesh · Proof Over Hype</span>
       </div>
       <h2 class="footer-headline reveal">
         Let’s build something <em>remarkable.</em>
@@ -1531,7 +1532,8 @@
 
   <script src="assets/js/portfolio.js" defer></script>
   <script src="assets/js/portfolio-max.js" defer></script>
-  <script src="assets/js/brand-cinema.js" defer></script>
+  <script src="assets/js/immersion-intro.js" defer></script>
+  <script src="assets/js/atelier-fx.js" defer></script>
 </body>
 
 </html>
