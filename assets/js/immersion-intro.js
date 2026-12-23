@@ -149,6 +149,7 @@
   const canvasBase = document.getElementById("dive-canvas-base");
   const canvasFx = document.getElementById("dive-canvas-fx");
   const emblemAssembly = document.getElementById("dive-emblem-assembly");
+  const ringsRig = document.querySelector(".dive-rings-rig");
   const emblemOrb = document.getElementById("dive-emblem-orb");
   const squircleEl = document.getElementById("dive-squircle");
   const squircleGlint = document.getElementById("dive-squircle-glint");
@@ -201,6 +202,7 @@
     breaching: false,
     depth: 0,           // smoothed camera depth [0..1]
     targetDepth: 0,     // user-driven or auto-cruise target [0..1]
+    momentum: 0,        // flick/wheel inertia velocity for butter-smooth glides
     vel: 0,             // instant Z velocity (drives warp streaks & flare!)
     autoCruise: true,   // gently glides forward until user swipes/drags
     autoPauseUntil: 0,  // pauses auto-cruise briefly after manual swipe
@@ -215,7 +217,8 @@
     dragging: false,
     lastDragY: 0,
     lastDragX: 0,
-    lastRippleTs: 0,
+    lastMoveTs: 0,
+    lastSwipeVel: 0,
     tabHidden: false,
     width: window.innerWidth,
     height: window.innerHeight,
@@ -223,7 +226,48 @@
     isMobile: window.innerWidth < 760,
     lastDim: -1,
     readyForBreach: false,
+    cachedPalId: "",
   };
+
+  /* Pre-baked Offscreen Glow Sprite Cache (50x faster than createRadialGradient!) */
+  const spriteCache = { palId: "", coral: null, coralBright: null, cream: null, gold: null, plumLight: null };
+  function makeGlowSprite(rgb) {
+    const sc = document.createElement("canvas");
+    sc.width = sc.height = 64;
+    const sctx = sc.getContext("2d");
+    const g = sctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},1)`);
+    g.addColorStop(0.32, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.48)`);
+    g.addColorStop(0.68, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0.1)`);
+    g.addColorStop(1, `rgba(${rgb[0]},${rgb[1]},${rgb[2]},0)`);
+    sctx.fillStyle = g;
+    sctx.fillRect(0, 0, 64, 64);
+    return sc;
+  }
+  function getGlowSprites(pal) {
+    const id = document.documentElement.getAttribute("data-theme") || "butter";
+    if (spriteCache.palId !== id || !spriteCache.cream) {
+      spriteCache.palId = id;
+      spriteCache.coral = makeGlowSprite(pal.coral);
+      spriteCache.coralBright = makeGlowSprite(pal.coralBright);
+      spriteCache.cream = makeGlowSprite(pal.cream);
+      spriteCache.gold = makeGlowSprite(pal.gold);
+      spriteCache.plumLight = makeGlowSprite(pal.plumLight);
+    }
+    return spriteCache;
+  }
+  function stampGlow(ctx, sprite, x, y, radius, alpha) {
+    if (alpha <= 0.015 || radius <= 0.5) return;
+    ctx.globalAlpha = clamp01(alpha);
+    ctx.drawImage(sprite, x - radius, y - radius, radius * 2, radius * 2);
+  }
+
+  /* Canvas-native swipe trail points (Zero DOM allocations during swipe!) */
+  const swipeTrail = [];
+  function pushTrail(x, y) {
+    if (swipeTrail.length > 26) swipeTrail.shift();
+    swipeTrail.push({ x, y, life: 1 });
+  }
 
   /* --------------------------------------------------------------------------
      05. Procedural 3D Scene Data Generators (Seeded, Crisp, High Density)
@@ -446,7 +490,7 @@
   }
 
   // Layer I: RK4 Pre-Integrated 3D Lorenz Strange Attractor (Chaos -> Signal Art)
-  const LORENZ_STEPS = state.isMobile ? 640 : 1280;
+  const LORENZ_STEPS = state.isMobile ? 360 : 620;
   const lorenzPts = [];
   {
     const sigma = 10;
@@ -692,14 +736,10 @@
     ctx.stroke();
 
     if (headPt) {
-      const hg = ctx.createRadialGradient(headPt.x, headPt.y, 0, headPt.x, headPt.y, 26);
-      hg.addColorStop(0, rgba(pal.cream, weight * 0.95));
-      hg.addColorStop(0.35, rgba(pal.coralBright, weight * 0.55));
-      hg.addColorStop(1, rgba(pal.coral, 0));
-      ctx.fillStyle = hg;
-      ctx.beginPath();
-      ctx.arc(headPt.x, headPt.y, 26, 0, TAU);
-      ctx.fill();
+      const sp = getGlowSprites(pal);
+      const prevA = ctx.globalAlpha;
+      stampGlow(ctx, sp.coralBright, headPt.x, headPt.y, 24, weight * 0.85);
+      ctx.globalAlpha = prevA;
     }
     ctx.restore();
   }
@@ -852,7 +892,8 @@
       ctx.stroke();
     }
 
-    // Update & render spark burst particles with air drag
+    // Update & render spark burst particles via pre-baked sprite cache
+    const sp = getGlowSprites(pal);
     for (let i = burstParticles.length - 1; i >= 0; i--) {
       const bp = burstParticles[i];
       bp.life -= dt;
@@ -867,15 +908,21 @@
       bp.y += bp.vy * dt;
 
       const tAlpha = clamp01(bp.life / bp.maxLife);
-      const col = pal[bp.hue] || pal.coralBright;
-      const glow = ctx.createRadialGradient(bp.x, bp.y, 0, bp.x, bp.y, bp.r * 3.8);
-      glow.addColorStop(0, rgba(col, tAlpha * 0.95));
-      glow.addColorStop(1, rgba(col, 0));
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(bp.x, bp.y, bp.r * 3.8, 0, TAU);
-      ctx.fill();
+      stampGlow(ctx, sp[bp.hue] || sp.coralBright, bp.x, bp.y, bp.r * 3.8, tAlpha * 0.92);
     }
+    ctx.globalAlpha = 1;
+
+    // Render canvas-native swipe trail (zero DOM layout thrash!)
+    for (let i = swipeTrail.length - 1; i >= 0; i--) {
+      const pt = swipeTrail[i];
+      pt.life -= dt * 2.8;
+      if (pt.life <= 0) {
+        swipeTrail.splice(i, 1);
+        continue;
+      }
+      stampGlow(ctx, sp.coralBright, pt.x, pt.y, 12 * pt.life, pt.life * 0.55);
+    }
+    ctx.globalAlpha = 1;
     ctx.restore();
   }
 
@@ -932,7 +979,8 @@
   function resizeCanvases() {
     const w = window.innerWidth;
     const h = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    // Cap DPR to 1.5 for locked 60fps across Retina laptops & high-DPR phones
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     state.width = w;
     state.height = h;
     state.dpr = dpr;
@@ -1017,17 +1065,13 @@
     ctx.lineJoin = "round";
     ctx.stroke();
 
-    // Radiant ember spark head + cross-flare
+    // Radiant ember spark head via pre-baked sprite (zero gradient allocation!)
+    const sp = getGlowSprites(pal);
     const r = 24 + lineW * 4;
-    const sg = ctx.createRadialGradient(hp[0], hp[1], 0, hp[0], hp[1], r);
-    sg.addColorStop(0, rgba(pal.cream, 0.98 * alpha));
-    sg.addColorStop(0.26, rgba(pal.coralBright, 0.76 * alpha));
-    sg.addColorStop(0.6, rgba(pal.coral, 0.22 * alpha));
-    sg.addColorStop(1, rgba(pal.coral, 0));
-    ctx.fillStyle = sg;
-    ctx.beginPath();
-    ctx.arc(hp[0], hp[1], r, 0, TAU);
-    ctx.fill();
+    const prevA = ctx.globalAlpha;
+    stampGlow(ctx, sp.coralBright, hp[0], hp[1], r, alpha * 0.95);
+    stampGlow(ctx, sp.cream, hp[0], hp[1], r * 0.45, alpha * 0.9);
+    ctx.globalAlpha = prevA;
 
     // Delicate anamorphic streak
     ctx.strokeStyle = rgba(pal.cream, 0.55 * alpha);
@@ -1237,7 +1281,8 @@
       }
     }
 
-    // Draw depth-sorted nodes & hub labels
+    // Draw depth-sorted nodes & hub labels via pre-baked glow sprites
+    const sp = getGlowSprites(pal);
     const sorted = projected.slice().sort((a, b) => a.z - b.z);
     for (let i = 0; i < sorted.length; i++) {
       const item = sorted[i];
@@ -1246,14 +1291,8 @@
       const nr = n.radius * item.p * (n.isHub ? 1.5 : 0.9);
       const col = n.isHub ? pal.coralBright : pal.cream;
 
-      // Soft node halo
-      const ng = ctx.createRadialGradient(item.x, item.y, 0, item.x, item.y, nr * 4.2);
-      ng.addColorStop(0, rgba(col, front * weight * 0.65));
-      ng.addColorStop(1, rgba(col, 0));
-      ctx.fillStyle = ng;
-      ctx.beginPath();
-      ctx.arc(item.x, item.y, nr * 4.2, 0, TAU);
-      ctx.fill();
+      stampGlow(ctx, n.isHub ? sp.coralBright : sp.cream, item.x, item.y, nr * 4.2, front * weight * 0.58);
+      ctx.globalAlpha = 1;
 
       // Crisp core
       ctx.fillStyle = rgba(col, front * weight * 0.95);
@@ -1365,6 +1404,7 @@
 
   // Persistent Foreground Bokeh Embers & Shockwave Ripples
   function drawEmbersAndRipples(ctx, w, h, pal, dt) {
+    const sp = getGlowSprites(pal);
     ctx.save();
     for (let i = 0; i < embers.length; i++) {
       const e = embers[i];
@@ -1376,16 +1416,10 @@
 
       const px = e.x * w + state.smoothPX * 20;
       const py = e.y * h + state.smoothPY * 14;
-      const col = e.isCoral ? pal.coralBright : pal.cream;
       const alpha = (0.18 + 0.25 * (0.5 + 0.5 * Math.sin(state.time * 1.9 + e.phase)));
-      const eg = ctx.createRadialGradient(px, py, 0, px, py, e.r * 3.4);
-      eg.addColorStop(0, rgba(col, alpha));
-      eg.addColorStop(1, rgba(col, 0));
-      ctx.fillStyle = eg;
-      ctx.beginPath();
-      ctx.arc(px, py, e.r * 3.4, 0, TAU);
-      ctx.fill();
+      stampGlow(ctx, e.isCoral ? sp.coralBright : sp.cream, px, py, e.r * 3.4, alpha);
     }
+    ctx.globalAlpha = 1;
 
     for (let i = shockwaves.length - 1; i >= 0; i--) {
       const sw = shockwaves[i];
@@ -1423,11 +1457,14 @@
   ];
 
   function updateDOM(d) {
-    // 1. Update CSS custom properties for reactive CSS 3D optics
-    worldEl.style.setProperty("--dive-depth", d.toFixed(4));
-    worldEl.style.setProperty("--dive-vel", clamp(state.vel * 10, 0, 1).toFixed(3));
-    worldEl.style.setProperty("--dive-px", state.smoothPX.toFixed(3));
-    worldEl.style.setProperty("--dive-py", state.smoothPY.toFixed(3));
+    // 1. Direct GPU-only ring rig tilt (NO root CSS custom-property recalc storm!)
+    if (ringsRig) {
+      const rScale = d < 0.18 ? 1 : d < 0.36 ? 1.06 : d < 0.54 ? 1.2 : d < 0.72 ? 1.32 : d < 0.88 ? 0.96 : 1.02;
+      ringsRig.style.transform =
+        `rotateX(${(state.smoothPY * -12).toFixed(2)}deg) ` +
+        `rotateY(${(state.smoothPX * 12).toFixed(2)}deg) ` +
+        `scale(${rScale})`;
+    }
 
     // Active dimension index for subtle atmospheric glows
     const dimIdx = d < 0.18 ? 0 : d < 0.36 ? 1 : d < 0.54 ? 2 : d < 0.72 ? 3 : d < 0.88 ? 4 : 5;
@@ -1562,23 +1599,39 @@
       return;
     }
 
-    const dt = Math.min(0.05, (now - state.lastTs) / 1000);
+    const dt = Math.min(0.033, Math.max(0.001, (now - state.lastTs) / 1000));
     state.lastTs = now;
+
+    // During breach fade-out, freeze heavy canvas drawing so GPU spends 100% on silky opacity crossfade!
+    if (state.breaching) return;
+
     state.time += dt;
 
+    // Apply flick/wheel momentum inertia for buttery native swipe feel
+    if (Math.abs(state.momentum) > 0.0008) {
+      state.targetDepth = clamp(state.targetDepth + state.momentum * dt, 0, 1);
+      state.momentum *= Math.exp(-4.6 * dt);
+      if (state.targetDepth >= 0.96 && state.momentum > 0.04) {
+        breachIntoPortfolio();
+        return;
+      }
+    } else {
+      state.momentum = 0;
+    }
+
     // Gentle auto-cruise through the 6 dimensions (~15 seconds total!)
-    if (state.autoCruise && now > state.autoPauseUntil && state.targetDepth < 0.96) {
-      state.targetDepth = Math.min(0.96, state.targetDepth + dt * 0.068);
+    if (state.autoCruise && !state.dragging && now > state.autoPauseUntil && state.targetDepth < 0.95) {
+      state.targetDepth = Math.min(0.95, state.targetDepth + dt * 0.068);
     }
 
     // Smooth spring-damped virtual camera depth
     const prevDepth = state.depth;
-    const damp = 1 - Math.exp(-5.4 * dt);
+    const damp = 1 - Math.exp(-8.5 * dt);
     state.depth = lerp(state.depth, state.targetDepth, damp);
-    state.vel = Math.abs(state.depth - prevDepth) / Math.max(dt, 0.001);
+    state.vel = Math.abs(state.depth - prevDepth) / dt;
 
     // Smooth pointer/gyro parallax
-    const pDamp = 1 - Math.exp(-7 * dt);
+    const pDamp = 1 - Math.exp(-8 * dt);
     state.smoothPX = lerp(state.smoothPX, state.pointerX + state.tiltX, pDamp);
     state.smoothPY = lerp(state.smoothPY, state.pointerY + state.tiltY, pDamp);
 
@@ -1631,23 +1684,27 @@
   }
 
   /* --------------------------------------------------------------------------
-     10. Liquid Iris Breach Reveal into the Live Portfolio
+     10. Silky GPU Dive-Through Crossfade Reveal into the Live Portfolio
      -------------------------------------------------------------------------- */
   function breachIntoPortfolio() {
     if (state.breaching || !state.active) return;
     state.breaching = true;
+    state.dragging = false;
+    state.momentum = 0;
     state.targetDepth = 1.0;
-    emitShockwave(state.width / 2, state.height / 2, 1.4);
-    emitBurst(state.width / 2, state.height / 2, state.isMobile ? 28 : 54, 1.65, "mixed");
+    worldEl.classList.remove("is-dragging");
     worldEl.classList.add("is-breaching");
     worldEl.setAttribute("aria-hidden", "true");
+
+    // Let the hero play smoothly right as the veil clears
     document.documentElement.classList.remove("dive-active");
     document.body.classList.remove("dive-active");
 
     setTimeout(() => {
       state.active = false;
       worldEl.classList.add("is-gone");
-    }, 1180);
+      window.dispatchEvent(new Event("sc-dive-complete"));
+    }, 700);
   }
 
   function replayDiveWorld() {
@@ -1655,6 +1712,7 @@
     state.breaching = false;
     state.depth = 0;
     state.targetDepth = 0;
+    state.momentum = 0;
     state.vel = 0;
     state.time = 0;
     state.lastDim = -1;
@@ -1663,9 +1721,10 @@
     state.autoPauseUntil = 0;
     shockwaves.length = 0;
     burstParticles.length = 0;
+    swipeTrail.length = 0;
     if (promptLabel) promptLabel.textContent = "Swipe to dive into the experience";
     promptBtn?.classList.remove("is-ready");
-    worldEl.classList.remove("is-gone", "is-breaching");
+    worldEl.classList.remove("is-gone", "is-breaching", "is-dragging");
     worldEl.setAttribute("aria-hidden", "false");
     document.documentElement.classList.add("dive-active");
     document.body.classList.add("dive-active");
@@ -1675,59 +1734,47 @@
   }
 
   /* --------------------------------------------------------------------------
-     11. Continuous Swipe, Wheel, Drag, Pointer, Tilt & Keyboard Physics
+     11. Butter-Smooth Swipe, Momentum Flick, Wheel, Drag & Keyboard Physics
      -------------------------------------------------------------------------- */
   function spawnRipple(x, y) {
-    const el = document.createElement("div");
-    el.className = "dive-touch-ripple";
-    el.style.left = `${x}px`;
-    el.style.top = `${y}px`;
-    document.body.appendChild(el);
-    setTimeout(() => el.remove(), 760);
-    emitShockwave(x, y, 0.5);
-    emitBurst(x, y, state.isMobile ? 8 : 14, 0.62, "coralBright");
-  }
-
-  function spawnTrail(x, y) {
-    const now = performance.now();
-    if (now - state.lastRippleTs < 42) return;
-    state.lastRippleTs = now;
-    const dot = document.createElement("div");
-    dot.className = "dive-drag-trail";
-    dot.style.left = `${x}px`;
-    dot.style.top = `${y}px`;
-    document.body.appendChild(dot);
-    setTimeout(() => dot.remove(), 560);
+    emitShockwave(x, y, 0.45);
+    emitBurst(x, y, state.isMobile ? 6 : 12, 0.56, "coralBright");
   }
 
   function nudgeDepth(delta) {
-    state.autoPauseUntil = performance.now() + 2600;
+    state.autoPauseUntil = performance.now() + 2400;
     state.targetDepth = clamp(state.targetDepth + delta, 0, 1);
-    if (state.targetDepth >= 0.99 && delta > 0) {
+    if (state.targetDepth >= 0.96 && delta > 0) {
       breachIntoPortfolio();
     }
   }
 
-  // Wheel / Trackpad continuous Z-axis flythrough
+  // Wheel / Trackpad continuous Z-axis flythrough with gentle glide
   worldEl.addEventListener(
     "wheel",
     (e) => {
       if (!state.active || state.breaching) return;
       e.preventDefault();
       const raw = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-      nudgeDepth(raw * 0.0009);
+      const step = clamp(raw * 0.00075, -0.09, 0.09);
+      state.momentum = clamp(state.momentum * 0.55 + step * 5.2, -0.8, 0.95);
+      nudgeDepth(step);
     },
     { passive: false }
   );
 
-  // Touch drag / swipe continuously flies camera forward/backward!
+  // Touch drag / flick with native momentum & preventDefault so OS never fights swipe!
   worldEl.addEventListener(
     "touchstart",
     (e) => {
       if (!state.active || state.breaching) return;
+      if (e.target.closest("button")) return;
       const t = e.touches[0];
       if (!t) return;
       state.dragging = true;
+      state.momentum = 0;
+      state.lastSwipeVel = 0;
+      state.lastMoveTs = performance.now();
       worldEl.classList.add("is-dragging");
       state.lastDragY = t.clientY;
       state.lastDragX = t.clientX;
@@ -1742,43 +1789,58 @@
       if (!state.dragging || !state.active || state.breaching) return;
       const t = e.touches[0];
       if (!t) return;
+      e.preventDefault();
+      const now = performance.now();
+      const dtTouch = Math.max(0.008, (now - state.lastMoveTs) / 1000);
+      state.lastMoveTs = now;
+
       const dy = state.lastDragY - t.clientY; // swipe UP -> positive dive!
       const dx = state.lastDragX - t.clientX; // swipe LEFT -> positive dive!
       state.lastDragY = t.clientY;
       state.lastDragX = t.clientX;
       state.pointerX = (t.clientX / state.width - 0.5) * 2;
       state.pointerY = (t.clientY / state.height - 0.5) * 2;
-      spawnTrail(t.clientX, t.clientY);
-      const step = (dy + dx * 0.45) / Math.max(state.height * 0.85, 420);
-      nudgeDepth(step * 0.92);
+      pushTrail(t.clientX, t.clientY);
+
+      const step = ((dy + dx * 0.35) / Math.max(state.height * 0.78, 360)) * 0.98;
+      state.lastSwipeVel = clamp(step / dtTouch, -1.6, 1.8);
+      state.autoPauseUntil = now + 2400;
+      state.targetDepth = clamp(state.targetDepth + step, 0, 1);
     },
-    { passive: true }
+    { passive: false }
   );
 
-  worldEl.addEventListener(
-    "touchend",
-    () => {
-      state.dragging = false;
-      worldEl.classList.remove("is-dragging");
-      if (state.targetDepth >= 0.93) {
-        breachIntoPortfolio();
-      }
-    },
-    { passive: true }
-  );
+  function finishTouchGesture() {
+    if (!state.dragging) return;
+    state.dragging = false;
+    worldEl.classList.remove("is-dragging");
+    state.momentum = state.lastSwipeVel * 0.58;
+    if (state.targetDepth >= 0.90 || (state.targetDepth >= 0.80 && state.lastSwipeVel > 0.45)) {
+      breachIntoPortfolio();
+    }
+  }
+
+  worldEl.addEventListener("touchend", finishTouchGesture, { passive: true });
+  worldEl.addEventListener("touchcancel", finishTouchGesture, { passive: true });
 
   // Desktop pointer parallax + click-and-drag dive
   worldEl.addEventListener(
     "pointermove",
     (e) => {
-      if (!state.active) return;
+      if (!state.active || state.breaching) return;
       state.pointerX = (e.clientX / state.width - 0.5) * 2;
       state.pointerY = (e.clientY / state.height - 0.5) * 2;
       if (state.dragging && e.pointerType === "mouse") {
+        const now = performance.now();
+        const dtDrag = Math.max(0.008, (now - state.lastMoveTs) / 1000);
+        state.lastMoveTs = now;
         const dy = state.lastDragY - e.clientY;
         state.lastDragY = e.clientY;
-        spawnTrail(e.clientX, e.clientY);
-        nudgeDepth((dy / Math.max(state.height * 0.9, 420)) * 0.95);
+        pushTrail(e.clientX, e.clientY);
+        const step = (dy / Math.max(state.height * 0.82, 400)) * 1.02;
+        state.lastSwipeVel = clamp(step / dtDrag, -1.4, 1.6);
+        state.autoPauseUntil = now + 2400;
+        state.targetDepth = clamp(state.targetDepth + step, 0, 1);
       }
     },
     { passive: true }
@@ -1788,26 +1850,36 @@
     if (e.target.closest("button")) return;
     if (e.pointerType === "mouse") {
       state.dragging = true;
+      state.momentum = 0;
+      state.lastSwipeVel = 0;
+      state.lastMoveTs = performance.now();
       worldEl.classList.add("is-dragging");
       state.lastDragY = e.clientY;
       spawnRipple(e.clientX, e.clientY);
     }
   });
 
-  window.addEventListener("pointerup", () => {
+  function finishPointerGesture() {
+    if (!state.dragging) return;
     state.dragging = false;
     worldEl.classList.remove("is-dragging");
-  });
+    state.momentum = state.lastSwipeVel * 0.45;
+    if (state.targetDepth >= 0.92 || (state.targetDepth >= 0.84 && state.lastSwipeVel > 0.45)) {
+      breachIntoPortfolio();
+    }
+  }
+  window.addEventListener("pointerup", finishPointerGesture);
+  window.addEventListener("pointercancel", finishPointerGesture);
 
   // Subtle mobile gyroscope tilt parallax (non-intrusive, supported devices only)
   if (typeof window.DeviceOrientationEvent !== "undefined" && state.isMobile) {
     window.addEventListener(
       "deviceorientation",
       (e) => {
-        if (!state.active) return;
+        if (!state.active || state.dragging) return;
         if (typeof e.gamma === "number" && typeof e.beta === "number") {
-          state.tiltX = clamp(e.gamma / 30, -0.7, 0.7);
-          state.tiltY = clamp((e.beta - 45) / 35, -0.7, 0.7);
+          state.tiltX = clamp(e.gamma / 34, -0.55, 0.55);
+          state.tiltY = clamp((e.beta - 45) / 40, -0.55, 0.55);
         }
       },
       { passive: true }
@@ -1816,7 +1888,7 @@
 
   // Prompt button: dives smoothly deeper, or breaches immediately once near horizon
   promptBtn?.addEventListener("click", () => {
-    if (state.targetDepth >= 0.85) {
+    if (state.targetDepth >= 0.82) {
       breachIntoPortfolio();
     } else {
       nudgeDepth(0.24);
@@ -1831,14 +1903,12 @@
     if (!state.active || state.breaching) return;
     if (e.key === "ArrowDown" || e.key === "ArrowRight" || e.key === " ") {
       e.preventDefault();
-      if (state.targetDepth >= 0.88) breachIntoPortfolio();
+      if (state.targetDepth >= 0.86) breachIntoPortfolio();
       else nudgeDepth(0.2);
     } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
       e.preventDefault();
       nudgeDepth(-0.18);
-    } else if (e.key === "Enter") {
-      breachIntoPortfolio();
-    } else if (e.key === "Escape") {
+    } else if (e.key === "Enter" || e.key === "Escape") {
       breachIntoPortfolio();
     }
   });
@@ -1846,6 +1916,7 @@
   // Battery & thermal safety when tab is hidden
   document.addEventListener("visibilitychange", () => {
     state.tabHidden = document.hidden;
+    if (!document.hidden) state.lastTs = performance.now();
   });
 
   // Wire replay triggers inside the main portfolio

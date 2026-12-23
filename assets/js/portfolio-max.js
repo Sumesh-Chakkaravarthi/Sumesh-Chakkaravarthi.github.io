@@ -384,7 +384,22 @@
     });
   });
 
+  const labSectionEl = document.getElementById("architecture");
+  let labVisible = true;
+  if (labSectionEl && typeof IntersectionObserver !== "undefined") {
+    new IntersectionObserver(
+      (entries) => {
+        labVisible = entries[0]?.isIntersecting || false;
+      },
+      { rootMargin: "120px 0px" }
+    ).observe(labSectionEl);
+  }
+
   function drawVigilScope() {
+    if (document.hidden || document.documentElement.classList.contains("dive-active") || !labVisible) {
+      if (!reducedMotion) requestAnimationFrame(drawVigilScope);
+      return;
+    }
     if (activeLab === "vigilrt" && vigilCanvas) {
       const size = resizeCanvasHiDPI(vigilCanvas);
       if (size) {

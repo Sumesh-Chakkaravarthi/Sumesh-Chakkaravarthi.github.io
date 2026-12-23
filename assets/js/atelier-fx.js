@@ -30,7 +30,7 @@
 
   function syncCanvas(c) {
     if (!c) return null;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
     const r = c.getBoundingClientRect();
     if (!r.width || !r.height) return null;
     const tw = Math.round(r.width * dpr);
@@ -42,6 +42,52 @@
     const ctx = c.getContext("2d");
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     return { ctx, w: r.width, h: r.height };
+  }
+
+  /* Cache theme RGB values once — update only on palette switch (zero per-frame getComputedStyle!) */
+  const themeColors = {
+    accent: [243, 78, 61],
+    accent2: [85, 38, 61],
+    ink: [70, 29, 49],
+    darkAccent: [245, 232, 204],
+    darkAccent2: [243, 78, 61],
+  };
+
+  function refreshThemeColors() {
+    const cs = getComputedStyle(document.documentElement);
+    themeColors.accent = parseHex(cs.getPropertyValue("--accent").trim(), "#F34E3D");
+    themeColors.accent2 = parseHex(cs.getPropertyValue("--accent-2").trim(), "#55263D");
+    themeColors.ink = parseHex(cs.getPropertyValue("--ink").trim(), "#461D31");
+    themeColors.darkAccent = parseHex(cs.getPropertyValue("--dark-accent").trim(), "#F5E8CC");
+    themeColors.darkAccent2 = parseHex(cs.getPropertyValue("--dark-accent-2").trim(), "#F34E3D");
+    if (typeof window.__scRedrawStatic === "function") window.__scRedrawStatic();
+  }
+  refreshThemeColors();
+  new MutationObserver(refreshThemeColors).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+
+  function isDiveActive() {
+    return document.documentElement.classList.contains("dive-active");
+  }
+
+  function observeVisibility(el, onChange) {
+    if (!el) return () => false;
+    let vis = false;
+    if (typeof IntersectionObserver !== "undefined") {
+      const io = new IntersectionObserver(
+        (entries) => {
+          vis = entries[0]?.isIntersecting || false;
+          if (vis && onChange) onChange();
+        },
+        { rootMargin: "120px 0px" }
+      );
+      io.observe(el);
+    } else {
+      vis = true;
+    }
+    return () => vis;
   }
 
   /* --------------------------------------------------------------------------
@@ -94,21 +140,38 @@
   const cursorLabel = document.getElementById("atelier-cursor-label");
 
   if (cursorEl && finePointer && !reducedMotion) {
-    let tx = window.innerWidth / 2;
-    let ty = window.innerHeight / 2;
-    let cx = tx;
-    let cy = ty;
+    let tx = -100;
+    let ty = -100;
+    let cx = -100;
+    let cy = -100;
+    let cursorRaf = 0;
+
+    function tickCursor() {
+      cursorRaf = 0;
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      cursorEl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0) translate(-50%, -50%)`;
+      if (Math.abs(tx - cx) > 0.25 || Math.abs(ty - cy) > 0.25) {
+        cursorRaf = requestAnimationFrame(tickCursor);
+      }
+    }
+
+    function wakeCursor() {
+      if (!cursorRaf) cursorRaf = requestAnimationFrame(tickCursor);
+    }
 
     document.addEventListener(
       "pointermove",
       (e) => {
-        if (document.documentElement.classList.contains("dive-active")) {
+        if (isDiveActive()) {
           cursorEl.classList.remove("is-visible");
           return;
         }
         tx = e.clientX;
         ty = e.clientY;
+        if (cx < -50) { cx = tx; cy = ty; }
         cursorEl.classList.add("is-visible");
+        wakeCursor();
       },
       { passive: true }
     );
@@ -126,6 +189,7 @@
     ];
 
     document.addEventListener("pointerover", (e) => {
+      if (isDiveActive()) return;
       let matched = null;
       for (const item of LABEL_TARGETS) {
         if (e.target.closest(item.sel)) {
@@ -137,22 +201,13 @@
         cursorEl.classList.add("is-labeled");
         cursorEl.classList.remove("is-compact");
         if (cursorLabel) cursorLabel.textContent = matched;
-      } else if (e.target.closest("a, button, .arsenal-card, .lab-chip, .lab-tab")) {
+      } else if (e.target.closest("a, button, .arsenal-card, .lab-chip, .lab-tab, .impact-tab, .track-pill")) {
         cursorEl.classList.remove("is-labeled");
         cursorEl.classList.add("is-compact");
       } else {
         cursorEl.classList.remove("is-labeled", "is-compact");
       }
     });
-
-    function tickCursor() {
-      cx += (tx - cx) * 0.16;
-      cy += (ty - cy) * 0.16;
-      cursorEl.style.left = `${cx.toFixed(1)}px`;
-      cursorEl.style.top = `${cy.toFixed(1)}px`;
-      requestAnimationFrame(tickCursor);
-    }
-    requestAnimationFrame(tickCursor);
   }
 
   /* --------------------------------------------------------------------------
@@ -209,28 +264,50 @@
     });
   }
 
-  window.addEventListener("scroll", updateDepthDial, { passive: true });
+  let scrollTicking = false;
+  function onScrollUpdate() {
+    scrollTicking = false;
+    updateDepthDial();
+    if (typeof window.__scUpdateParallax === "function") window.__scUpdateParallax();
+  }
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (!scrollTicking) {
+        scrollTicking = true;
+        requestAnimationFrame(onScrollUpdate);
+      }
+    },
+    { passive: true }
+  );
+  window.addEventListener("sc-dive-complete", updateDepthDial);
   updateDepthDial();
 
   /* --------------------------------------------------------------------------
-     05. Neural Ribbon Divider Canvases (Alive Transitions Between Sections)
+     05. Neural Ribbon Divider Canvases (Visibility-Gated, Cached Colors)
      -------------------------------------------------------------------------- */
   const dividerCanvases = Array.from(document.querySelectorAll(".neural-divider-canvas"));
+  const divVisible = dividerCanvases.map((c) => observeVisibility(c, wakeDividers));
   let divTime = 0;
+  let divRaf = 0;
+
+  function wakeDividers() {
+    if (!reducedMotion && !divRaf && !isDiveActive()) {
+      divRaf = requestAnimationFrame(drawDividers);
+    }
+  }
 
   function drawDividers() {
-    if (!dividerCanvases.length || document.hidden) {
-      if (!reducedMotion) requestAnimationFrame(drawDividers);
-      return;
-    }
+    divRaf = 0;
+    if (!dividerCanvases.length || document.hidden || isDiveActive()) return;
 
-    const accentRgb = parseHex(readCssVar("--accent", "#F34E3D"));
-    const inkRgb = parseHex(readCssVar("--ink", "#461D31"));
+    const accentRgb = themeColors.accent;
+    const inkRgb = themeColors.ink;
+    let anyVisible = false;
 
     dividerCanvases.forEach((canvas, idx) => {
-      const rect = canvas.getBoundingClientRect();
-      if (rect.bottom < -40 || rect.top > window.innerHeight + 40) return;
-
+      if (!divVisible[idx]()) return;
+      anyVisible = true;
       const s = syncCanvas(canvas);
       if (!s) return;
       const { ctx, w, h } = s;
@@ -243,7 +320,7 @@
         const amp = (h * 0.16) * (0.6 + l * 0.18);
         const freq = 0.008 + l * 0.0022;
         const speed = divTime * (0.9 + l * 0.25) + idx * 1.4;
-        for (let x = 0; x <= w; x += 8) {
+        for (let x = 0; x <= w; x += 12) {
           const env = Math.sin((x / w) * Math.PI);
           const y = h / 2 + Math.sin(x * freq + speed + l * 0.9) * amp * (0.4 + env * 0.7);
           if (x === 0) ctx.moveTo(x, y);
@@ -255,31 +332,31 @@
         ctx.lineWidth = l === 0 ? 1.8 : 1;
         ctx.stroke();
 
-        // Moving signal bead on primary ribbon
         if (l === 0) {
           const bx = ((divTime * 0.12 + idx * 0.37) % 1) * w;
           const benv = Math.sin((bx / w) * Math.PI);
           const by = h / 2 + Math.sin(bx * freq + speed) * amp * (0.4 + benv * 0.7);
-          const bg = ctx.createRadialGradient(bx, by, 0, bx, by, 14);
-          bg.addColorStop(0, `rgba(${accentRgb[0]},${accentRgb[1]},${accentRgb[2]},0.9)`);
-          bg.addColorStop(1, `rgba(${accentRgb[0]},${accentRgb[1]},${accentRgb[2]},0)`);
-          ctx.fillStyle = bg;
+          ctx.fillStyle = `rgba(${accentRgb[0]},${accentRgb[1]},${accentRgb[2]},0.28)`;
           ctx.beginPath();
-          ctx.arc(bx, by, 14, 0, Math.PI * 2);
+          ctx.arc(bx, by, 9, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = `rgba(${accentRgb[0]},${accentRgb[1]},${accentRgb[2]},0.92)`;
+          ctx.beginPath();
+          ctx.arc(bx, by, 3.2, 0, Math.PI * 2);
           ctx.fill();
         }
       }
     });
 
-    if (!reducedMotion) {
-      divTime += 0.016;
-      requestAnimationFrame(drawDividers);
+    if (!reducedMotion && anyVisible) {
+      divTime += 0.018;
+      divRaf = requestAnimationFrame(drawDividers);
     }
   }
 
   if (dividerCanvases.length) {
     if (reducedMotion) drawDividers();
-    else requestAnimationFrame(drawDividers);
+    else window.addEventListener("sc-dive-complete", wakeDividers);
   }
 
   /* --------------------------------------------------------------------------
@@ -355,137 +432,117 @@
       }
     });
 
+    let graphRaf = 0;
+    const isGraphVis = observeVisibility(graphCanvas, () => {
+      if (!reducedMotion && !graphRaf && !isDiveActive()) graphRaf = requestAnimationFrame(drawGraph);
+    });
+
     function drawGraph() {
-      const rect = graphCanvas.getBoundingClientRect();
-      if (!document.hidden && rect.bottom > -40 && rect.top < window.innerHeight + 40) {
-        const s = syncCanvas(graphCanvas);
-        if (s) {
-          const { ctx, w, h } = s;
-          ctx.clearRect(0, 0, w, h);
+      graphRaf = 0;
+      if (document.hidden || isDiveActive() || !isGraphVis()) return;
+      const s = syncCanvas(graphCanvas);
+      if (s) {
+        const { ctx, w, h } = s;
+        ctx.clearRect(0, 0, w, h);
 
-          const accentRgb = parseHex(readCssVar("--dark-accent-2", "#F34E3D"));
-          const lightRgb = parseHex(readCssVar("--dark-accent", "#F5E8CC"));
-          const pts = nodePos();
-          const map = Object.fromEntries(pts.map((p) => [p.id, p]));
+        const accentRgb = themeColors.darkAccent2;
+        const lightRgb = themeColors.darkAccent;
+        const pts = nodePos();
+        const map = Object.fromEntries(pts.map((p) => [p.id, p]));
 
-          // Delicate background grid
-          ctx.strokeStyle = "rgba(255,255,255,0.035)";
-          ctx.lineWidth = 1;
-          for (let x = 40; x < w; x += 64) {
-            ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-          }
-          for (let y = 32; y < h; y += 64) {
-            ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-          }
+        // Delicate background grid
+        ctx.strokeStyle = "rgba(255,255,255,0.035)";
+        ctx.lineWidth = 1;
+        for (let x = 40; x < w; x += 64) {
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+        }
+        for (let y = 32; y < h; y += 64) {
+          ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+        }
 
-          // Connected highlight lookup
-          const connected = new Set();
-          if (hoveredNodeId) {
-            connected.add(hoveredNodeId);
-            GRAPH_EDGES.forEach(([a, b]) => {
-              if (a === hoveredNodeId) connected.add(b);
-              if (b === hoveredNodeId) connected.add(a);
-            });
-          }
-
-          // Draw curved edges + signal pulses
-          GRAPH_EDGES.forEach(([a, b], idx) => {
-            const pa = map[a];
-            const pb = map[b];
-            if (!pa || !pb) return;
-            const hot = hoveredNodeId && (a === hoveredNodeId || b === hoveredNodeId);
-            const dim = hoveredNodeId && !hot;
-            const mx = (pa.x + pb.x) / 2;
-            const my = (pa.y + pb.y) / 2 + (idx % 2 === 0 ? -18 : 18);
-
-            ctx.beginPath();
-            ctx.moveTo(pa.x, pa.y);
-            ctx.quadraticCurveTo(mx, my, pb.x, pb.y);
-            ctx.strokeStyle = hot
-              ? `rgba(${accentRgb[0]},${accentRgb[1]},${accentRgb[2]},0.86)`
-              : `rgba(${lightRgb[0]},${lightRgb[1]},${lightRgb[2]},${dim ? 0.05 : 0.18})`;
-            ctx.lineWidth = hot ? 2.1 : 1;
-            ctx.stroke();
-
-            // Traveling packet bead along hot or every 3rd edge
-            if (hot || idx % 3 === 0) {
-              const t = (graphT * 0.24 + idx * 0.17) % 1;
-              const inv = 1 - t;
-              const bx = inv * inv * pa.x + 2 * inv * t * mx + t * t * pb.x;
-              const by = inv * inv * pa.y + 2 * inv * t * my + t * t * pb.y;
-              ctx.fillStyle = `rgba(${accentRgb[0]},${accentRgb[1]},${accentRgb[2]},${hot ? 1 : 0.72})`;
-              ctx.beginPath();
-              ctx.arc(bx, by, hot ? 3.2 : 2.1, 0, Math.PI * 2);
-              ctx.fill();
-            }
-          });
-
-          // Draw nodes + labels
-          pts.forEach((p) => {
-            const isHot = hoveredNodeId === p.id;
-            const isConn = connected.has(p.id);
-            const isDim = hoveredNodeId && !isConn;
-            const isDomain = p.kind === "domain";
-            const r = isDomain ? (isHot ? 11 : 8) : (isHot ? 9.5 : 6.5);
-            const col = isDomain ? accentRgb : lightRgb;
-
-            // Halo
-            const hg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 3.8);
-            hg.addColorStop(0, `rgba(${col[0]},${col[1]},${col[2]},${isDim ? 0.06 : isHot ? 0.58 : 0.28})`);
-            hg.addColorStop(1, `rgba(${col[0]},${col[1]},${col[2]},0)`);
-            ctx.fillStyle = hg;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, r * 3.8, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${isDim ? 0.22 : 1})`;
-            ctx.beginPath();
-            ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-            ctx.fill();
-
-            ctx.font = `${isHot || isDomain ? "700" : "600"} ${w < 540 ? 9 : 11}px "JetBrains Mono", monospace`;
-            ctx.textAlign = "center";
-            ctx.fillStyle = `rgba(245,238,228,${isDim ? 0.25 : 0.92})`;
-            ctx.fillText(p.label, p.x, p.y - r - 8);
+        // Connected highlight lookup
+        const connected = new Set();
+        if (hoveredNodeId) {
+          connected.add(hoveredNodeId);
+          GRAPH_EDGES.forEach(([a, b]) => {
+            if (a === hoveredNodeId) connected.add(b);
+            if (b === hoveredNodeId) connected.add(a);
           });
         }
+
+        // Draw curved edges + signal pulses
+        GRAPH_EDGES.forEach(([a, b], idx) => {
+          const pa = map[a];
+          const pb = map[b];
+          if (!pa || !pb) return;
+          const hot = hoveredNodeId && (a === hoveredNodeId || b === hoveredNodeId);
+          const dim = hoveredNodeId && !hot;
+          const mx = (pa.x + pb.x) / 2;
+          const my = (pa.y + pb.y) / 2 + (idx % 2 === 0 ? -18 : 18);
+
+          ctx.beginPath();
+          ctx.moveTo(pa.x, pa.y);
+          ctx.quadraticCurveTo(mx, my, pb.x, pb.y);
+          ctx.strokeStyle = hot
+            ? `rgba(${accentRgb[0]},${accentRgb[1]},${accentRgb[2]},0.86)`
+            : `rgba(${lightRgb[0]},${lightRgb[1]},${lightRgb[2]},${dim ? 0.05 : 0.18})`;
+          ctx.lineWidth = hot ? 2.1 : 1;
+          ctx.stroke();
+
+          if (hot || idx % 3 === 0) {
+            const t = (graphT * 0.24 + idx * 0.17) % 1;
+            const inv = 1 - t;
+            const bx = inv * inv * pa.x + 2 * inv * t * mx + t * t * pb.x;
+            const by = inv * inv * pa.y + 2 * inv * t * my + t * t * pb.y;
+            ctx.fillStyle = `rgba(${accentRgb[0]},${accentRgb[1]},${accentRgb[2]},${hot ? 1 : 0.72})`;
+            ctx.beginPath();
+            ctx.arc(bx, by, hot ? 3.2 : 2.1, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        // Draw nodes + labels (fast soft halo circle, no per-frame gradient alloc!)
+        pts.forEach((p) => {
+          const isHot = hoveredNodeId === p.id;
+          const isConn = connected.has(p.id);
+          const isDim = hoveredNodeId && !isConn;
+          const isDomain = p.kind === "domain";
+          const r = isDomain ? (isHot ? 11 : 8) : (isHot ? 9.5 : 6.5);
+          const col = isDomain ? accentRgb : lightRgb;
+
+          ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${isDim ? 0.04 : isHot ? 0.28 : 0.14})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r * 2.5, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = `rgba(${col[0]},${col[1]},${col[2]},${isDim ? 0.22 : 1})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.font = `${isHot || isDomain ? "700" : "600"} ${w < 540 ? 9 : 11}px "JetBrains Mono", monospace`;
+          ctx.textAlign = "center";
+          ctx.fillStyle = `rgba(245,238,228,${isDim ? 0.25 : 0.92})`;
+          ctx.fillText(p.label, p.x, p.y - r - 8);
+        });
       }
       if (!reducedMotion) {
         graphT += 0.016;
-        requestAnimationFrame(drawGraph);
+        graphRaf = requestAnimationFrame(drawGraph);
       }
     }
 
     if (reducedMotion) drawGraph();
-    else requestAnimationFrame(drawGraph);
+    else {
+      window.addEventListener("sc-dive-complete", () => {
+        if (isGraphVis() && !graphRaf) graphRaf = requestAnimationFrame(drawGraph);
+      });
+    }
   }
 
   /* --------------------------------------------------------------------------
-     07. Scroll Velocity Reactive Marquee Speed Boost
+     07. Smooth Constant-Velocity Marquee (Removed scroll jerk mutation)
      -------------------------------------------------------------------------- */
-  const marqueeTracks = document.querySelectorAll(".marquee-track");
-  if (marqueeTracks.length && !reducedMotion) {
-    let lastScrollY = window.scrollY;
-    let boostTimer = null;
-    window.addEventListener(
-      "scroll",
-      () => {
-        const delta = Math.abs(window.scrollY - lastScrollY);
-        lastScrollY = window.scrollY;
-        const duration = Math.max(12, 34 - Math.min(22, delta * 0.45));
-        marqueeTracks.forEach((tr) => {
-          tr.style.animationDuration = `${duration.toFixed(1)}s`;
-        });
-        clearTimeout(boostTimer);
-        boostTimer = setTimeout(() => {
-          marqueeTracks.forEach((tr) => {
-            tr.style.animationDuration = "34s";
-          });
-        }, 280);
-      },
-      { passive: true }
-    );
-  }
 
   /* --------------------------------------------------------------------------
      08. Tactile Click Ripples on Primary Interactive Buttons
@@ -535,55 +592,58 @@
       });
     }
 
-    function drawArsenalMesh() {
-      const rect = arsenalCanvas.getBoundingClientRect();
-      if (!document.hidden && rect.bottom > -80 && rect.top < window.innerHeight + 80) {
-        const s = syncCanvas(arsenalCanvas);
-        if (s) {
-          const { ctx, w, h } = s;
-          ctx.clearRect(0, 0, w, h);
-          const accent = parseHex(readCssVar("--dark-accent-2", "#F34E3D"));
-          const light = parseHex(readCssVar("--dark-accent", "#F5E8CC"));
-          const activePts = meshPts.map((p) => ({
-            x: p.x * w + Math.sin(meshT * p.speed + p.phase) * 18 + (mxNorm - 0.5) * 28,
-            y: p.y * h + Math.cos(meshT * p.speed * 0.8 + p.phase) * 16 + (myNorm - 0.5) * 22,
-          }));
+    let meshRaf = 0;
+    const isMeshVis = observeVisibility(arsenalCanvas, () => {
+      if (!meshRaf && !isDiveActive()) meshRaf = requestAnimationFrame(drawArsenalMesh);
+    });
 
-          // Delicate constellation links
-          for (let i = 0; i < activePts.length; i++) {
-            for (let j = i + 1; j < activePts.length; j++) {
-              const d = Math.hypot(activePts[i].x - activePts[j].x, activePts[i].y - activePts[j].y);
-              if (d < 175) {
-                const a = (1 - d / 175) * 0.14;
-                ctx.strokeStyle = `rgba(${light[0]},${light[1]},${light[2]},${a.toFixed(3)})`;
-                ctx.lineWidth = 0.8;
-                ctx.beginPath();
-                ctx.moveTo(activePts[i].x, activePts[i].y);
-                ctx.lineTo(activePts[j].x, activePts[j].y);
-                ctx.stroke();
-              }
+    function drawArsenalMesh() {
+      meshRaf = 0;
+      if (document.hidden || isDiveActive() || !isMeshVis()) return;
+      const s = syncCanvas(arsenalCanvas);
+      if (s) {
+        const { ctx, w, h } = s;
+        ctx.clearRect(0, 0, w, h);
+        const accent = themeColors.darkAccent2;
+        const light = themeColors.darkAccent;
+        const activePts = meshPts.map((p) => ({
+          x: p.x * w + Math.sin(meshT * p.speed + p.phase) * 18 + (mxNorm - 0.5) * 28,
+          y: p.y * h + Math.cos(meshT * p.speed * 0.8 + p.phase) * 16 + (myNorm - 0.5) * 22,
+        }));
+
+        ctx.lineWidth = 0.8;
+        ctx.strokeStyle = `rgba(${light[0]},${light[1]},${light[2]},0.1)`;
+        ctx.beginPath();
+        for (let i = 0; i < activePts.length; i++) {
+          for (let j = i + 1; j < activePts.length; j++) {
+            const dx = activePts[i].x - activePts[j].x;
+            const dy = activePts[i].y - activePts[j].y;
+            if (dx * dx + dy * dy < 25600) {
+              ctx.moveTo(activePts[i].x, activePts[i].y);
+              ctx.lineTo(activePts[j].x, activePts[j].y);
             }
           }
-
-          // Pointer-proximal highlight nodes
-          const px = mxNorm * w;
-          const py = myNorm * h;
-          activePts.forEach((pt, idx) => {
-            const pd = Math.hypot(pt.x - px, pt.y - py);
-            const near = pd < 200;
-            ctx.fillStyle = near
-              ? `rgba(${accent[0]},${accent[1]},${accent[2]},0.75)`
-              : `rgba(${light[0]},${light[1]},${light[2]},0.22)`;
-            ctx.beginPath();
-            ctx.arc(pt.x, pt.y, near ? 2.8 : idx % 4 === 0 ? 2.1 : 1.4, 0, Math.PI * 2);
-            ctx.fill();
-          });
         }
+        ctx.stroke();
+
+        const px = mxNorm * w;
+        const py = myNorm * h;
+        activePts.forEach((pt, idx) => {
+          const near = Math.hypot(pt.x - px, pt.y - py) < 190;
+          ctx.fillStyle = near
+            ? `rgba(${accent[0]},${accent[1]},${accent[2]},0.75)`
+            : `rgba(${light[0]},${light[1]},${light[2]},0.22)`;
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, near ? 2.8 : idx % 4 === 0 ? 2.1 : 1.4, 0, Math.PI * 2);
+          ctx.fill();
+        });
       }
       meshT += 0.015;
-      requestAnimationFrame(drawArsenalMesh);
+      meshRaf = requestAnimationFrame(drawArsenalMesh);
     }
-    requestAnimationFrame(drawArsenalMesh);
+    window.addEventListener("sc-dive-complete", () => {
+      if (isMeshVis() && !meshRaf) meshRaf = requestAnimationFrame(drawArsenalMesh);
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -592,6 +652,10 @@
   const sparkCanvases = Array.from(document.querySelectorAll(".benchmark-spark"));
   if (sparkCanvases.length && !reducedMotion) {
     let spT = 0;
+    let spRaf = 0;
+    const isSparkVis = observeVisibility(sparkCanvases[0].parentElement, () => {
+      if (!spRaf && !isDiveActive()) spRaf = requestAnimationFrame(drawSparks);
+    });
     const SPARK_SEEDS = [
       [0.42, 0.35, 0.32, 0.28, 0.24, 0.22, 0.25, 0.2, 0.19, 0.21, 0.18],
       [0.62, 0.72, 0.82, 0.89, 0.94, 0.97, 0.99, 1.0, 1.0, 1.0, 1.0],
@@ -600,58 +664,53 @@
     ];
 
     function drawSparks() {
-      if (!document.hidden) {
-        const accent = parseHex(readCssVar("--accent", "#F34E3D"));
-        sparkCanvases.forEach((canvas, idx) => {
-          const rect = canvas.getBoundingClientRect();
-          if (rect.bottom < -40 || rect.top > window.innerHeight + 40) return;
-          const s = syncCanvas(canvas);
-          if (!s) return;
-          const { ctx, w, h } = s;
-          ctx.clearRect(0, 0, w, h);
+      spRaf = 0;
+      if (document.hidden || isDiveActive() || !isSparkVis()) return;
+      const accent = themeColors.accent;
+      sparkCanvases.forEach((canvas, idx) => {
+        const s = syncCanvas(canvas);
+        if (!s) return;
+        const { ctx, w, h } = s;
+        ctx.clearRect(0, 0, w, h);
 
-          const base = SPARK_SEEDS[idx % SPARK_SEEDS.length];
-          const pts = [];
-          for (let i = 0; i < base.length; i++) {
-            const u = i / (base.length - 1);
-            const ripple = Math.sin(spT * 1.4 + i * 0.9 + idx * 1.7) * 0.055;
-            const val = Math.min(0.95, Math.max(0.08, base[i] + ripple));
-            pts.push([u * w, h - val * (h * 0.78) - 4]);
-          }
+        const base = SPARK_SEEDS[idx % SPARK_SEEDS.length];
+        const pts = [];
+        for (let i = 0; i < base.length; i++) {
+          const u = i / (base.length - 1);
+          const ripple = Math.sin(spT * 1.4 + i * 0.9 + idx * 1.7) * 0.05;
+          const val = Math.min(0.95, Math.max(0.08, base[i] + ripple));
+          pts.push([u * w, h - val * (h * 0.78) - 4]);
+        }
 
-          const grad = ctx.createLinearGradient(0, 0, 0, h);
-          grad.addColorStop(0, `rgba(${accent[0]},${accent[1]},${accent[2]},0.28)`);
-          grad.addColorStop(1, `rgba(${accent[0]},${accent[1]},${accent[2]},0)`);
+        ctx.beginPath();
+        ctx.moveTo(0, h);
+        pts.forEach(([x, y]) => ctx.lineTo(x, y));
+        ctx.lineTo(w, h);
+        ctx.closePath();
+        ctx.fillStyle = `rgba(${accent[0]},${accent[1]},${accent[2]},0.14)`;
+        ctx.fill();
 
-          ctx.beginPath();
-          ctx.moveTo(0, h);
-          pts.forEach(([x, y]) => ctx.lineTo(x, y));
-          ctx.lineTo(w, h);
-          ctx.closePath();
-          ctx.fillStyle = grad;
-          ctx.fill();
-
-          ctx.beginPath();
-          pts.forEach(([x, y], i) => {
-            if (i === 0) ctx.moveTo(x, y);
-            else ctx.lineTo(x, y);
-          });
-          ctx.strokeStyle = `rgba(${accent[0]},${accent[1]},${accent[2]},0.78)`;
-          ctx.lineWidth = 1.6;
-          ctx.stroke();
-
-          // Live pulse dot at end of sparkline
-          const last = pts[pts.length - 1];
-          ctx.fillStyle = `rgba(${accent[0]},${accent[1]},${accent[2]},0.95)`;
-          ctx.beginPath();
-          ctx.arc(last[0] - 2, last[1], 2.6, 0, Math.PI * 2);
-          ctx.fill();
+        ctx.beginPath();
+        pts.forEach(([x, y], i) => {
+          if (i === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
         });
-      }
+        ctx.strokeStyle = `rgba(${accent[0]},${accent[1]},${accent[2]},0.78)`;
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        const last = pts[pts.length - 1];
+        ctx.fillStyle = `rgba(${accent[0]},${accent[1]},${accent[2]},0.95)`;
+        ctx.beginPath();
+        ctx.arc(last[0] - 2, last[1], 2.6, 0, Math.PI * 2);
+        ctx.fill();
+      });
       spT += 0.025;
-      requestAnimationFrame(drawSparks);
+      spRaf = requestAnimationFrame(drawSparks);
     }
-    requestAnimationFrame(drawSparks);
+    window.addEventListener("sc-dive-complete", () => {
+      if (isSparkVis() && !spRaf) spRaf = requestAnimationFrame(drawSparks);
+    });
   }
 
   /* --------------------------------------------------------------------------
@@ -826,23 +885,29 @@
       }
     };
 
+    let radarRaf = 0;
+    function wakeRadar() {
+      if (!radarRaf) radarRaf = requestAnimationFrame(renderRadar);
+    }
+
     function renderRadar() {
+      radarRaf = 0;
       const rect = radarCanvas.getBoundingClientRect();
+      let stillMoving = false;
       if (rect.width > 0 && rect.height > 0) {
         const s = syncCanvas(radarCanvas);
         if (s) {
           const { ctx, w, h } = s;
           ctx.clearRect(0, 0, w, h);
 
-          const accentRgb = parseHex(readCssVar("--accent", "#F34E3D"));
-          const accent2Rgb = parseHex(readCssVar("--accent-2", "#55263D"));
-          const inkRgb = parseHex(readCssVar("--ink", "#461D31"));
+          const accentRgb = themeColors.accent;
+          const accent2Rgb = themeColors.accent2;
+          const inkRgb = themeColors.ink;
           const cx = w / 2;
           const cy = h / 2;
           const maxR = Math.min(w, h) * (w < 360 ? 0.24 : 0.27);
           const n = RADAR_AXES.length;
 
-          // Concentric hexagonal radar rings
           for (let ring = 1; ring <= 4; ring++) {
             const rr = (ring / 4) * maxR;
             ctx.beginPath();
@@ -859,7 +924,6 @@
             ctx.stroke();
           }
 
-          // Spokes & axis labels (safely padded so labels never clip on 360px phones)
           ctx.font = `700 ${w < 360 ? 9 : 10.5}px "JetBrains Mono", monospace`;
           for (let i = 0; i < n; i++) {
             const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
@@ -890,14 +954,20 @@
             drawRadarPolygon(ctx, cx, cy, maxR, MATRIX_DATA.falsifysql.scores, accentRgb, 0.16, 2.3);
           } else {
             for (let i = 0; i < n; i++) {
-              displayScores[i] += (targetScores[i] - displayScores[i]) * (reducedMotion ? 1 : 0.14);
+              const delta = targetScores[i] - displayScores[i];
+              if (Math.abs(delta) > 0.08) {
+                displayScores[i] += delta * (reducedMotion ? 1 : 0.18);
+                stillMoving = true;
+              } else {
+                displayScores[i] = targetScores[i];
+              }
             }
             const polyCol = activeKey === "vigilrt" || activeKey === "witech" ? accent2Rgb : accentRgb;
             drawRadarPolygon(ctx, cx, cy, maxR, displayScores, polyCol, 0.2, 2.4);
           }
         }
       }
-      if (!reducedMotion) requestAnimationFrame(renderRadar);
+      if (!reducedMotion && stillMoving) wakeRadar();
     }
 
     impactTabs.forEach((tab) => {
@@ -907,10 +977,12 @@
         activeKey = key;
         impactTabs.forEach((t) => t.classList.toggle("active", t === tab));
         updateMatrixText(key);
-        if (reducedMotion) renderRadar();
+        wakeRadar();
       });
     });
 
+    window.__scRedrawStatic = () => wakeRadar();
+    window.addEventListener("resize", wakeRadar, { passive: true });
     updateMatrixText(activeKey);
     renderRadar();
   }
@@ -996,23 +1068,21 @@
      14. Subtle Scroll-Linked Parallax on Hero Portrait & Dark Band Title
      -------------------------------------------------------------------------- */
   if (!reducedMotion) {
-    const heroArt = document.querySelector(".hero-art");
+    const heroArt = document.querySelector(".hero-art-layer");
     const monTitle = document.querySelector(".monumental-title");
-    const updateParallax = () => {
-      if (document.documentElement.classList.contains("dive-active")) return;
+    window.__scUpdateParallax = () => {
+      if (isDiveActive()) return;
       const y = window.scrollY;
       if (heroArt && y < window.innerHeight * 1.4) {
-        heroArt.style.transform = `translate3d(0, ${(y * 0.08).toFixed(1)}px, 0) scale(${(1 + y * 0.00006).toFixed(4)})`;
+        heroArt.style.transform = `translate3d(0, ${(y * 0.08).toFixed(1)}px, 0)`;
       }
       if (monTitle) {
         const rect = monTitle.getBoundingClientRect();
         if (rect.top < window.innerHeight && rect.bottom > 0) {
-          const offset = (rect.top - window.innerHeight * 0.5) * -0.05;
+          const offset = (rect.top - window.innerHeight * 0.5) * -0.04;
           monTitle.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
         }
       }
     };
-    window.addEventListener("scroll", updateParallax, { passive: true });
-    updateParallax();
   }
 })();
