@@ -464,7 +464,7 @@
   const siteNav = document.querySelector(".site-nav");
   const scrollRail = document.getElementById("scroll-rail");
   const navLinks = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
-  const sectionIds = ["home", "about", "skills", "architecture", "projects", "experience", "certifications", "resume"];
+  const sectionIds = ["home", "about", "identity", "skills", "architecture", "projects", "experience", "certifications", "resume"];
 
   function updateScrollState() {
     const scrollTop = window.scrollY;
